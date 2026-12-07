@@ -43,6 +43,9 @@ test_that("Desktop crossed scoring plans retain weights, uncertainty and rating 
   expect_equal(rows("weights")$weight, unname(weights))
   vc <- rows("components")
   for (col in names(vc)) expect_equal(vc[[col]], g$variance_components[[col]], tolerance = 1e-6)
+  fields <- a$results$plans$schema$fields
+  rater <- Filter(function(x) identical(x$name, "Rater"), fields)
+  expect_equal(rater[[1L]]$title, "Total raters")
   ds <- rows("plans")
   ref <- mfrmr::mfrm_d_study(g, grid)
   for (col in intersect(names(ds),names(ref))) expect_equal(ds[[col]], ref[[col]], tolerance = 1e-6)
@@ -88,4 +91,21 @@ test_that("unidentified and zero-variance plans retain the reason for withholdin
   ds <- mfrmr::mfrm_d_study(g, data.frame(Task = 2L, Rater = 1L))
   expect_true(is.na(ds$G) && is.na(ds$Phi))
   expect_equal(ds$PhiStatus, "Zero total variance")
+})
+
+test_that("the speaking trial opens with the same ratings and overlap as its CSV", {
+  d <- read.csv(rubricExample("speaking-wide.csv"))
+  a <- savedRubricAnalysis("speaking-wide.jasp")
+  expect_equal(a$options$responseId$value, "Recording")
+  expect_equal(unlist(a$options$criteria$value), names(d)[5:7])
+  opts <- list(layout = "wide", person = "Speaker", rater = "Rater", responseId = "Recording",
+               facets = "Task", criteria = names(d)[5:7])
+  audit <- .ratingScaleAudit(.ratingScaleInput(d, opts))
+  savedRows <- function(key) do.call(rbind, lapply(a$results[[key]]$data, as.data.frame))
+  expect_equal(savedRows("scoringSheet")[names(audit$summary)], audit$summary)
+  expect_equal(savedRows("raterOverlap")[names(audit$overlap)], audit$overlap)
+  expect_setequal(savedRows("sharedPerformances")$performance, audit$coRated$performance)
+  expect_equal(savedRows("ratingIssues")$source, which(is.na(d$Fluency)))
+  preview <- savedRows("inputPreview")
+  expect_equal(preview$field6[preview$field2 == "REC01" & preview$field5 == "Fluency"], 0)
 })

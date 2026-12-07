@@ -1,0 +1,321 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspMfrmr 0.1.0\n"
+"PO-Revision-Date: 2026-12-07 17:00+0900\n"
+"Language-Team: Japanese\n"
+"Last-Translator: jaspMfrmr contributors\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: ja\n"
+"X-Qt-Contexts: true\n"
+
+msgctxt "Description|"
+msgid "Many-Facet Rasch"
+msgstr "多相ラッシュ"
+
+msgctxt "Description|"
+msgid "Inspect scoring sheets and estimate person and facet measures."
+msgstr "採点票を点検し、受験者とファセットの測度を推定します。"
+
+msgctxt "Description|"
+msgid "Many-Facet Rating Scale Model"
+msgstr "多相ラッシュ評定尺度モデル"
+
+msgctxt "Description|"
+msgid "Generalizability and Decision Studies"
+msgstr "一般化可能性研究と決定研究"
+
+msgctxt "Generalizability|"
+msgid "Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed."
+msgstr "観測評点から2つの採点計画を比較します。受験者を測定対象とし、評価者と課題は抽出し直し得るものとして扱い、選んだ採点観点は固定します。"
+
+msgctxt "Generalizability|"
+msgid "Rating format"
+msgstr "採点票の形式"
+
+msgctxt "RatingScale|"
+msgid "Rating format"
+msgstr "採点票の形式"
+
+msgctxt "Generalizability|"
+msgid "One column per criterion"
+msgstr "観点ごとに1列"
+
+msgctxt "RatingScale|"
+msgid "One column per criterion"
+msgstr "観点ごとに1列"
+
+msgctxt "Generalizability|"
+msgid "One rating column"
+msgstr "評点が1列"
+
+msgctxt "RatingScale|"
+msgid "One rating column"
+msgstr "評点が1列"
+
+msgctxt "Generalizability|"
+msgid "Person ID"
+msgstr "受験者 ID"
+
+msgctxt "RatingScale|"
+msgid "Person ID"
+msgstr "受験者 ID"
+
+msgctxt "Generalizability|"
+msgid "Rater ID"
+msgstr "評価者 ID"
+
+msgctxt "Generalizability|"
+msgid "Task ID"
+msgstr "課題 ID"
+
+msgctxt "Generalizability|"
+msgid "Performance ID (optional)"
+msgstr "答案・録音 ID（任意）"
+
+msgctxt "RatingScale|"
+msgid "Performance ID (optional)"
+msgstr "答案・録音 ID（任意）"
+
+msgctxt "Generalizability|"
+msgid "Distinguishes repeated performances when matching long-format criteria within a person, rater and task."
+msgstr "ロング形式で観点を対応付ける際、同じ受験者・評価者・課題の組合せに複数の答案や録音があれば、この ID で区別します。"
+
+msgctxt "Generalizability|"
+msgid "Fixed criterion score columns"
+msgstr "固定する観点の評点列"
+
+msgctxt "Generalizability|"
+msgid "Fixed criterion ID"
+msgstr "固定する観点の ID"
+
+msgctxt "Generalizability|"
+msgid "Rating"
+msgstr "評点"
+
+msgctxt "RatingScale|"
+msgid "Rating"
+msgstr "評点"
+
+msgctxt "Generalizability|"
+msgid "Show scoring sheet and rater overlap"
+msgstr "採点票と評価者間の重なりを表示"
+
+msgctxt "RatingScale|"
+msgid "Show scoring sheet and rater overlap"
+msgstr "採点票と評価者間の重なりを表示"
+
+msgctxt "Generalizability|"
+msgid "Rater assignment"
+msgstr "評価者の割当"
+
+msgctxt "Generalizability|"
+msgid "Raters crossed with tasks"
+msgstr "交差（同じ評価者が各課題を採点）"
+
+msgctxt "Generalizability|"
+msgid "Raters nested within tasks (separate pools per task)"
+msgstr "入れ子（課題ごとに別の評価者を割当）"
+
+msgctxt "Generalizability|"
+msgid "Specify fixed criterion weights"
+msgstr "固定観点の重みを指定"
+
+msgctxt "Generalizability|"
+msgid "The default composite is the equal-weight average. Supplied weights are used as entered; their sum determines the composite score scale."
+msgstr "既定の合成得点は等重みの平均です。指定した重みは入力どおりに使い、その合計によって合成得点の尺度が変わります。"
+
+msgctxt "Generalizability|"
+msgid "Paste two columns with headers Criterion and Weight"
+msgstr "見出しを Criterion と Weight にした2列を貼り付け"
+
+msgctxt "Generalizability|"
+msgid "D-study plans (per person)"
+msgstr "D-study の計画（受験者1人あたり）"
+
+msgctxt "Generalizability|"
+msgid "Plan A: raters per task"
+msgstr "計画 A の課題あたり評価者数"
+
+msgctxt "Generalizability|"
+msgid "Plan A: total raters"
+msgstr "計画 A の評価者総数"
+
+msgctxt "Generalizability|"
+msgid "Tasks"
+msgstr "課題数"
+
+msgctxt "Generalizability|"
+msgid "Plan B: raters per task"
+msgstr "計画 B の課題あたり評価者数"
+
+msgctxt "Generalizability|"
+msgid "Plan B: total raters"
+msgstr "計画 B の評価者総数"
+
+msgctxt "Generalizability|"
+msgid "Plots"
+msgstr "図"
+
+msgctxt "RatingScale|"
+msgid "Plots"
+msgstr "図"
+
+msgctxt "Generalizability|"
+msgid "G-study variance components"
+msgstr "G-study の分散成分"
+
+msgctxt "Generalizability|"
+msgid "D-study plan comparison"
+msgstr "D-study の計画比較"
+
+msgctxt "RatingScale|"
+msgid "Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds."
+msgstr "採点票を点検し、周辺最尤法で多相ラッシュ評定尺度モデルを推定します。全観点でカテゴリー閾値を共通とします。"
+
+msgctxt "RatingScale|"
+msgid "Identifies the person whose performance was rated."
+msgstr "採点対象の受験者を識別します。"
+
+msgctxt "RatingScale|"
+msgid "Rater ID (optional)"
+msgstr "評価者 ID（任意）"
+
+msgctxt "RatingScale|"
+msgid "Select the rater here to inspect overlap. The rater is included as a model facet."
+msgstr "評価者を指定すると、採点した答案の重なりを確認できます。評価者はモデルのファセットにも含まれます。"
+
+msgctxt "RatingScale|"
+msgid "Identifies the same essay or recording within a person across raters. Used to count shared performances."
+msgstr "同じ受験者の作文や録音を評価者間で対応付け、共有答案数を数えます。"
+
+msgctxt "RatingScale|"
+msgid "Other facets"
+msgstr "その他のファセット"
+
+msgctxt "RatingScale|"
+msgid "Select additional facets such as task. For long data include the criterion here. Higher facet measures correspond to lower expected ratings."
+msgstr "課題などを指定します。ロング形式では観点もここに入れます。ファセットの測度が高いほど、期待評点は低くなります。"
+
+msgctxt "RatingScale|"
+msgid "Integer rating for each observation. Ordinal category labels must give their numeric scores."
+msgstr "各評定の整数得点です。順序尺度では、カテゴリーのラベルに得点の数値を指定してください。"
+
+msgctxt "RatingScale|"
+msgid "Criterion score columns"
+msgstr "観点別の評点列"
+
+msgctxt "RatingScale|"
+msgid "Select the integer rating columns. Each column name identifies a criterion. A blank cell is a missing rating."
+msgstr "整数の評点列を選びます。列名が観点名になり、空欄は欠測として扱われます。"
+
+msgctxt "RatingScale|"
+msgid "Inspect assignments without fitting the model"
+msgstr "モデル推定前に採点割当のみ点検"
+
+msgctxt "RatingScale|"
+msgid "Specify possible rating range"
+msgstr "評点の範囲を指定"
+
+msgctxt "RatingScale|"
+msgid "By default, the endpoints are the lowest and highest observed ratings. Enter the scoring rubric endpoints if either is absent."
+msgstr "既定では、観測された最低点と最高点を使います。規準の端の評点が未観測なら、規準の両端を入力してください。"
+
+msgctxt "RatingScale|"
+msgid "Minimum"
+msgstr "最低点"
+
+msgctxt "RatingScale|"
+msgid "Maximum"
+msgstr "最高点"
+
+msgctxt "RatingScale|"
+msgid "Adjusted scores and rater comparisons"
+msgstr "調整後評点と評価者の比較"
+
+msgctxt "RatingScale|"
+msgid "Person fair averages"
+msgstr "受験者別の調整後評点"
+
+msgctxt "RatingScale|"
+msgid "Show the observed mean and Fair(M) on the original rating scale."
+msgstr "観測平均と Fair(M) を元の評点単位で表示します。"
+
+msgctxt "RatingScale|"
+msgid "Score everyone on a common rating plan"
+msgstr "共通採点計画で全員の期待評点を算出"
+
+msgctxt "RatingScale|"
+msgid "Equal weight to each distinct observed facet combination"
+msgstr "観測されたファセットの組合せを等重みとする"
+
+msgctxt "RatingScale|"
+msgid "Specify combinations and weights"
+msgstr "組合せと重みを指定"
+
+msgctxt "RatingScale|"
+msgid "Paste plan from a spreadsheet"
+msgstr "表計算ソフトから計画を貼り付け"
+
+msgctxt "RatingScale|"
+msgid "Include a header for each model facet and optionally Weight. Paste tab-separated cells, with one row per combination."
+msgstr "各ファセット名を見出しにし、必要に応じて Weight 列を加えます。タブ区切りで、1行につき1つの組合せを貼り付けてください。"
+
+msgctxt "RatingScale|"
+msgid "Compare rater or panel severity (A minus B)"
+msgstr "評価者・パネルの厳しさを比較（A − B）"
+
+msgctxt "RatingScale|"
+msgid "Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel."
+msgstr "上で評価者 ID を指定し、左右のパネルに評価者を割り当てます。各パネル内の評価者は等重みです。"
+
+msgctxt "RatingScale|"
+msgid "Raters"
+msgstr "評価者"
+
+msgctxt "RatingScale|"
+msgid "Panel A"
+msgstr "パネル A"
+
+msgctxt "RatingScale|"
+msgid "Panel B"
+msgstr "パネル B"
+
+msgctxt "RatingScale|"
+msgid "Wright map"
+msgstr "ライトマップ"
+
+msgctxt "RatingScale|"
+msgid "Show persons and facet levels on the common logit scale."
+msgstr "受験者と各ファセットの水準を共通のロジット尺度上に表示します。"
+
+msgctxt "RatingScale|"
+msgid "Category probability curves"
+msgstr "カテゴリー確率曲線"
+
+msgctxt "RatingScale|"
+msgid "Show the model probability of each rating category across the latent scale."
+msgstr "能力尺度上の各位置で、各評点カテゴリーが生じるモデル上の確率を表示します。"
+
+msgctxt "RatingScale|"
+msgid "Residual PCA (first contrast)"
+msgstr "残差の主成分分析（第1主成分）"
+
+msgctxt "RatingScale|"
+msgid "Plot first-component loadings from correlations of person-averaged standardized residuals. A shared-person or variation problem can withhold an individual plot."
+msgstr "受験者内で平均した標準化残差の相関から、第1主成分の負荷量を表示します。共有受験者や評定のばらつきが不足すると、そのグループの図は保留されます。"
+
+msgctxt "RatingScale|"
+msgid "Each facet separately"
+msgstr "ファセット別"
+
+msgctxt "RatingScale|"
+msgid "Joint rating contexts"
+msgstr "採点条件の組合せ別"
+
+msgctxt "RatingScale|"
+msgid "Both groupings"
+msgstr "両方を表示"

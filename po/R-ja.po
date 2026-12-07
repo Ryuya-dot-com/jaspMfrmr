@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspMfrmr 0.1.0\n"
+"PO-Revision-Date: 2026-12-07 17:00+0900\n"
+"Language-Team: Japanese\n"
+"Last-Translator: jaspMfrmr contributors\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Each score row needs a criterion ID to construct the fixed composite."
+msgstr "固定観点の合成得点を作るには、各評定行に観点 ID が必要です。"
+
+msgid "The scoring sheet contains no criterion scores."
+msgstr "採点票に観点別評点がありません。"
+
+msgid "Fill the assigned performance ID for every long-format row, or remove that assignment if person, rater and task identify each scoring occasion."
+msgstr "ロング形式では各行の答案・録音 ID を入力してください。受験者・評価者・課題で採点機会を識別できる場合は、答案・録音 ID の割当を解除できます。"
+
+msgid "A scoring occasion contains repeated rows for a criterion. Use a performance ID that distinguishes occasions or provide separate wide-format rows."
+msgstr "同じ採点機会の同一観点に複数行あります。機会を区別する答案・録音 ID を指定するか、ワイド形式で機会ごとに行を分けてください。"
+
+msgid "Paste the Criterion and Weight columns for every fixed criterion."
+msgstr "全固定観点の Criterion 列と Weight 列を貼り付けてください。"
+
+msgid "Supply each fixed criterion once under the Criterion and Weight headers."
+msgstr "見出しを Criterion と Weight にし、各固定観点を1回ずつ入力してください。"
+
+msgid "Weights for the selected fixed criteria must be finite and positive."
+msgstr "固定観点の重みは、有限の正の数にしてください。"
+
+msgid "Assign person, rater, task and fixed criterion scores."
+msgstr "受験者、評価者、課題、固定観点の評点を割り当ててください。"
+
+msgid "Fixed criterion composite"
+msgstr "固定観点の合成得点"
+
+msgid "Criterion"
+msgstr "観点"
+
+msgid "Score weight"
+msgstr "得点の重み"
+
+#, c-format
+msgid "Complete scoring occasions: %d. Omitted occasions with a missing score or model ID: %d. All fixed criteria are required. SEM is in the units of the weighted score."
+msgstr "全観点がそろった採点機会は %d 件、評点またはモデル用 ID の欠測で除外した採点機会は %d 件です。すべての固定観点が必要です。SEM は加重合成得点の単位で示します。"
+
+#, c-format
+msgid "G- and D-study unavailable: %s"
+msgstr "G-study と D-study を実行できません。理由：%s"
+
+msgid "G-study variance components"
+msgstr "G-study の分散成分"
+
+msgid "Component"
+msgstr "分散成分"
+
+msgid "Raw variance"
+msgstr "分散の生推定値"
+
+msgid "Variance used"
+msgstr "予測に使う分散"
+
+msgid "Variance (%)"
+msgstr "分散の割合（%）"
+
+msgid "Henderson Method 1. Composite components include cross-criterion covariance; negative variance estimates are set to zero for projection."
+msgstr "Henderson の第1法を使用。合成得点の分散成分には観点間の共分散を含めます。負の分散推定値は計画の予測時に 0 とします。"
+
+msgid "Observed assignment"
+msgstr "実際の採点割当"
+
+msgid "G (relative)"
+msgstr "G（相対評価）"
+
+msgid "Phi (absolute)"
+msgstr "Φ（絶対評価）"
+
+msgid "Relative SEM"
+msgstr "相対 SEM"
+
+msgid "Absolute SEM"
+msgstr "絶対 SEM"
+
+msgid "G status"
+msgstr "G の推定状態"
+
+msgid "Phi status"
+msgstr "Φ の推定状態"
+
+msgid "D-study scoring plans"
+msgstr "D-study の採点計画"
+
+msgid "Plan"
+msgstr "計画"
+
+msgid "Raters per task"
+msgstr "課題あたり評価者数"
+
+msgid "Total raters"
+msgstr "評価者総数"
+
+msgid "Tasks"
+msgstr "課題数"
+
+msgid "Readings/person"
+msgstr "1人あたりの採点回数"
+
+msgid "Criterion ratings/person"
+msgstr "1人あたりの観点別評定数"
+
+msgid "Each task has its own rater pool. Rater counts are per task."
+msgstr "課題ごとに評価者が異なります。評価者数は各課題の人数です。"
+
+msgid "The same rater pool is crossed with tasks."
+msgstr "全課題を同じ評価者が担当する交差計画です。"
+
+msgid "One reading rates all fixed criteria. G concerns relative standing and Phi concerns absolute scores. Changing the number of tasks changes the amount of task sampling."
+msgstr "1回の採点で全固定観点を評定します。G は順位づけ、Φ は絶対評価に対応します。課題数を変えると、各受験者が取り組む課題の範囲も変わります。"
+
+msgid "Projected coefficients by scoring plan"
+msgstr "採点計画別の予測係数"
+
+#, c-format
+msgid "Plan %s\nRaters/task: %d, tasks: %d"
+msgstr "計画 %s\n各課題 %d 人、%d 課題"
+
+#, c-format
+msgid "Plan %s\nTotal raters: %d, tasks: %d"
+msgstr "計画 %s\n評価者総数 %d 人、%d 課題"
+
+msgid "Projected coefficient"
+msgstr "予測係数"
+
+msgid "Composite variance components"
+msgstr "合成得点の分散成分"
+
+#, c-format
+msgid "Paste a tab-separated plan with these facet headers: %s. Weight is optional."
+msgstr "各ファセット名（%s）を見出しとするタブ区切りの計画を貼り付けてください。Weight 列は任意です。"
+
+msgid "Supply a header and one row per combination, using the same number of tab-separated cells."
+msgstr "見出しを付け、組合せごとに1行ずつ、同じ列数のタブ区切りで入力してください。"
+
+msgid "Person"
+msgstr "受験者"
+
+msgid "Ratings"
+msgstr "評定数"
+
+msgid "Observed mean"
+msgstr "観測平均"
+
+msgid "Fair(M)"
+msgstr "Fair(M)"
+
+#, c-format
+msgid "Common-plan scores unavailable: %s"
+msgstr "共通計画の期待評点を算出できません。理由：%s"
+
+msgid "Common-plan mean"
+msgstr "共通計画の期待評点"
+
+msgid "Lower bound"
+msgstr "下限"
+
+msgid "Upper bound"
+msgstr "上限"
+
+msgid "Conditional 95% interval for the common-plan mean"
+msgstr "共通計画の期待評点の条件付き95%区間"
+
+msgid "95% Wald interval for A minus B (logits)"
+msgstr "A − B の95% Wald区間（ロジット）"
+
+msgid "Interval status"
+msgstr "区間の推定状態"
+
+msgid "The common-plan mean uses each person's EAP. The 95% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale."
+msgstr "共通計画の期待評点は各受験者の EAP を使います。95%区間は、較正値と計画の重みを固定し、正規近似による能力の条件付き事後区間を元の評点尺度上の期待評点に換算したものです。"
+
+msgid "Normalized weight"
+msgstr "合計1に換算した重み"
+
+msgid "Common rating plan"
+msgstr "共通採点計画"
+
+msgid "Person fair averages"
+msgstr "受験者別の調整後評点"
+
+msgid "Fair(M) is the model-expected rating at the mean facet locations on the original rating scale."
+msgstr "Fair(M) は各ファセットを平均位置に置いた場合のモデル上の期待評点で、元の評点単位で示します。"
+
+msgid "Assign the rater column to Rater ID to compare raters or panels."
+msgstr "評価者やパネルを比較するには、評価者の列を評価者 ID に割り当ててください。"
+
+msgid "Select at least one rater on each side."
+msgstr "左右に少なくとも1人ずつ評価者を選んでください。"
+
+msgid "Each rater can appear only once and on only one side."
+msgstr "各評価者は片側のパネルに1回だけ指定できます。"
+
+#, c-format
+msgid "No calibrated rating for: %s."
+msgstr "次の評価者には較正に使用した評定がありません：%s"
+
+msgid "Rater severity contrast (A minus B)"
+msgstr "評価者の厳しさの差（A − B）"
+
+msgid "Comparison status"
+msgstr "比較の状態"
+
+msgid "Panel A"
+msgstr "パネル A"
+
+msgid "Panel B"
+msgstr "パネル B"
+
+msgid "A minus B (logits)"
+msgstr "A − B（ロジット）"
+
+msgid "Model SE"
+msgstr "モデル標準誤差"
+
+msgid "Shared persons"
+msgstr "共有受験者数"
+
+msgid "Shared performances"
+msgstr "共有答案数"
+
+msgid "Inference status"
+msgstr "推論状態"
+
+#, c-format
+msgid "Weight per rater: +1/%d in A and -1/%d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance."
+msgstr "評価者1人の重みは A が +1/%d、B が −1/%d です。正の差は A の方が厳しい向きです。95%% Wald 区間はモデルで同時推定した共分散を使います。"
+
+msgid "MML uses the common person population model and observed assignments. Zero shared performances indicates no direct performance overlap; other facets or persons can provide indirect links. Shared performances are unknown without complete performance IDs for the two panels."
+msgstr "周辺最尤法は共通の受験者母集団を仮定し、観測された割当を使います。共有答案が 0 件でも、他のファセットや受験者を介して間接的につながることがあります。いずれかのパネルで答案 ID が欠ける場合、共有答案数は不明です。"
+
+msgid "Assign a different data column to each role."
+msgstr "各役割に異なる列を割り当ててください。"
+
+msgid "Ratings must be integer scores."
+msgstr "評点は整数で入力してください。"
+
+msgid "Scores must be finite numbers."
+msgstr "評点は有限の数値で入力してください。"
+
+#, c-format
+msgid "%s Check column '%s', input row %d."
+msgstr "%s 「%s」列の入力行 %d を確認してください。"
+
+msgid "Used"
+msgstr "採用"
+
+msgid "Missing model ID"
+msgstr "モデル用 ID が欠測"
+
+msgid "Missing rating"
+msgstr "評点が欠測"
+
+msgid "Missing model ID and rating"
+msgstr "モデル用 ID と評点が欠測"
+
+msgid "within"
+msgstr "所属課題"
+
+msgid "Used (repeated cell)"
+msgstr "採用（重複セル）"
+
+msgid "Input row"
+msgstr "入力行"
+
+msgid "Use"
+msgstr "採用状態"
+
+msgid "Scoring sheet"
+msgstr "採点票"
+
+msgid "Input rows"
+msgstr "入力行数"
+
+msgid "Rating cells"
+msgstr "評定セル数"
+
+msgid "Omitted"
+msgstr "除外"
+
+msgid "Missing rating only"
+msgstr "評点のみ欠測"
+
+msgid "Missing model ID only"
+msgstr "モデル用 ID のみ欠測"
+
+msgid "Both missing"
+msgstr "両方が欠測"
+
+msgid "Persons"
+msgstr "受験者数"
+
+msgid "Performances"
+msgstr "答案・録音数"
+
+msgid "Raters"
+msgstr "評価者"
+
+msgid "Counts use the active data rows. A performance is identified within person. Missing performance IDs leave the total unknown and do not exclude a rating."
+msgstr "分析対象の行を集計します。答案は受験者内で識別します。答案 ID が欠けると答案総数は不明になりますが、その評定は採用できます。"
+
+msgid "Rating rows (first 12)"
+msgstr "評定行（先頭12行）"
+
+msgid "Rater overlap"
+msgstr "評価者間の重なり"
+
+msgid "Rater A"
+msgstr "評価者 A"
+
+msgid "Rater B"
+msgstr "評価者 B"
+
+msgid "Counts use distinct IDs among usable ratings. Zero means no direct overlap. Shared performances are unknown when either rater lacks a performance ID."
+msgstr "有効な評定の ID を重複を除いて数えます。0 件は直接の重なりがないことを示します。どちらかの評価者に答案 ID の欠測があれば、共有答案数は不明です。"
+
+msgid "Performances scored by multiple raters"
+msgstr "複数の評価者が採点した答案"
+
+msgid "Performance"
+msgstr "答案・録音"
+
+msgid "Number of raters"
+msgstr "評価者数"
+
+msgid "Omitted ratings and repeated entries"
+msgstr "除外した評定と重複入力"
+
+msgid "Repeated entries with the same performance and model facet levels are retained. Input row numbers follow the active data order."
+msgstr "同じ答案・同じファセット水準の重複入力も保持します。入力行番号は分析対象のデータの並び順です。"
+
+#, c-format
+msgid "Connected subsets across all model facets: %d."
+msgstr "全モデルファセットでの連結成分数：%d"
+
+#, c-format
+msgid "Connected subsets using shared persons and raters only: %d."
+msgstr "共有受験者と評価者のみでの連結成分数：%d"
+
+msgid "Residual PCA: first contrast"
+msgstr "残差の主成分分析（第1主成分）"
+
+msgid "Unavailable"
+msgstr "算出不可"
+
+msgid "Joint rating contexts"
+msgstr "採点条件の組合せ別"
+
+msgid "Available"
+msgstr "算出済み"
+
+#, c-format
+msgid "Residual loadings: %s"
+msgstr "残差の主成分負荷量（%s）"
+
+msgid "Columns"
+msgstr "列の構成"
+
+msgid "First eigenvalue"
+msgstr "第1固有値"
+
+msgid "Min. shared persons"
+msgstr "最小共有受験者数"
+
+msgid "Max. shared persons"
+msgstr "最大共有受験者数"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Rows are persons. Standardized residuals are averaged within each person and level or joint context. Correlations use pairwise shared persons. Loadings are exploratory and their signs can be reversed."
+msgstr "各行は受験者です。標準化残差を受験者と水準（または条件の組合せ）ごとに平均し、各列対の共有受験者から相関を求めます。負荷量は探索的な指標で、符号は全体で反転できます。"
+
+msgid "Assign a person ID and the criterion score columns."
+msgstr "受験者 ID と観点別の評点列を割り当ててください。"
+
+msgid "Assign a person ID, a rater or other facet, and a rating."
+msgstr "受験者 ID、評価者または他のファセット、評点を割り当ててください。"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Ready"
+msgstr "推論可"
+
+msgid "Review required"
+msgstr "要確認"
+
+msgid "Model summary"
+msgstr "モデルの概要"
+
+msgid "Minimum category"
+msgstr "最低カテゴリー"
+
+msgid "Maximum category"
+msgstr "最高カテゴリー"
+
+msgid "Connected subsets"
+msgstr "連結成分数"
+
+msgid "All minimum"
+msgstr "すべて最低点の人数"
+
+msgid "All maximum"
+msgstr "すべて最高点の人数"
+
+msgid "Converged"
+msgstr "収束"
+
+msgid "Inference"
+msgstr "推論"
+
+#, c-format
+msgid "Measures and plots withheld: %s."
+msgstr "測度と図の表示を保留しました。理由：%s"
+
+msgid "Person measures"
+msgstr "受験者の測度"
+
+msgid "EAP (logits)"
+msgstr "EAP（ロジット）"
+
+msgid "Posterior SD"
+msgstr "事後標準偏差"
+
+msgid "Facet measures"
+msgstr "ファセットの測度"
+
+msgid "Facet"
+msgstr "ファセット"
+
+msgid "Level"
+msgstr "水準"
+
+msgid "Measure (logits)"
+msgstr "測度（ロジット）"
+
+msgid "Common category thresholds"
+msgstr "共通カテゴリー閾値"
+
+msgid "From"
+msgstr "移行前"
+
+msgid "To"
+msgstr "移行後"
+
+msgid "Threshold (logits)"
+msgstr "閾値（ロジット）"
+
+msgid "Wright map"
+msgstr "ライトマップ"
+
+msgid "Category probability curves"
+msgstr "カテゴリー確率曲線"
+
+#. Status messages from the pinned mfrmr engine displayed in the result tables.
+msgid "provided"
+msgstr "推定済み"
+
+msgid "cross_subset_link_unverified"
+msgstr "非連結の集団間の差を推定できないため保留"
+
+msgid "covariance_unavailable"
+msgstr "共分散を算出できないため保留"
+
+msgid "fixed_by_design"
+msgstr "計画により固定"
+
+msgid "nonpositive_or_unavailable_variance"
+msgstr "分散が正でないか算出できないため保留"
+
+msgid "conditional_normal_posterior_approximation"
+msgstr "条件付き事後区間（正規近似）"
+
+msgid "unavailable"
+msgstr "算出不可"
+
+msgid "Zero total variance"
+msgstr "全分散が 0 のため未定義"
+
+msgid "Nonfinite variance"
+msgstr "有限な分散を算出できないため未定義"
+
+msgid "Negative universe variance"
+msgstr "全域得点の分散が負のため未定義"
+
+msgid "Negative projected error variance"
+msgstr "予測した誤差分散が負のため未定義"
+
+msgid "The G-Study variance components are not identifiable from these assignments. Add shared ratings or revise the facet/nesting design."
+msgstr "この割当では G-study の分散成分を識別できません。共有する評定を増やすか、ファセットや入れ子の指定を見直してください。"
+
+msgid "Pairwise residual correlations do not form a positive semidefinite matrix. Review missingness and shared-person coverage; the matrix is not automatically smoothed."
+msgstr "対ごとに求めた残差の相関行列が半正定値でないため、図を保留しました。欠測と各対の共有受験者数を確認してください。相関行列は自動補正していません。"
+
+msgid "Residual correlations are unavailable for one or more columns or pairs. Check shared-person counts and residual variation; missing correlations are not replaced with zero."
+msgstr "一部の列または列の対で残差相関を求められません。共有受験者数と残差のばらつきを確認してください。欠測の相関を 0 には置換していません。"

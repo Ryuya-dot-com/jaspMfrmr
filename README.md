@@ -10,6 +10,14 @@ JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票�
 | Other facets | 課題などの識別子。ロング形式では観点もここに指定 |
 | Rating / Criterion score columns | ロングでは評点1列、ワイドでは観点ごとの整数評点列。順序尺度のカテゴリラベルには数値を使う |
 
+### 日本語で初回試用を実施する
+
+JASP の「設定 → 言語」で日本語を選びます。「多相ラッシュ」から分析を開き、フォーム上部のヘルプ（ⓘ）を押すと、その分析の日本語ヘルプが開きます。英語で保存した例は、実施者が試用前に分析を再計算し、結果の表見出しも日本語になったことを確認してください。画面の言語を変えても、データの列名・水準名、貼り付ける見出し `Criterion` と `Weight` は元の表記を使います。
+
+- **Phase A** は[試用者の4課題](inst/first-trial/phase-a.docx)から始めます。最初の課題は[作文 CSV](inst/examples/rubric-wide.csv)を使い、スピーキング担当者には[スピーキング CSV](inst/examples/speaking-wide.csv)も選べます。残りの3課題では、下記の作文の得点比較・残差 PCA・採点計画の保存例を使います。
+- **Phase B** は4課題の観察を終えてから、[追加表示についての課題票](inst/first-trial/phase-b.docx)と[試用者用の2図](inst/first-trial/phase-b-figures.png)を一緒に渡します。課題1でスピーキングを使った人にも、左図で答案IDを探せるように[作文 CSV](inst/examples/rubric-wide.csv)を渡します。[観察者用の記録・照合シート](inst/first-trial/observer.docx)には課題別の根拠、案内前後の発言、S1〜S3 と再試用結果を記入できます。
+- [スピーキングの保存例](inst/examples/speaking-wide.jasp)には、同じ CSV のデータ、列の割当、採点票の点検結果と調整後評点があります。録音は写真描写（Picture）と意見陳述（Opinion）の2課題で、課題達成度・流暢さ・明瞭さを各0〜3点で採点する合成例です。無誘導の入力課題では CSV を渡し、保存例は照合に使います。
+
 ### 作文の採点票で試す
 
 [設定と結果を保存した JASP 例](inst/examples/rubric-wide.jasp)を開くと、入力表・共有答案・推定結果をすぐ確認できます。
@@ -78,6 +86,8 @@ macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じR�
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-ja-trial")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
+
+日本語訳を編集した場合は、開発ツリーの直下で Qt Linguist の `lrelease po/QML-ja.po -qm inst/qml/translations/jaspMfrmr-ja.qm` と GNU gettext の `msgfmt --check po/R-ja.po -o inst/po/ja/LC_MESSAGES/R-jaspMfrmr.mo` を実行してから導入します。

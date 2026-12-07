@@ -29,7 +29,7 @@ Form
         name: "design"
         title: qsTr("Rater assignment")
         RadioButton { value: "crossed"; label: qsTr("Raters crossed with tasks"); checked: true }
-        RadioButton { value: "nested"; label: qsTr("Raters nested within tasks (separate pools per task)") }
+        RadioButton { id: nested; value: "nested"; label: qsTr("Raters nested within tasks (separate pools per task)") }
     }
     CheckBox
     {
@@ -42,9 +42,9 @@ Form
     {
         title: qsTr("D-study plans (per person)")
         columns: 2
-        IntegerField { name: "ratersA"; label: qsTr("Plan A: raters per task"); defaultValue: 2; min: 1 }
+        IntegerField { name: "ratersA"; label: nested.checked ? qsTr("Plan A: raters per task") : qsTr("Plan A: total raters"); defaultValue: 2; min: 1 }
         IntegerField { name: "tasksA"; label: qsTr("Tasks"); defaultValue: 1; min: 1 }
-        IntegerField { name: "ratersB"; label: qsTr("Plan B: raters per task"); defaultValue: 1; min: 1 }
+        IntegerField { name: "ratersB"; label: nested.checked ? qsTr("Plan B: raters per task") : qsTr("Plan B: total raters"); defaultValue: 1; min: 1 }
         IntegerField { name: "tasksB"; label: qsTr("Tasks"); defaultValue: 2; min: 1 }
     }
     Group

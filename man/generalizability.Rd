@@ -19,7 +19,7 @@ generalizability(data = NULL, version = "1",
 \item{person, rater, task, responseId}{Person, rater, task and optional within-person performance ID. A long-format scoring occasion must have at most one rating per criterion.}
 \item{design}{Use \code{"crossed"} for a common rater pool or \code{"nested"} for separate pools within task.}
 \item{customWeights, weightCells}{Use equal weights summing to one by default. To specify the composite, paste tab-separated Criterion and Weight columns with one positive weight for every selected criterion. Supplied weights are used as entered.}
-\item{ratersA, ratersB, tasksA, tasksB}{Raters per task and tasks per person in the two candidate plans.}
+\item{ratersA, ratersB, tasksA, tasksB}{For each candidate plan, the number of raters and tasks per person. Crossed plans use the same raters across tasks. In nested plans the rater count applies to each task separately.}
 \item{planPlot, variancePlot, plotHeight, plotWidth}{Optional figures and JASP plot size options.}
 \item{showAssignment}{Show scoring sheet and rater overlap before complete-occasion selection.}
 }

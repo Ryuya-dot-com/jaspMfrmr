@@ -12,12 +12,16 @@
   list(fit = fit, warnings = unique(notes))
 }
 
-.ratingScaleTable <- function(title, data, columns, dependencies, position) {
+.ratingScaleTable <- function(title, data, columns, dependencies, position, intervalTitle = NULL) {
   table <- createJaspTable(title = title, dependencies = dependencies, position = position)
   for (key in names(columns)) {
     type <- if (is.integer(data[[key]])) "integer" else if (is.numeric(data[[key]])) "number" else "string"
-    table$addColumnInfo(name = key, title = columns[[key]], type = type)
+    table$addColumnInfo(name = key, title = columns[[key]], type = type,
+                        overtitle = if (key %in% c("Lower", "Upper")) intervalTitle)
   }
+  # Translate engine status values only; facet levels and other user data are labels.
+  for (key in intersect(names(columns), c("GStatus", "PhiStatus", "Status", "Uncertainty")))
+    data[[key]] <- gettext(data[[key]])
   table$setData(data[names(columns)])
   table
 }

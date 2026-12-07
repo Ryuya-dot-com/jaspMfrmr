@@ -5,3 +5,5 @@
 * Added person fair averages, common-plan expected ratings and conditional intervals, and rater or panel severity contrasts with direct overlap counts.
 * Added residual PCA loading plots with pairwise overlap and availability reasons.
 * Added generalizability and decision studies for fixed rubric composites, with crossed or task-nested raters and two adjustable scoring plans.
+* Added English and Japanese in-app help, a Japanese interface and results catalog, and distinct crossed and nested rater counts in D-study plans.
+* Added a synthetic speaking sheet and saved analysis, participant tasks for both trial phases, and an observer recording sheet.

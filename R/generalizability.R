@@ -89,7 +89,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
     table <- .ratingScaleTable(gettext("Fixed criterion composite"), b$weights,
       c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 1)
     table$addFootnote(gettextf("Complete scoring occasions: %d. Omitted occasions with a missing score or model ID: %d. All fixed criteria are required. SEM is in the units of the weighted score.", b$used, b$omitted))
-    if (is.character(g)) table$addFootnote(gettextf("G- and D-study unavailable: %s", g))
+    if (is.character(g)) table$addFootnote(gettextf("G- and D-study unavailable: %s", gettext(g)))
     jaspResults[["weights"]] <- table
   }
   if (is.character(g)) return()
@@ -110,7 +110,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
     d$Ratings <- d$TotalRatingsPerPerson * nrow(b$weights)
     if (is.null(jaspResults[["plans"]])) {
       table <- .ratingScaleTable(gettext("D-study scoring plans"), d, c(Plan = gettext("Plan"),
-        Rater = gettext("Raters per task"), Task = gettext("Tasks"), TotalRatingsPerPerson = gettext("Readings/person"),
+        Rater = if (nested) gettext("Raters per task") else gettext("Total raters"), Task = gettext("Tasks"), TotalRatingsPerPerson = gettext("Readings/person"),
         Ratings = gettext("Criterion ratings/person"), G = gettext("G (relative)"), Phi = gettext("Phi (absolute)"),
         RelSEM = gettext("Relative SEM"), AbsSEM = gettext("Absolute SEM"),
         GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), plans, 4)
@@ -123,7 +123,8 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
       fig <- createJaspPlot(title = gettext("Projected coefficients by scoring plan"), width = 610, height = 420,
                             dependencies = c(plans, "planPlot"), position = 6)
       jaspResults[["planFigure"]] <- fig
-      labels <- gettextf("Plan %s\nRaters: %d, tasks: %d", d$Plan, d$Rater, d$Task)
+      labels <- if (nested) gettextf("Plan %s\nRaters/task: %d, tasks: %d", d$Plan, d$Rater, d$Task)
+                else gettextf("Plan %s\nTotal raters: %d, tasks: %d", d$Plan, d$Rater, d$Task)
       points <- data.frame(Plan = rep(labels, 2L), Metric = rep(c(gettext("G (relative)"), gettext("Phi (absolute)")), each = nrow(d)),
                            Coefficient = c(d$G, d$Phi))
       fig$plotObject <- ggplot2::ggplot(points, ggplot2::aes(x = .data$Plan, y = .data$Coefficient)) +

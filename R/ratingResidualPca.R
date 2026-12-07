@@ -25,7 +25,7 @@
       eigenvalue = if (is.null(x$error)) x$pca$values[1L] else NA_real_,
       minPersons = if (length(overlap)) min(overlap) else NA_integer_,
       maxPersons = if (length(overlap)) max(overlap) else NA_integer_,
-      status = if (is.null(x$error)) gettext("Available") else x$error)
+      status = if (is.null(x$error)) gettext("Available") else gettext(x$error))
     if (is.null(x$error)) {
       fig <- createJaspPlot(title = gettextf("Residual loadings: %s", labels[i]),
                             width = 610, height = 420, dependencies = deps, position = 15 + i)

@@ -8,6 +8,14 @@ test_that("saved JASP scores and panel uncertainty match the pinned R engine", {
   analysis <- jsonlite::fromJSON(paste(readLines(saved, warn = FALSE), collapse = "\n"),
                                  simplifyVector = FALSE)$analyses[[1L]]
   rows <- function(key) do.call(rbind, lapply(analysis$results[[key]]$data, as.data.frame))
+  intervalHeaders <- c(fairScores = "Conditional 95% interval for the common-plan mean",
+                       panelContrast = "95% Wald interval for A minus B (logits)")
+  for (table in names(intervalHeaders)) {
+    fields <- analysis$results[[table]]$schema$fields
+    grouped <- Filter(function(field) !is.null(field$overTitle), fields)
+    expect_equal(vapply(grouped, "[[", "", "name"), c("Lower", "Upper"))
+    expect_equal(vapply(grouped, "[[", "", "overTitle"), rep(intervalHeaders[[table]], 2))
+  }
   plan <- data.frame(Rater = c("R01", "R02"), Task = c("Essay A", "Essay B"),
                      Criterion = c("Content", "Language"), Weight = c(1, 3))
   expect_equal(.ratingReferencePlan(fit, analysis$options), plan)

@@ -58,17 +58,14 @@ JASP の「設定 → 言語」で日本語を選びます。「多相ラッシ�
 2. **Project library** にJASP用ライブラリのディレクトリを、**Module name** に `jaspMfrmr` を入力します。
 3. モジュールメニューの **Install Developer Module** で読み込みます。[同梱の分析例](inst/examples/many-facet-rating-scale.jasp) を開くと、合成データ48人・768評定の列割り当て、4表、2図を確認できます。
 
-## ローカル開発で使う mfrmr
+## 同梱エンジンの復元
 
-このモジュールは mfrmr 0.4.1 のレビュー済みソースを使います。基準コミットは
-`01ad0f0e84a360be6db574ac901d674ce3e6ecc2`（ローカルタグ
-`jasp-baseline/0.4.1-review-fixes`）です。ソースアーカイブを
-`renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz` に同梱しています。
+[jaspMfrmr v0.1.0](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0) の **Source code (zip)** を展開するか、リポジトリの `v0.1.0` をチェックアウトしてください。そのディレクトリにモジュール、`renv.lock`、および `renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz` がそろいます。同梱するエンジンは [mfrmr v0.4.1 の配布ソース](https://github.com/Ryuya-dot-com/mfrmr/releases/tag/v0.4.1) と同一です。
 
 プロジェクト直下で次のコマンドを実行すると、アーカイブの内容を照合できます。
 
 ```sh
-printf '%s  %s\n' 09597fb2bad86fed2fc18a9c2886c8cb2e306d48f029fd296172b3185a2cbb76 renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz | shasum -a 256 -c -
+printf '%s  %s\n' 21ec75e2555a44a8f2c8bf826fd952e515315c8e1e6ccde57641017d4136a208 renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz | shasum -a 256 -c -
 ```
 
 同じディレクトリで R を起動し、プロジェクトのライブラリに復元します。
@@ -86,7 +83,7 @@ macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じR�
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-ja-trial")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-release")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
 

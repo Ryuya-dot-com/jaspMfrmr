@@ -8,10 +8,10 @@ ratingScale(data = NULL, version = "1", categoryCurves = FALSE,
   criteria = list(types = list(), value = list()),
   facets = list(types = list(), value = list()), fairAverage = FALSE, inspectOnly = FALSE, layout = "long",
   panelA = list(types = list(), value = list()), panelB = list(types = list(), value = list()),
-  person = list(types = list(), value = ""), planCells = "", planMode = "observed",
+  pcaGrouping = "facet", person = list(types = list(), value = ""), planCells = "", planMode = "observed",
   plotHeight = 320, plotWidth = 480,
   rater = list(types = list(), value = ""), ratingMax = 4, ratingMin = 0,
-  responseId = list(types = list(), value = ""), score = list(types = list(), value = ""),
+  residualPca = FALSE, responseId = list(types = list(), value = ""), score = list(types = list(), value = ""),
   showAssignment = FALSE, specifyRange = FALSE,
   wrightMap = FALSE, ...)
 }
@@ -26,6 +26,7 @@ ratingScale(data = NULL, version = "1", categoryCurves = FALSE,
   \item{planMode, planCells}{Use \code{"observed"} for equal weight per distinct observed facet combination or \code{"custom"} for tab-separated rows with facet names as headers and an optional positive Weight column.}
   \item{compareRaters, panelA, panelB}{Compare two disjoint sets of calibrated rater IDs. Each set receives equal weights within the set. Positive differences in logits indicate higher severity in A.}
   \item{categoryCurves, wrightMap}{Show the corresponding optional plot.}
+  \item{residualPca, pcaGrouping}{Show first residual-contrast loadings by facet (\code{"facet"}), by joint facet combinations (\code{"overall"}) or both. Unavailable correlations are reported with their reason.}
   \item{plotHeight, plotWidth}{JASP plot size options.}
   \item{specifyRange, ratingMin, ratingMax}{Use the scoring rubric endpoints. By default the range is inferred from the observed scores.}
   \item{...}{Named options from an older syntax version.}

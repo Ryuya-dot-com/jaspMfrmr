@@ -3,3 +3,5 @@
 * Added a many-facet rating scale analysis for long-format ratings, using the pinned mfrmr 0.4.1 engine.
 * Added criterion-wide scoring sheets, an input-row preview, counts of usable and missing ratings, and rater overlap by person and performance. Assignments can be inspected before calibration.
 * Added person fair averages, common-plan expected ratings and conditional intervals, and rater or panel severity contrasts with direct overlap counts.
+* Added residual PCA loading plots with pairwise overlap and availability reasons.
+* Added generalizability and decision studies for fixed rubric composites, with crossed or task-nested raters and two adjustable scoring plans.

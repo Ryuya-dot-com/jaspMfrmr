@@ -32,6 +32,8 @@
 #' @param person, Identifies the person whose performance was rated.
 #' @param planCells, Include a header for each model facet and optionally Weight. Paste tab-separated cells, with one row per combination.
 #' @param rater, Select the rater here to inspect overlap. The rater is included as a model facet.
+#' @param residualPca, Plot first-component loadings from correlations of person-averaged standardized residuals. A shared-person or variation problem can withhold an individual plot.
+#'    Defaults to \code{FALSE}.
 #' @param responseId, Identifies the same essay or recording within a person across raters. Used to count shared performances.
 #' @param score, Integer rating for each observation. Ordinal category labels must give their numeric scores.
 #' @param specifyRange, By default, the endpoints are the lowest and highest observed ratings. Enter the scoring rubric endpoints if either is absent.
@@ -53,6 +55,7 @@ ratingScale <- function(
           layout = "long",
           panelA = list(types = list(), value = list()),
           panelB = list(types = list(), value = list()),
+          pcaGrouping = "facet",
           person = list(types = list(), value = ""),
           planCells = "",
           planMode = "observed",
@@ -61,6 +64,7 @@ ratingScale <- function(
           rater = list(types = list(), value = ""),
           ratingMax = 4,
           ratingMin = 0,
+          residualPca = FALSE,
           responseId = list(types = list(), value = ""),
           score = list(types = list(), value = ""),
           showAssignment = FALSE,

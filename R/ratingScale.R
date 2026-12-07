@@ -90,6 +90,8 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
       c(FromCategory = gettext("From"), ToCategory = gettext("To"), Estimate = gettext("Threshold (logits)"),
         ModelSE = gettext("Model SE")), inputs, 4)
   }
+  if (isTRUE(options$residualPca) && is.null(jaspResults[["pcaSummary"]]))
+    .ratingResidualPca(jaspResults, fit, options$pcaGrouping, c(inputs, "residualPca", "pcaGrouping"))
   types <- c(wrightMap = "wright", categoryCurves = "category_curves")
   titles <- c(wrightMap = gettext("Wright map"), categoryCurves = gettext("Category probability curves"))
   for (key in names(types)) {

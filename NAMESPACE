@@ -1,3 +1,6 @@
 import(jaspBase)
 export(ratingScale)
 export(ratingScaleInternal)
+export(generalizability)
+export(generalizabilityInternal)
+importFrom(rlang,.data)

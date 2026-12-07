@@ -127,5 +127,18 @@ Form
         title: qsTr("Plots")
         CheckBox { name: "wrightMap"; label: qsTr("Wright map"); info: qsTr("Show persons and facet levels on the common logit scale.") }
         CheckBox { name: "categoryCurves"; label: qsTr("Category probability curves"); info: qsTr("Show the model probability of each rating category across the latent scale.") }
+        CheckBox
+        {
+            name: "residualPca"
+            label: qsTr("Residual PCA (first contrast)")
+            info: qsTr("Plot first-component loadings from correlations of person-averaged standardized residuals. A shared-person or variation problem can withhold an individual plot.")
+            RadioButtonGroup
+            {
+                name: "pcaGrouping"
+                RadioButton { value: "facet"; label: qsTr("Each facet separately"); checked: true }
+                RadioButton { value: "overall"; label: qsTr("Joint rating contexts") }
+                RadioButton { value: "both"; label: qsTr("Both groupings") }
+            }
+        }
     }
 }

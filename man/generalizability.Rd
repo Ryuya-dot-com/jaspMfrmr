@@ -1,0 +1,32 @@
+\name{generalizability}
+\alias{generalizability}
+\alias{generalizabilityInternal}
+\title{Generalizability and Decision Studies for Analytic Rubrics}
+\usage{
+generalizability(data = NULL, version = "1",
+  criteria = list(types = list(), value = list()),
+  criterion = list(types = list(), value = ""), customWeights = FALSE,
+  design = "crossed", layout = "wide", person = list(types = list(), value = ""),
+  planPlot = TRUE, plotHeight = 320, plotWidth = 480,
+  rater = list(types = list(), value = ""), ratersA = 2, ratersB = 1,
+  responseId = list(types = list(), value = ""), score = list(types = list(), value = ""),
+  showAssignment = FALSE, task = list(types = list(), value = ""), tasksA = 1,
+  tasksB = 2, variancePlot = TRUE, weightCells = "", ...)
+}
+\arguments{
+\item{data, version, ...}{Rating data, JASP syntax version and options from an older syntax version.}
+\item{layout, criteria, criterion, score}{Use one score column per fixed rubric criterion in wide format, or assign criterion and score in long format.}
+\item{person, rater, task, responseId}{Person, rater, task and optional within-person performance ID. A long-format scoring occasion must have at most one rating per criterion.}
+\item{design}{Use \code{"crossed"} for a common rater pool or \code{"nested"} for separate pools within task.}
+\item{customWeights, weightCells}{Use equal weights summing to one by default. To specify the composite, paste tab-separated Criterion and Weight columns with one positive weight for every selected criterion. Supplied weights are used as entered.}
+\item{ratersA, ratersB, tasksA, tasksB}{Raters per task and tasks per person in the two candidate plans.}
+\item{planPlot, variancePlot, plotHeight, plotWidth}{Optional figures and JASP plot size options.}
+\item{showAssignment}{Show scoring sheet and rater overlap before complete-occasion selection.}
+}
+\description{
+Estimates composite variance components from observed ratings by Henderson Method 1.
+Raters and tasks are random facets. Criteria and weights are fixed. Only scoring
+occasions with all criterion scores and model IDs contribute.
+}
+\value{JASP tables and optional figures for variance components, observed coefficients,
+projected G and Phi, relative and absolute SEM and per-person rating effort.}

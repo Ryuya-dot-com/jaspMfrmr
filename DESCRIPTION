@@ -6,14 +6,17 @@ Authors@R: c(
     person("Ryuya", "Komuro", role = c("aut", "cre"), email = "ryuya.komuro.c4@tohoku.ac.jp"),
     person("JASP Team", role = "ctb", comment = "Original module template"))
 Description: Inspects long or criterion-wide scoring sheets and fits a many-facet rating scale model in JASP.
-    Reports person and facet measures, category thresholds, fair averages and rater severity contrasts.
+    Reports person and facet measures, category thresholds, fair averages, rater severity contrasts and residual principal component plots.
+    Compares generalizability and decision study designs for fixed rubric composites.
 URL: https://github.com/Ryuya-dot-com/jaspMfrmr
 Website: https://github.com/Ryuya-dot-com/jaspMfrmr
 License: GPL (>= 2)
 Encoding: UTF-8
 Imports:
+  ggplot2,
   jaspBase,
-  mfrmr (== 0.4.1)
+  mfrmr (== 0.4.1),
+  rlang
 Suggests:
   jsonlite,
   testthat

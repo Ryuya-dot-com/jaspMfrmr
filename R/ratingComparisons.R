@@ -7,6 +7,10 @@
   if (!length(cells) || !nzchar(trimws(cells)))
     stop(gettextf("Paste a tab-separated plan with these facet headers: %s. Weight is optional.",
                   paste(facets, collapse = ", ")), call. = FALSE)
+  .ratingWeightCells(cells)
+}
+
+.ratingWeightCells <- function(cells) {
   con <- textConnection(cells)
   on.exit(close(con))
   widths <- utils::count.fields(con, sep = "\t", quote = "\"", comment.char = "")

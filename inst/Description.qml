@@ -22,4 +22,10 @@ Description
         func: "ratingScale"
         qml: "RatingScale.qml"
     }
+    Analysis
+    {
+        title: qsTr("Generalizability and Decision Studies")
+        func: "generalizability"
+        qml: "Generalizability.qml"
+    }
 }

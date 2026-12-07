@@ -1,4 +1,4 @@
-.ratingScaleInput <- function(dataset, options, decode = identity) {
+.ratingScaleInput <- function(dataset, options, decode = identity, integerScores = TRUE) {
   wide <- identical(options$layout, "wide")
   person <- options$person
   rater <- options$rater[nzchar(options$rater)]
@@ -18,9 +18,13 @@
     number <- suppressWarnings(as.numeric(raw))
     # Desktop represents an empty scale cell as NaN; the engine expects NA.
     number[is.na(raw)] <- NA_real_
-    bad <- which(!is.na(raw) & (!is.finite(number) | number != trunc(number) | abs(number) > .Machine$integer.max))
-    if (length(bad))
-      .quitAnalysis(gettextf("Ratings must be integer scores. Check column '%s', input row %d.", decoded(key), bad[1L]))
+    invalid <- !is.finite(number)
+    if (integerScores) invalid <- invalid | number != trunc(number) | abs(number) > .Machine$integer.max
+    bad <- which(!is.na(raw) & invalid)
+    if (length(bad)) {
+      message <- if (integerScores) gettext("Ratings must be integer scores.") else gettext("Scores must be finite numbers.")
+      .quitAnalysis(gettextf("%s Check column '%s', input row %d.", message, decoded(key), bad[1L]))
+    }
     number
   })
   n <- nrow(dataset)
@@ -48,7 +52,7 @@
        response = decoded(response), score = score, n = n)
 }
 
-.ratingScaleAudit <- function(input) {
+.ratingScaleAudit <- function(input, raterParent = NULL) {
   data <- input$data
   ids <- c(input$person, input$facets)
   for (key in c(ids, input$response)) {
@@ -67,6 +71,8 @@
   valid <- data[used, , drop = FALSE]
   person <- valid[[input$person]]
   rater <- if (length(input$rater)) valid[[input$rater]]
+  if (length(raterParent))
+    rater <- paste(encodeString(rater, quote = '"'), gettext("within"), encodeString(valid[[raterParent]], quote = '"'))
   performance <- rep(NA_character_, nrow(valid))
   repeats <- rep(FALSE, nrow(data))
   if (length(input$response)) {
@@ -118,8 +124,8 @@
        preview = utils::head(trace, 12L), issues = trace[!used | repeats, , drop = FALSE])
 }
 
-.ratingScaleShowAudit <- function(jaspResults, input, options, deps) {
-  audit <- .ratingScaleAudit(input)
+.ratingScaleShowAudit <- function(jaspResults, input, options, deps, raterParent = NULL) {
+  audit <- .ratingScaleAudit(input, raterParent)
   summary <- .ratingScaleTable(gettext("Scoring sheet"), audit$summary,
     c(inputRows = gettext("Input rows"), cells = gettext("Rating cells"), used = gettext("Used"),
       omitted = gettext("Omitted"), missingRatingOnly = gettext("Missing rating only"),

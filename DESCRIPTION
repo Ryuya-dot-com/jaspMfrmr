@@ -15,10 +15,11 @@ Encoding: UTF-8
 Imports:
   ggplot2,
   jaspBase,
-  mfrmr (== 0.4.1),
+  mfrmr (>= 0.4.1),
   rlang
 Suggests:
   jsonlite,
   testthat
 Remotes:
-  jasp-stats/jaspBase
+  jasp-stats/jaspBase,
+  Ryuya-dot-com/mfrmr@v0.4.1

@@ -1,3 +1,8 @@
+# Development version
+
+* Restore mfrmr from the GitHub release tag `v0.4.1`. The lockfile records the release commit.
+* The Phase A/B trial sheets, observer form and figure are available in `first-trial/` in the module source repository.
+
 # jaspMfrmr 0.1.0
 
 * Added a many-facet rating scale analysis for long-format ratings, using the mfrmr 0.4.1 release archive bundled with the module source.

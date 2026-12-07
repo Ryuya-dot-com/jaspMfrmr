@@ -14,8 +14,8 @@ JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票�
 
 JASP の「設定 → 言語」で日本語を選びます。「多相ラッシュ」から分析を開き、フォーム上部のヘルプ（ⓘ）を押すと、その分析の日本語ヘルプが開きます。英語で保存した例は、実施者が試用前に分析を再計算し、結果の表見出しも日本語になったことを確認してください。画面の言語を変えても、データの列名・水準名、貼り付ける見出し `Criterion` と `Weight` は元の表記を使います。
 
-- **Phase A** は[試用者の4課題](inst/first-trial/phase-a.docx)から始めます。最初の課題は[作文 CSV](inst/examples/rubric-wide.csv)を使い、スピーキング担当者には[スピーキング CSV](inst/examples/speaking-wide.csv)も選べます。残りの3課題では、下記の作文の得点比較・残差 PCA・採点計画の保存例を使います。
-- **Phase B** は4課題の観察を終えてから、[追加表示についての課題票](inst/first-trial/phase-b.docx)と[試用者用の2図](inst/first-trial/phase-b-figures.png)を一緒に渡します。課題1でスピーキングを使った人にも、左図で答案IDを探せるように[作文 CSV](inst/examples/rubric-wide.csv)を渡します。[観察者用の記録・照合シート](inst/first-trial/observer.docx)には課題別の根拠、案内前後の発言、S1〜S3 と再試用結果を記入できます。
+- **Phase A** は[試用者の4課題](first-trial/phase-a.docx)から始めます。最初の課題は[作文 CSV](inst/examples/rubric-wide.csv)を使い、スピーキング担当者には[スピーキング CSV](inst/examples/speaking-wide.csv)も選べます。残りの3課題では、下記の作文の得点比較・残差 PCA・採点計画の保存例を使います。
+- **Phase B** は4課題の観察を終えてから、[追加表示についての課題票](first-trial/phase-b.docx)と[試用者用の2図](first-trial/phase-b-figures.png)を一緒に渡します。課題1でスピーキングを使った人にも、左図で答案IDを探せるように[作文 CSV](inst/examples/rubric-wide.csv)を渡します。[観察者用の記録・照合シート](first-trial/observer.docx)には課題別の根拠、案内前後の発言、S1〜S3 と再試用結果を記入できます。
 - [スピーキングの保存例](inst/examples/speaking-wide.jasp)には、同じ CSV のデータ、列の割当、採点票の点検結果と調整後評点があります。録音は写真描写（Picture）と意見陳述（Opinion）の2課題で、課題達成度・流暢さ・明瞭さを各0〜3点で採点する合成例です。無誘導の入力課題では CSV を渡し、保存例は照合に使います。
 
 ### 作文の採点票で試す
@@ -58,32 +58,25 @@ JASP の「設定 → 言語」で日本語を選びます。「多相ラッシ�
 2. **Project library** にJASP用ライブラリのディレクトリを、**Module name** に `jaspMfrmr` を入力します。
 3. モジュールメニューの **Install Developer Module** で読み込みます。[同梱の分析例](inst/examples/many-facet-rating-scale.jasp) を開くと、合成データ48人・768評定の列割り当て、4表、2図を確認できます。
 
-## 同梱エンジンの復元
+## GitHub タグからのエンジン復元
 
-[jaspMfrmr v0.1.0](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0) の **Source code (zip)** を展開するか、リポジトリの `v0.1.0` をチェックアウトしてください。そのディレクトリにモジュール、`renv.lock`、および `renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz` がそろいます。同梱するエンジンは [mfrmr v0.4.1 の配布ソース](https://github.com/Ryuya-dot-com/mfrmr/releases/tag/v0.4.1) と同一です。
-
-プロジェクト直下で次のコマンドを実行すると、アーカイブの内容を照合できます。
-
-```sh
-printf '%s  %s\n' 21ec75e2555a44a8f2c8bf826fd952e515315c8e1e6ccde57641017d4136a208 renv/cellar/mfrmr/mfrmr_0.4.1.tar.gz | shasum -a 256 -c -
-```
-
-同じディレクトリで R を起動し、プロジェクトのライブラリに復元します。
-この手順は JASP 0.99 と同じ R 4.5.2（macOS arm64）で確認しています。
-初回は mfrmr を同梱ソースからビルドします。
+このチェックアウトでは、プロジェクト直下で R を起動し、次の手順で依存パッケージを復元します。`renv.lock` は [mfrmr v0.4.1](https://github.com/Ryuya-dot-com/mfrmr/releases/tag/v0.4.1) のコミットを記録しています。JASP 0.99 の macOS arm64 版に合わせる場合は R 4.5.2 を使います。
 
 ```r
-renv::restore(rebuild = "mfrmr")
-stopifnot(as.character(packageVersion("mfrmr")) == "0.4.1")
-find.package("mfrmr")
+renv::restore()
+engine <- packageDescription("mfrmr")
+stopifnot(engine$Version == "0.4.1",
+          identical(engine$RemoteSha, "05596cd20a3c11001a348351a1f5373d4f6e9044"))
 ```
+
+公開済みの [jaspMfrmr v0.1.0](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0) を再現する場合は、そのタグのソースZIPに同梱したアーカイブとREADMEを使います。初回試用の課題票・観察票・提示図は、このチェックアウトの [first-trial](first-trial/) にあります。
 
 macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じRセッションで次を実行します。`destination` には新規ディレクトリを指定してください。ヘルパーは固定したパッケージをコピーし、そのコピー内のネイティブライブラリをJASP内蔵Rにリンクします。ビルドにはXcode Command Line ToolsとPython 3を使用します。
 
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-release")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-github")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
 

@@ -490,7 +490,13 @@
     "mfrmr": {
       "Package": "mfrmr",
       "Version": "0.4.1",
-      "Source": "Cellar",
+      "Source": "GitHub",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "Ryuya-dot-com",
+      "RemoteRepo": "mfrmr",
+      "RemoteRef": "v0.4.1",
+      "RemoteSha": "05596cd20a3c11001a348351a1f5373d4f6e9044",
       "Requirements": [
         "Matrix",
         "R",
@@ -511,7 +517,7 @@
         "tools",
         "utils"
       ],
-      "Hash": "feaa4d4ac1dca539f0265cebb692cb07"
+      "Hash": "95bc68308ab01cdb59e333843948de40"
     },
     "mgcv": {
       "Package": "mgcv",

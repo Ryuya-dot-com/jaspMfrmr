@@ -1,12 +1,22 @@
 # jaspMfrmr
 
-JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、多相ラッシュ評定尺度モデルを実行できます。1行を1件の評定とする縦長データを使います。
+JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票の割当を点検し、多相ラッシュ評定尺度モデルを実行できます。**One rating column** は1行1評定、**One column per criterion** は1行に1人の評価者が同じ答案に付けた観点別の評点を並べる形式です。
 
 | 入力 | 割り当てる列 |
 | --- | --- |
 | Person ID | 採点される受験者・対象者の識別子 |
-| Facets | 評価者、観点などの識別子を1列以上 |
-| Rating | 整数の評点。順序尺度の列は数値のカテゴリラベルを用いる |
+| Rater ID | 評価者。指定するとモデルと割当表の両方で使用 |
+| Performance ID | 受験者内で同じ作文・録音を識別するID。共有答案を数えるときに指定 |
+| Other facets | 課題などの識別子。ロング形式では観点もここに指定 |
+| Rating / Criterion score columns | ロングでは評点1列、ワイドでは観点ごとの整数評点列。順序尺度のカテゴリラベルには数値を使う |
+
+### 作文の採点票で試す
+
+[設定と結果を保存した JASP 例](inst/examples/rubric-wide.jasp)を開くと、入力表・共有答案・推定結果をすぐ確認できます。
+
+[ワイドの採点票](inst/examples/rubric-wide.csv)を開き、Person ID に `Person`、Rater ID に `Rater`、Performance ID に `Performance`、Other facets に `Task` を指定します。**One column per criterion** を選び、`Content`・`Organization`・`Language` を観点得点列に入れます。この例の規準は0～3点です。[同じデータのロング版](inst/examples/rubric-long.csv)では `Criterion` を Other facets に加え、`Score` を Rating に指定します。
+
+**Inspect assignments without fitting the model** で推定前に割当を点検できます。ワイドの15入力行は45評定セルに対応し、7行目の空欄1件を除いた44件（6人・12答案・3評価者）が使われます。1行目の0点は有効です。各評価者ペアが共通に採点した受験者は4人、同じ答案は1件です。共有答案の表で答案と評価者を確認できます。答案IDを省略した場合や比較対象の評価者に答案IDの欠測がある場合、共有答案数は不明です。ロング形式では **Show scoring sheet and rater overlap** で同じ表を表示できます。
 
 各ファセットに共通の閾値を置き、MMLで較正します。評定尺度の両端は観測値から取得します。採点規準の最低点・最高点が観測されていない場合は **Specify possible rating range** で指定できます。
 

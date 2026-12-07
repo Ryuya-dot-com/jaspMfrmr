@@ -19,12 +19,15 @@
 
 #' Many-Facet Rating Scale Model
 #'
-#' Fit a many-facet rating scale model by marginal maximum likelihood. Each row represents one rating. All facets share the same category thresholds.
+#' Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds.
 #'
 #' @param categoryCurves, Show the model probability of each rating category across the latent scale.
 #'    Defaults to \code{FALSE}.
-#' @param facets, Select one or more facets, such as rater or criterion. Higher facet measures correspond to lower expected ratings.
+#' @param criteria, Select the integer rating columns. Each column name identifies a criterion. A blank cell is a missing rating.
+#' @param facets, Select additional facets such as task. For long data include the criterion here. Higher facet measures correspond to lower expected ratings.
 #' @param person, Identifies the person whose performance was rated.
+#' @param rater, Select the rater here to inspect overlap. The rater is included as a model facet.
+#' @param responseId, Identifies the same essay or recording within a person across raters. Used to count shared performances.
 #' @param score, Integer rating for each observation. Ordinal category labels must give their numeric scores.
 #' @param specifyRange, By default, the endpoints are the lowest and highest observed ratings. Enter the scoring rubric endpoints if either is absent.
 #'    Defaults to \code{FALSE}.
@@ -36,13 +39,19 @@ ratingScale <- function(
           data = NULL,
           version = "1",
           categoryCurves = FALSE,
+          criteria = list(types = list(), value = list()),
           facets = list(types = list(), value = list()),
+          inspectOnly = FALSE,
+          layout = "long",
           person = list(types = list(), value = ""),
           plotHeight = 320,
           plotWidth = 480,
+          rater = list(types = list(), value = ""),
           ratingMax = 4,
           ratingMin = 0,
+          responseId = list(types = list(), value = ""),
           score = list(types = list(), value = ""),
+          showAssignment = FALSE,
           specifyRange = FALSE,
           wrightMap = FALSE,
           ...) {
@@ -61,7 +70,7 @@ ratingScale <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("facets", "person", "score")
+   optionsWithFormula <- c("criteria", "facets", "person", "rater", "responseId", "score")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

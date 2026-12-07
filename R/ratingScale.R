@@ -1,26 +1,9 @@
-.ratingScaleFit <- function(dataset, options, decode = identity) {
-  facets <- unlist(options$facets, use.names = FALSE)
-  roles <- c(options$person, facets, options$score)
-  if (anyDuplicated(roles) || !all(roles %in% names(dataset)))
-    .quitAnalysis(gettext("Assign a different data column to each role."))
-
-  ratings <- dataset[[options$score]]
-  if (is.factor(ratings))
-    ratings <- as.character(ratings)
-  values <- suppressWarnings(as.numeric(ratings))
-  if (any(!is.na(ratings) & (!is.finite(values) | values != trunc(values))))
-    .quitAnalysis(gettext("Ratings must be integer scores. Use numeric category labels for an ordinal column."))
-
-  data <- dataset[roles]
-  data[[options$score]] <- values
-  labels <- stats::setNames(decode(roles), roles)
-  names(data) <- unname(labels)
+.ratingScaleFit <- function(dataset, options, decode = identity, input = .ratingScaleInput(dataset, options, decode)) {
   minScore <- if (isTRUE(options$specifyRange)) options$ratingMin
   maxScore <- if (isTRUE(options$specifyRange)) options$ratingMax
   notes <- character()
   fit <- tryCatch(withCallingHandlers(
-    mfrmr::fit_mfrm(data, person = unname(labels[options$person]), facets = unname(labels[facets]),
-                    score = unname(labels[options$score]),
+    mfrmr::fit_mfrm(input$data, person = input$person, facets = input$facets, score = input$score,
                     model = "RSM", method = "MML", rating_min = minScore, rating_max = maxScore),
     warning = function(w) {
       notes <<- c(notes, conditionMessage(w))
@@ -40,17 +23,30 @@
 }
 
 ratingScaleInternal <- function(jaspResults, dataset, options) {
-  inputs <- c("person", "facets", "score", "specifyRange", "ratingMin", "ratingMax")
+  wide <- identical(options$layout, "wide")
+  selection <- c("layout", "person", "facets", "rater", "responseId", if (wide) "criteria" else "score")
+  inputs <- c(selection, "specifyRange", "ratingMin", "ratingMax", "inspectOnly")
+  scores <- if (wide) unlist(options$criteria) else options$score
   if (!length(options$person) || !nzchar(options$person) ||
-      !length(unlist(options$facets)) || !all(nzchar(unlist(options$facets))) ||
-      !length(options$score) || !nzchar(options$score)) {
+      (!wide && !any(nzchar(c(options$rater, unlist(options$facets))))) ||
+      !length(scores) || !all(nzchar(scores))) {
     jaspResults[["instructions"]] <- createJaspHtml(
-      text = gettext("Assign a person ID, one or more facets, and a rating to fit the model."),
-      dependencies = c("person", "facets", "score"))
+      text = if (wide) gettext("Assign a person ID and the criterion score columns.")
+             else gettext("Assign a person ID, a rater or other facet, and a rating."),
+      dependencies = selection)
     return()
   }
+  input <- NULL
+  if ((wide || isTRUE(options$showAssignment) || isTRUE(options$inspectOnly)) && is.null(jaspResults[["scoringSheet"]])) {
+    input <- .ratingScaleInput(dataset, options, decodeColNames)
+    .ratingScaleShowAudit(jaspResults, input, options, c(inputs, "showAssignment"))
+  }
+  if (isTRUE(options$inspectOnly))
+    return()
   if (is.null(jaspResults[["calibration"]]))
-    jaspResults[["calibration"]] <- createJaspState(.ratingScaleFit(dataset, options, decodeColNames), dependencies = inputs)
+    jaspResults[["calibration"]] <- createJaspState(
+      .ratingScaleFit(dataset, options, input = if (is.null(input)) .ratingScaleInput(dataset, options, decodeColNames) else input),
+      dependencies = inputs)
   calibration <- jaspResults[["calibration"]]$object
   fit <- calibration$fit
   persons <- as.data.frame(fit, component = "person")

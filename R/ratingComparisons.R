@@ -39,7 +39,7 @@
       data <- cbind(data, ref[match(data$Person, ref$Person), c("Estimate", "Lower", "Upper", "Uncertainty")])
       cols <- c(cols, Estimate = gettext("Common-plan mean"), Lower = gettext("Lower bound"),
                 Upper = gettext("Upper bound"), Uncertainty = gettext("Interval status"))
-      note <- gettext("The common-plan mean uses each person's EAP. The 95% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale.")
+      note <- gettextf("The common-plan mean uses each person's EAP. The 95%% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale.")
       plan <- fair$reference_plan
       # JASP column keys must stay distinct from arbitrary facet names.
       labels <- c(fit$encoding$base_facets, gettext("Normalized weight"))
@@ -50,7 +50,7 @@
     }
   }
   table <- .ratingScaleTable(gettext("Person fair averages"), data, cols, deps, 12,
-                             intervalTitle = gettext("Conditional 95% interval for the common-plan mean"))
+                             intervalTitle = gettextf("Conditional 95%% interval for the common-plan mean"))
   table$addFootnote(gettext("Fair(M) is the model-expected rating at the mean facet locations on the original rating scale."))
   if (!is.null(note)) table$addFootnote(note)
   jaspResults[["fairScores"]] <- table
@@ -89,8 +89,8 @@
       Estimate = gettext("A minus B (logits)"), SE = gettext("Model SE"), Lower = gettext("Lower bound"),
       Upper = gettext("Upper bound"), SharedPersons = gettext("Shared persons"),
       SharedResponses = gettext("Shared performances"), Status = gettext("Inference status")), deps, 14,
-      intervalTitle = gettext("95% Wald interval for A minus B (logits)"))
-    table$addFootnote(gettextf("Weight per rater: +1/%d in A and -1/%d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance.",
+      intervalTitle = gettextf("95%% Wald interval for A minus B (logits)"))
+    table$addFootnote(gettextf("Weight per rater: +1/%1$d in A and -1/%2$d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance.",
                                length(options$panelA), length(options$panelB)))
     table$addFootnote(gettext("MML uses the common person population model and observed assignments. Zero shared performances indicates no direct performance overlap; other facets or persons can provide indirect links. Shared performances are unknown without complete performance IDs for the two panels."))
   }

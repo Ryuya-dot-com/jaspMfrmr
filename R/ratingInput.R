@@ -23,7 +23,7 @@
     bad <- which(!is.na(raw) & invalid)
     if (length(bad)) {
       message <- if (integerScores) gettext("Ratings must be integer scores.") else gettext("Scores must be finite numbers.")
-      .quitAnalysis(gettextf("%s Check column '%s', input row %d.", message, decoded(key), bad[1L]))
+      .quitAnalysis(gettextf("%1$s Check column '%2$s', input row %3$d.", message, decoded(key), bad[1L]))
     }
     number
   })

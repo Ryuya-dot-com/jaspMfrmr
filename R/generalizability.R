@@ -88,7 +88,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
   if (is.null(jaspResults[["weights"]])) {
     table <- .ratingScaleTable(gettext("Fixed criterion composite"), b$weights,
       c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 1)
-    table$addFootnote(gettextf("Complete scoring occasions: %d. Omitted occasions with a missing score or model ID: %d. All fixed criteria are required. SEM is in the units of the weighted score.", b$used, b$omitted))
+    table$addFootnote(gettextf("Complete scoring occasions: %1$d. Omitted occasions with a missing score or model ID: %2$d. All fixed criteria are required. SEM is in the units of the weighted score.", b$used, b$omitted))
     if (is.character(g)) table$addFootnote(gettextf("G- and D-study unavailable: %s", gettext(g)))
     jaspResults[["weights"]] <- table
   }
@@ -96,7 +96,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
   if (is.null(jaspResults[["components"]])) {
     table <- .ratingScaleTable(gettext("G-study variance components"), g$variance_components,
       c(Component = gettext("Component"), RawEstimate = gettext("Raw variance"), Estimate = gettext("Variance used"),
-        PercentVariance = gettext("Variance (%)")), deps, 2)
+        PercentVariance = gettextf("Variance (%%)")), deps, 2)
     table$addFootnote(gettext("Henderson Method 1. Composite components include cross-criterion covariance; negative variance estimates are set to zero for projection."))
     jaspResults[["components"]] <- table
     jaspResults[["observed"]] <- .ratingScaleTable(gettext("Observed assignment"), g$g_study_summary,
@@ -123,8 +123,8 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
       fig <- createJaspPlot(title = gettext("Projected coefficients by scoring plan"), width = 610, height = 420,
                             dependencies = c(plans, "planPlot"), position = 6)
       jaspResults[["planFigure"]] <- fig
-      labels <- if (nested) gettextf("Plan %s\nRaters/task: %d, tasks: %d", d$Plan, d$Rater, d$Task)
-                else gettextf("Plan %s\nTotal raters: %d, tasks: %d", d$Plan, d$Rater, d$Task)
+      labels <- if (nested) gettextf("Plan %1$s\nRaters/task: %2$d, tasks: %3$d", d$Plan, d$Rater, d$Task)
+                else gettextf("Plan %1$s\nTotal raters: %2$d, tasks: %3$d", d$Plan, d$Rater, d$Task)
       points <- data.frame(Plan = rep(labels, 2L), Metric = rep(c(gettext("G (relative)"), gettext("Phi (absolute)")), each = nrow(d)),
                            Coefficient = c(d$G, d$Phi))
       fig$plotObject <- ggplot2::ggplot(points, ggplot2::aes(x = .data$Plan, y = .data$Coefficient)) +

@@ -44,8 +44,8 @@ msgid "Score weight"
 msgstr "得点の重み"
 
 #, c-format
-msgid "Complete scoring occasions: %d. Omitted occasions with a missing score or model ID: %d. All fixed criteria are required. SEM is in the units of the weighted score."
-msgstr "全観点がそろった採点機会は %d 件、評点またはモデル用 ID の欠測で除外した採点機会は %d 件です。すべての固定観点が必要です。SEM は加重合成得点の単位で示します。"
+msgid "Complete scoring occasions: %1$d. Omitted occasions with a missing score or model ID: %2$d. All fixed criteria are required. SEM is in the units of the weighted score."
+msgstr "全観点がそろった採点機会は %1$d 件、評点またはモデル用 ID の欠測で除外した採点機会は %2$d 件です。すべての固定観点が必要です。SEM は加重合成得点の単位で示します。"
 
 #, c-format
 msgid "G- and D-study unavailable: %s"
@@ -63,8 +63,9 @@ msgstr "分散の生推定値"
 msgid "Variance used"
 msgstr "予測に使う分散"
 
-msgid "Variance (%)"
-msgstr "分散の割合（%）"
+#, c-format
+msgid "Variance (%%)"
+msgstr "分散の割合（%%）"
 
 msgid "Henderson Method 1. Composite components include cross-criterion covariance; negative variance estimates are set to zero for projection."
 msgstr "Henderson の第1法を使用。合成得点の分散成分には観点間の共分散を含めます。負の分散推定値は計画の予測時に 0 とします。"
@@ -124,12 +125,12 @@ msgid "Projected coefficients by scoring plan"
 msgstr "採点計画別の予測係数"
 
 #, c-format
-msgid "Plan %s\nRaters/task: %d, tasks: %d"
-msgstr "計画 %s\n各課題 %d 人、%d 課題"
+msgid "Plan %1$s\nRaters/task: %2$d, tasks: %3$d"
+msgstr "計画 %1$s\n各課題 %2$d 人、%3$d 課題"
 
 #, c-format
-msgid "Plan %s\nTotal raters: %d, tasks: %d"
-msgstr "計画 %s\n評価者総数 %d 人、%d 課題"
+msgid "Plan %1$s\nTotal raters: %2$d, tasks: %3$d"
+msgstr "計画 %1$s\n評価者総数 %2$d 人、%3$d 課題"
 
 msgid "Projected coefficient"
 msgstr "予測係数"
@@ -169,17 +170,20 @@ msgstr "下限"
 msgid "Upper bound"
 msgstr "上限"
 
-msgid "Conditional 95% interval for the common-plan mean"
-msgstr "共通計画の期待評点の条件付き95%区間"
+#, c-format
+msgid "Conditional 95%% interval for the common-plan mean"
+msgstr "共通計画の期待評点の条件付き95%%区間"
 
-msgid "95% Wald interval for A minus B (logits)"
-msgstr "A − B の95% Wald区間（ロジット）"
+#, c-format
+msgid "95%% Wald interval for A minus B (logits)"
+msgstr "A − B の95%% Wald区間（ロジット）"
 
 msgid "Interval status"
 msgstr "区間の推定状態"
 
-msgid "The common-plan mean uses each person's EAP. The 95% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale."
-msgstr "共通計画の期待評点は各受験者の EAP を使います。95%区間は、較正値と計画の重みを固定し、正規近似による能力の条件付き事後区間を元の評点尺度上の期待評点に換算したものです。"
+#, c-format
+msgid "The common-plan mean uses each person's EAP. The 95%% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale."
+msgstr "共通計画の期待評点は各受験者の EAP を使います。95%%区間は、較正値と計画の重みを固定し、正規近似による能力の条件付き事後区間を元の評点尺度上の期待評点に換算したものです。"
 
 msgid "Normalized weight"
 msgstr "合計1に換算した重み"
@@ -234,8 +238,8 @@ msgid "Inference status"
 msgstr "推論状態"
 
 #, c-format
-msgid "Weight per rater: +1/%d in A and -1/%d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance."
-msgstr "評価者1人の重みは A が +1/%d、B が −1/%d です。正の差は A の方が厳しい向きです。95%% Wald 区間はモデルで同時推定した共分散を使います。"
+msgid "Weight per rater: +1/%1$d in A and -1/%2$d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance."
+msgstr "評価者1人の重みは A が +1/%1$d、B が −1/%2$d です。正の差は A の方が厳しい向きです。95%% Wald 区間はモデルで同時推定した共分散を使います。"
 
 msgid "MML uses the common person population model and observed assignments. Zero shared performances indicates no direct performance overlap; other facets or persons can provide indirect links. Shared performances are unknown without complete performance IDs for the two panels."
 msgstr "周辺最尤法は共通の受験者母集団を仮定し、観測された割当を使います。共有答案が 0 件でも、他のファセットや受験者を介して間接的につながることがあります。いずれかのパネルで答案 ID が欠ける場合、共有答案数は不明です。"
@@ -250,8 +254,8 @@ msgid "Scores must be finite numbers."
 msgstr "評点は有限の数値で入力してください。"
 
 #, c-format
-msgid "%s Check column '%s', input row %d."
-msgstr "%s 「%s」列の入力行 %d を確認してください。"
+msgid "%1$s Check column '%2$s', input row %3$d."
+msgstr "%1$s 「%2$s」列の入力行 %3$d を確認してください。"
 
 msgid "Used"
 msgstr "採用"

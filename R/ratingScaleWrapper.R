@@ -17,33 +17,42 @@
 
 # This is a generated file. Don't change it!
 
-#' Loading data
+#' Many-Facet Rating Scale Model
 #'
-#' This example shows how to load a dataset and output it as a table
+#' Fit a many-facet rating scale model by marginal maximum likelihood. Each row represents one rating. All facets share the same category thresholds.
 #'
-#' @param nominalOrOrdinalVariables, Only nominal or ordinal variable are available. Choose one of them.
-#' @param ts, This info entry adds documentation to the (i) icon in the analysis file. E.g., Specify variable containing the time.
-#' @param xs, This info entry adds documentation to the (i) icon in the analysis file. E.g., Specify variable containing the positions.
+#' @param categoryCurves, Show the model probability of each rating category across the latent scale.
+#'    Defaults to \code{FALSE}.
+#' @param facets, Select one or more facets, such as rater or criterion. Higher facet measures correspond to lower expected ratings.
+#' @param person, Identifies the person whose performance was rated.
+#' @param score, Integer rating for each observation. Ordinal category labels must give their numeric scores.
+#' @param specifyRange, By default, the endpoints are the lowest and highest observed ratings. Enter the scoring rubric endpoints if either is absent.
+#'    Defaults to \code{FALSE}.
+#' @param wrightMap, Show persons and facet levels on the common logit scale.
+#'    Defaults to \code{FALSE}.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
-processTable <- function(
+ratingScale <- function(
           data = NULL,
           version = "1",
-          checkedFactor = "",
-          nominalOrOrdinalVariables = list(types = "unknown", value = ""),
+          categoryCurves = FALSE,
+          facets = list(types = list(), value = list()),
+          person = list(types = list(), value = ""),
           plotHeight = 320,
           plotWidth = 480,
-          ts = list(types = list(), value = ""),
-          values = list(),
-          xs = list(types = list(), value = ""),
+          ratingMax = 4,
+          ratingMin = 0,
+          score = list(types = list(), value = ""),
+          specifyRange = FALSE,
+          wrightMap = FALSE,
           ...) {
 
    options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
    options <- c(options, list(...))
    if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
-      stop("The extra options given to processTable must be named, each name once.")
+      stop("The extra options given to ratingScale must be named, each name once.")
    if (...length() > 0L && missing(version))
-      stop("processTable has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
+      stop("ratingScale has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
@@ -52,11 +61,11 @@ processTable <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("checkedFactor", "nominalOrOrdinalVariables", "ts", "values", "xs")
+   optionsWithFormula <- c("facets", "person", "score")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 
    # Options not given in the call get their default from the form, which can depend on the other options.
    options <- options[names(options) %in% names(match.call())[-1L]]
-   return(jaspBase::runWrappedAnalysis("jaspModuleTemplate", "processTable", "LoadingData.qml", options, version, TRUE))
+   return(jaspBase::runWrappedAnalysis("jaspMfrmr", "ratingScale", "RatingScale.qml", options, version, TRUE))
 }

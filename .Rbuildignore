@@ -1,4 +1,9 @@
 ^renv$
+^tools/prepare-jasp-macos\.py$
+^\.github$
+^\.editorconfig$
+(^|/)\.gitkeep$
+^LICENSE$
 ^renv\.lock$
 ^.*\.Rproj$
 ^\.Rproj\.user$

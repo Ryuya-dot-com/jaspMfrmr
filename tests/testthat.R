@@ -1,4 +1,4 @@
-library(jaspTools)
 library(testthat)
+library(jaspMfrmr)
 
-jaspTools::runTestsTravis(module = getwd())
+test_check("jaspMfrmr")

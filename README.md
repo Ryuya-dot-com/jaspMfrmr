@@ -1,4 +1,4 @@
-# jaspMfrmr
+# jaspMfrmr 0.1.0
 
 JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票の割当を点検し、多相ラッシュ評定尺度モデルを実行できます。**One rating column** は1行1評定、**One column per criterion** は1行に1人の評価者が同じ答案に付けた観点別の評点を並べる形式です。
 
@@ -64,6 +64,6 @@ macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じR�
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-dev")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```

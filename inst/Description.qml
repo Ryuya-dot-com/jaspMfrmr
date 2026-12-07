@@ -6,7 +6,7 @@ Description
     name: "jaspMfrmr"
     title: qsTr("Many-Facet Rasch")
     description: qsTr("Inspect scoring sheets and estimate person and facet measures.")
-    version: "0.1.4"
+    version: "0.1.0"
     author: "Ryuya Komuro"
     maintainer: "Ryuya Komuro"
     website: "https://github.com/Ryuya-dot-com/jaspMfrmr"

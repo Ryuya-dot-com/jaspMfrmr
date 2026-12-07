@@ -1,7 +1,7 @@
 Package: jaspMfrmr
 Type: Package
 Title: Many-Facet Rasch Measurement for JASP
-Version: 0.1.4
+Version: 0.1.0
 Authors@R: c(
     person("Ryuya", "Komuro", role = c("aut", "cre"), email = "ryuya.komuro.c4@tohoku.ac.jp"),
     person("JASP Team", role = "ctb", comment = "Original module template"))

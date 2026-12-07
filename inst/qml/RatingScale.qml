@@ -82,6 +82,48 @@ Form
 
     Group
     {
+        title: qsTr("Adjusted scores and rater comparisons")
+        columns: 1
+        CheckBox
+        {
+            name: "fairAverage"
+            label: qsTr("Person fair averages")
+            info: qsTr("Show the observed mean and Fair(M) on the original rating scale.")
+            CheckBox
+            {
+                name: "commonPlan"
+                label: qsTr("Score everyone on a common rating plan")
+                RadioButtonGroup
+                {
+                    name: "planMode"
+                    RadioButton { value: "observed"; label: qsTr("Equal weight to each distinct observed facet combination"); checked: true }
+                    RadioButton { id: customPlan; value: "custom"; label: qsTr("Specify combinations and weights") }
+                }
+                TextArea
+                {
+                    name: "planCells"
+                    title: qsTr("Paste plan from a spreadsheet")
+                    visible: customPlan.checked
+                    info: qsTr("Include a header for each model facet and optionally Weight. Paste tab-separated cells, with one row per combination.")
+                    useTabAsSpaces: false
+                }
+            }
+        }
+        CheckBox
+        {
+            name: "compareRaters"
+            label: qsTr("Compare rater or panel severity (A minus B)")
+            info: qsTr("Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel.")
+            VariablesForm
+            {
+                AvailableVariablesList { name: "availableRaters"; title: qsTr("Raters"); source: [{ name: "rater", use: "levels" }] }
+                AssignedVariablesList { name: "panelA"; title: qsTr("Panel A") }
+                AssignedVariablesList { name: "panelB"; title: qsTr("Panel B") }
+            }
+        }
+    }
+    Group
+    {
         title: qsTr("Plots")
         CheckBox { name: "wrightMap"; label: qsTr("Wright map"); info: qsTr("Show persons and facet levels on the common logit scale.") }
         CheckBox { name: "categoryCurves"; label: qsTr("Category probability curves"); info: qsTr("Show the model probability of each rating category across the latent scale.") }

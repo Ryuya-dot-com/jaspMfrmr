@@ -28,6 +28,11 @@
   ids <- c(person, facets, response)
   data <- as.data.frame(dataset)[source, ids, drop = FALSE]
   names(data) <- decoded(ids)
+  if (length(response)) {
+    id <- trimws(as.character(data[[decoded(response)]]))
+    id[!nzchar(id)] <- NA_character_
+    data[[decoded(response)]] <- id
+  }
   person <- decoded(person)
   facets <- decoded(facets)
   if (wide) {

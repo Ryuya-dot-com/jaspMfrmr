@@ -4,9 +4,12 @@
 \title{Many-Facet Rating Scale Model}
 \usage{
 ratingScale(data = NULL, version = "1", categoryCurves = FALSE,
+  commonPlan = FALSE, compareRaters = FALSE,
   criteria = list(types = list(), value = list()),
-  facets = list(types = list(), value = list()), inspectOnly = FALSE, layout = "long",
-  person = list(types = list(), value = ""), plotHeight = 320, plotWidth = 480,
+  facets = list(types = list(), value = list()), fairAverage = FALSE, inspectOnly = FALSE, layout = "long",
+  panelA = list(types = list(), value = list()), panelB = list(types = list(), value = list()),
+  person = list(types = list(), value = ""), planCells = "", planMode = "observed",
+  plotHeight = 320, plotWidth = 480,
   rater = list(types = list(), value = ""), ratingMax = 4, ratingMin = 0,
   responseId = list(types = list(), value = ""), score = list(types = list(), value = ""),
   showAssignment = FALSE, specifyRange = FALSE,
@@ -19,6 +22,9 @@ ratingScale(data = NULL, version = "1", categoryCurves = FALSE,
   \item{person, facets, score}{Person ID, other model facets and, for long-format data, the integer rating column.}
   \item{rater, responseId}{Optional rater facet and within-person performance identifier. The performance identifier distinguishes shared essays or recordings across raters.}
   \item{showAssignment, inspectOnly}{Show an input preview, counts and rater overlap. Wide input always shows these tables. Inspection alone skips model fitting.}
+  \item{fairAverage, commonPlan}{Show observed means and Fair(M). Optionally score each person on the same plan and transform their conditional posterior interval to the rating scale.}
+  \item{planMode, planCells}{Use \code{"observed"} for equal weight per distinct observed facet combination or \code{"custom"} for tab-separated rows with facet names as headers and an optional positive Weight column.}
+  \item{compareRaters, panelA, panelB}{Compare two disjoint sets of calibrated rater IDs. Each set receives equal weights within the set. Positive differences in logits indicate higher severity in A.}
   \item{categoryCurves, wrightMap}{Show the corresponding optional plot.}
   \item{plotHeight, plotWidth}{JASP plot size options.}
   \item{specifyRange, ratingMin, ratingMax}{Use the scoring rubric endpoints. By default the range is inferred from the observed scores.}
@@ -32,5 +38,7 @@ measures indicate lower expected ratings at the same person measure.
 \value{
 JASP results containing the calibration summary and, when inference is ready,
 person EAP estimates and posterior standard deviations, facet measures, common
-thresholds and selected plots.
+thresholds and selected plots. Optional tables describe person fair averages,
+the common rating plan and a rater severity contrast with its overlap counts
+and inference status.
 }

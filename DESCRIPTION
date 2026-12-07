@@ -1,12 +1,12 @@
 Package: jaspMfrmr
 Type: Package
 Title: Many-Facet Rasch Measurement for JASP
-Version: 0.1.3
+Version: 0.1.4
 Authors@R: c(
     person("Ryuya", "Komuro", role = c("aut", "cre"), email = "ryuya.komuro.c4@tohoku.ac.jp"),
     person("JASP Team", role = "ctb", comment = "Original module template"))
 Description: Inspects long or criterion-wide scoring sheets and fits a many-facet rating scale model in JASP.
-    Reports person and facet measures, common category thresholds and model diagnostics.
+    Reports person and facet measures, category thresholds, fair averages and rater severity contrasts.
 URL: https://github.com/Ryuya-dot-com/jaspMfrmr
 Website: https://github.com/Ryuya-dot-com/jaspMfrmr
 License: GPL (>= 2)
@@ -15,6 +15,7 @@ Imports:
   jaspBase,
   mfrmr (== 0.4.1)
 Suggests:
+  jsonlite,
   testthat
 Remotes:
   jasp-stats/jaspBase

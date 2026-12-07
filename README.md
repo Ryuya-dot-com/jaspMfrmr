@@ -22,6 +22,14 @@ JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票�
 
 結果には推定に使用した評定数、連結成分数、全評定が最低点または最高点だった人数、収束・推論の状態が表示されます。推論可能な場合は受験者のEAPと事後標準偏差、ファセット測度とモデル標準誤差、共通閾値が表示されます。Wright map と Category probability curves は同じ推定結果から追加できます。
 
+### 個人の調整後評点と評価者差を読む
+
+[比較設定を保存した作文例](inst/examples/rubric-comparisons.jasp)では、**Person fair averages** で各受験者の評定数、観測平均、平均的なファセット位置でのモデル期待評点 Fair(M) を確認できます。**Score everyone on a common rating plan** を選ぶと、全員を同じ条件で採点した場合の期待評点も並びます。観測された評価者・課題・観点の組合せを均等に扱うか、**Specify combinations and weights** で計画を指定します。表計算ソフトから、各ファセットを列にした表を見出し付きで貼り付けます。列名と水準名は分析で使用した表記に合わせます。任意の `Weight` 列には正の重みを指定し、省略すると各行が等重みになります。出力には合計1に換算した重みが残ります。
+
+例では「R01・Essay A・Content」に25%、「R02・Essay B・Language」に75%を割り当てています。P01 の観測平均は1.00点、Fair(M) は1.11点、この計画での期待評点は1.32点です（0～3点）。95%区間［0.96, 1.70］は、較正値と計画の重みを固定し、本人の能力の事後不確実性を期待評点に換算したものです。
+
+**Compare rater or panel severity (A minus B)** では、Rater ID の水準から左右のパネルを選びます。各側1人なら評価者どうしの比較です。例では R01 と R02・R03 の平均の厳しさの差が +1.25 logits、95%区間は［−0.15, 2.65］です。正値は A の方が厳しい向きです。この例には両側が採点した受験者5人・同じ答案2件があり、区間は差ゼロを含みます。答案IDが欠けた場合の共有答案数は不明です。パネルが非連結で差を推定できない場合は、表の Inference status に理由が表示されます。
+
 ## JASPで開く
 
 1. JASP 0.99 の **Preferences → Advanced** で **Developer mode** と **Enable renv mode** を有効にします。

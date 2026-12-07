@@ -23,9 +23,14 @@
 #'
 #' @param categoryCurves, Show the model probability of each rating category across the latent scale.
 #'    Defaults to \code{FALSE}.
+#' @param compareRaters, Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel.
+#'    Defaults to \code{FALSE}.
 #' @param criteria, Select the integer rating columns. Each column name identifies a criterion. A blank cell is a missing rating.
 #' @param facets, Select additional facets such as task. For long data include the criterion here. Higher facet measures correspond to lower expected ratings.
+#' @param fairAverage, Show the observed mean and Fair(M) on the original rating scale.
+#'    Defaults to \code{FALSE}.
 #' @param person, Identifies the person whose performance was rated.
+#' @param planCells, Include a header for each model facet and optionally Weight. Paste tab-separated cells, with one row per combination.
 #' @param rater, Select the rater here to inspect overlap. The rater is included as a model facet.
 #' @param responseId, Identifies the same essay or recording within a person across raters. Used to count shared performances.
 #' @param score, Integer rating for each observation. Ordinal category labels must give their numeric scores.
@@ -39,11 +44,18 @@ ratingScale <- function(
           data = NULL,
           version = "1",
           categoryCurves = FALSE,
+          commonPlan = FALSE,
+          compareRaters = FALSE,
           criteria = list(types = list(), value = list()),
           facets = list(types = list(), value = list()),
+          fairAverage = FALSE,
           inspectOnly = FALSE,
           layout = "long",
+          panelA = list(types = list(), value = list()),
+          panelB = list(types = list(), value = list()),
           person = list(types = list(), value = ""),
+          planCells = "",
+          planMode = "observed",
           plotHeight = 320,
           plotWidth = 480,
           rater = list(types = list(), value = ""),
@@ -70,7 +82,7 @@ ratingScale <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("criteria", "facets", "person", "rater", "responseId", "score")
+   optionsWithFormula <- c("criteria", "facets", "panelA", "panelB", "person", "planCells", "rater", "responseId", "score")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

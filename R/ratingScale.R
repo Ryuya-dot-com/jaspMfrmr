@@ -66,8 +66,12 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
       table$addFootnote(gettextf("Measures and plots withheld: %s.", paste(fit$readiness$reason_codes, collapse = ", ")))
     jaspResults[["overview"]] <- table
   }
+  if (isTRUE(options$compareRaters) && is.null(jaspResults[["panelContrast"]]))
+    .ratingPanelTable(jaspResults, fit, options, inputs)
   if (!fit$readiness$ready)
     return()
+  if (isTRUE(options$fairAverage) && is.null(jaspResults[["fairScores"]]))
+    .ratingFairTable(jaspResults, fit, persons, options, inputs)
 
   if (is.null(jaspResults[["personMeasures"]])) {
     jaspResults[["personMeasures"]] <- .ratingScaleTable(gettext("Person measures"), persons,

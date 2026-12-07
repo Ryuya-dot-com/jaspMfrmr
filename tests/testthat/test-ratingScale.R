@@ -32,4 +32,10 @@ test_that("calibration retains the reason to withhold disconnected measures", {
   expect_false(result$fit$readiness$ready)
   expect_equal(result$fit$connectivity$n_subsets, 2)
   expect_true("disconnected_design" %in% result$fit$readiness$reason_codes)
+  tab <- result$fit$facets
+  contrast <- .ratingPanelContrast(result$fit, "Rater", NULL,
+    tab$Level[1L], tab$Level[which(tab$Subset != tab$Subset[1L])[1L]])
+  expect_equal(contrast$Status, "cross_subset_link_unverified")
+  expect_true(all(is.na(contrast[c("Estimate", "SE", "Lower", "Upper")])))
+  expect_equal(contrast$SharedPersons, 0L)
 })

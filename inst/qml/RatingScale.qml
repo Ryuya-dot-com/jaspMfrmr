@@ -6,12 +6,15 @@ Form
 {
     info: qsTr("Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds.")
 
-    RadioButtonGroup
+    DropDown
     {
+        id: ratingFormat
         name: "layout"
-        title: qsTr("Rating format")
-        RadioButton { value: "long"; label: qsTr("One rating column"); checked: true }
-        RadioButton { id: wide; value: "wide"; label: qsTr("One column per criterion") }
+        label: qsTr("Rating format")
+        values: [
+            { label: qsTr("One rating column"), value: "long" },
+            { label: qsTr("One column per criterion"), value: "wide" }
+        ]
     }
 
     VariablesForm
@@ -52,7 +55,7 @@ Form
         AssignedVariablesList
         {
             name: "score"
-            visible: !wide.checked
+            visible: ratingFormat.currentValue === "long"
             title: qsTr("Rating")
             info: qsTr("Integer rating for each observation. Ordinal category labels must give their numeric scores.")
             singleVariable: true
@@ -63,12 +66,12 @@ Form
             name: "criteria"
             title: qsTr("Criterion score columns")
             info: qsTr("Select the integer rating columns. Each column name identifies a criterion. A blank cell is a missing rating.")
-            visible: wide.checked
+            visible: ratingFormat.currentValue === "wide"
             allowedColumns: ["scale", "ordinal"]
         }
     }
 
-    CheckBox { name: "showAssignment"; label: qsTr("Show scoring sheet and rater overlap"); visible: !wide.checked }
+    CheckBox { name: "showAssignment"; label: qsTr("Show scoring sheet and rater overlap"); visible: ratingFormat.currentValue === "long" }
     CheckBox { name: "inspectOnly"; label: qsTr("Inspect assignments without fitting the model") }
 
     CheckBox
@@ -93,17 +96,20 @@ Form
             {
                 name: "commonPlan"
                 label: qsTr("Score everyone on a common rating plan")
-                RadioButtonGroup
+                DropDown
                 {
+                    id: planChoice
                     name: "planMode"
-                    RadioButton { value: "observed"; label: qsTr("Equal weight to each distinct observed facet combination"); checked: true }
-                    RadioButton { id: customPlan; value: "custom"; label: qsTr("Specify combinations and weights") }
+                    values: [
+                        { label: qsTr("Equal weight to each distinct observed facet combination"), value: "observed" },
+                        { label: qsTr("Specify combinations and weights"), value: "custom" }
+                    ]
                 }
                 TextArea
                 {
                     name: "planCells"
                     title: qsTr("Paste plan from a spreadsheet")
-                    visible: customPlan.checked
+                    visible: planChoice.currentValue === "custom"
                     info: qsTr("Include a header for each model facet and optionally Weight. Paste tab-separated cells, with one row per combination.")
                     useTabAsSpaces: false
                 }
@@ -132,12 +138,14 @@ Form
             name: "residualPca"
             label: qsTr("Residual PCA (first contrast)")
             info: qsTr("Plot first-component loadings from correlations of person-averaged standardized residuals. A shared-person or variation problem can withhold an individual plot.")
-            RadioButtonGroup
+            DropDown
             {
                 name: "pcaGrouping"
-                RadioButton { value: "facet"; label: qsTr("Each facet separately"); checked: true }
-                RadioButton { value: "overall"; label: qsTr("Joint rating contexts") }
-                RadioButton { value: "both"; label: qsTr("Both groupings") }
+                values: [
+                    { label: qsTr("Each facet separately"), value: "facet" },
+                    { label: qsTr("Joint rating contexts"), value: "overall" },
+                    { label: qsTr("Both groupings"), value: "both" }
+                ]
             }
         }
     }

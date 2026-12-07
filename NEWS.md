@@ -7,3 +7,4 @@
 * Added generalizability and decision studies for fixed rubric composites, with crossed or task-nested raters and two adjustable scoring plans.
 * Added English and Japanese in-app help, a Japanese interface and results catalog, and distinct crossed and nested rater counts in D-study plans.
 * Added a synthetic speaking sheet and saved analysis, participant tasks for both trial phases, and an observer recording sheet.
+* Restored saved input formats, scoring plans, residual PCA groupings and rater assignments in JASP 0.99 using standard selection lists with the original option values.

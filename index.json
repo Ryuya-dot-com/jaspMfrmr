@@ -1,41 +1,37 @@
 [
-  {
-    "id": "jaspMfrmr",
-    "name": "Many-Facet Rasch",
-    "description": "Scoring sheets, rater severity, and generalizability studies.",
-    "translations": {
-      "ja": {
-        "name": "多相ラッシュ",
-        "description": "採点票の点検、評価者の厳しさの推定、一般化可能性研究と採点計画の比較。"
-      }
-    },
-    "organization": "Ryuya-dot-com",
-    "releaseSource": "Ryuya-dot-com/jaspMfrmr",
-    "homepageUrl": "https://github.com/Ryuya-dot-com/jaspMfrmr",
-    "channels": [
-      "Community"
-    ],
-    "releases": [
-      {
-        "version": "0.1.0",
-        "publishedAt": "2026-12-07T16:06:42Z",
-        "jaspVersionRange": "0.99.0",
-        "assets": [
-          {
-            "architecture": "Windows_x86-64",
-            "downloadUrl": "https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_Windows_x86-64.JASPModule",
-            "downloadCount": 0,
-            "sha256": "738ab574ff6a5bff5df8e8d67a42ca12c8d9df970967ca4d50f3a00046ca76d6"
-          },
-          {
-            "architecture": "MacOS_arm64",
-            "downloadUrl": "https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_MacOS_arm64.JASPModule",
-            "downloadCount": 0,
-            "sha256": "5b7bdac09d709f452951504f3322faaa041c25a57df806ea3642db71b5b6d338"
-          }
-        ]
-      }
-    ],
-    "preReleases": []
-  }
+    {
+        "id":  "jaspMfrmr",
+        "name":  "Many-Facet Rasch",
+        "description":  "Scoring sheets, rater severity, and generalizability studies.",
+        "translations":  {
+                             "ja":  {
+                                        "name":  "多相ラッシュ",
+                                        "description":  "採点票の点検、評価者の厳しさの推定、一般化可能性研究と採点計画の比較。"
+                                    }
+                         },
+        "organization":  "Ryuya-dot-com",
+        "releaseSource":  "Ryuya-dot-com/jaspMfrmr",
+        "homepageUrl":  "https://github.com/Ryuya-dot-com/jaspMfrmr",
+        "channels":  [
+                         "Community"
+                     ],
+        "releases":  [
+                         {
+                             "version":  "0.1.0",
+                             "publishedAt":  "2026-12-07T16:06:42Z",
+                             "jaspVersionRange":  "0.99.0",
+                             "assets":  [
+                                            {
+                                                "architecture":  "Windows_x86-64",
+                                                "downloadUrl":  "https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_Windows_x86-64.JASPModule",
+                                                "downloadCount":  0,
+                                                "sha256":  "738ab574ff6a5bff5df8e8d67a42ca12c8d9df970967ca4d50f3a00046ca76d6"
+                                            }
+                                        ]
+                         }
+                     ],
+        "preReleases":  [
+
+                        ]
+    }
 ]

@@ -2,7 +2,7 @@ name: Verify published Apple Silicon module
 on:
   push:
     branches: [validation/online-library-0.1.0]
-    paths: ['.github/workflows/verify-online-library.yml', '.github/verification/**']
+    paths: ['.github/workflows/verify-online-library.yml']
 permissions:
   contents: read
 jobs:
@@ -14,20 +14,17 @@ jobs:
         with:
           ref: v0.1.0
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: packaging
-          persist-credentials: false
       - name: Download JASP 0.99.0 and the published module
         shell: bash
         run: |
           set -euo pipefail
           test "$(uname -m)" = arm64
           cd "$RUNNER_TEMP"
-          url=https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_MacOS_arm64.JASPModule
+          curl -fsSL --retry 3 "https://ryuya-dot-com.github.io/jaspMfrmr/index.json?verify=$GITHUB_RUN_ID" -o catalog.json
+          url=$(jq -er '.[0].releases[] | select(.version=="0.1.0" and .jaspVersionRange=="0.99.0") | .assets[] | select(.architecture=="MacOS_arm64") | .downloadUrl' catalog.json)
+          test "$url" = https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_MacOS_arm64_r2.JASPModule
           curl -fsSL --retry 3 "$url" -o jaspMfrmr.JASPModule
-          echo '5b7bdac09d709f452951504f3322faaa041c25a57df806ea3642db71b5b6d338  jaspMfrmr.JASPModule' | shasum -a 256 -c -
+          echo '2716478ff0b884a3eba8f48c261ab422bf55740e2e0e7f5e5ebf918c39a81df8  jaspMfrmr.JASPModule' | shasum -a 256 -c -
           curl -fsSL --retry 3 'https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-MacOS-arm64.dmg' -o JASP.dmg
           mkdir "$RUNNER_TEMP/mounted"
           hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mounted" JASP.dmg
@@ -46,18 +43,8 @@ jobs:
           export DYLD_FALLBACK_LIBRARY_PATH="$R_HOME/lib:$app/Frameworks"
           test -x "$R_HOME/bin/exec/R"
           target="$HOME/Library/Application Support/JASP/JASP/Modules"
-          original="$RUNNER_TEMP/original"
-          stage="$RUNNER_TEMP/library"
-          output="$RUNNER_TEMP/candidate"
-          mkdir -p "$target" "$original" "$output"
-          export R_LIBS_USER="$manager"
-          "$R_HOME/bin/exec/R" --vanilla --slave -e 'a<-commandArgs(TRUE);jaspModuleBundleManager::installJaspModuleBundle(a[1],a[2])' --args "$original" "$RUNNER_TEMP/jaspMfrmr.JASPModule"
-          python3 packaging/.github/verification/stage-macos.py "$app" "$original/module_libs/jaspMfrmr" "$stage"
-          "$R_HOME/bin/exec/R" --vanilla --slave -e 'a<-commandArgs(TRUE);jaspModuleBundleManager::createJaspModuleBundle(a[1], moduleName="jaspMfrmr", resultdir=a[2], packageAll=TRUE, includeInManifest=list(version="0.1.0",jaspVersion="0.99.0",architecture="arm64"))' --args "$stage" "$output"
-          test -f "$output/jaspMfrmr.JASPModule"
-          mv "$output/jaspMfrmr.JASPModule" "$output/jaspMfrmr_0.1.0_MacOS_arm64_r2.JASPModule"
-          (cd "$output" && shasum -a 256 *.JASPModule > SHA256SUMS)
-          R_LIBS_USER="$manager" "$R_HOME/bin/exec/R" --vanilla --slave -e 'args <- commandArgs(TRUE); jaspModuleBundleManager::installJaspModuleBundle(args[1],args[2])' --args "$target" "$output/jaspMfrmr_0.1.0_MacOS_arm64_r2.JASPModule"
+          mkdir -p "$target"
+          R_LIBS_USER="$manager" "$R_HOME/bin/exec/R" --vanilla --slave -e 'args <- commandArgs(TRUE); jaspModuleBundleManager::installJaspModuleBundle(args[1],args[2])' --args "$target" "$RUNNER_TEMP/jaspMfrmr.JASPModule"
           test -f "$target/manifests/jaspMfrmr_manifest.json"
       - name: Recalculate all six saved analyses in JASP Desktop
         shell: bash
@@ -82,9 +69,4 @@ jobs:
         with:
           name: desktop-example-logs
           path: ${{ runner.temp }}/reopen-logs/
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: verified-apple-silicon-module
-          path: ${{ runner.temp }}/candidate/
           retention-days: 7

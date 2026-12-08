@@ -2,7 +2,7 @@ name: Verify published Apple Silicon module
 on:
   push:
     branches: [validation/online-library-0.1.0]
-    paths: ['.github/workflows/verify-online-library.yml']
+    paths: ['.github/workflows/verify-online-library.yml', '.github/verification/stage-macos.py']
 permissions:
   contents: read
 jobs:

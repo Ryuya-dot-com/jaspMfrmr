@@ -9,14 +9,14 @@ from pathlib import Path
 
 contents, installed, stage = map(Path, sys.argv[1:])
 stage.mkdir()
-bundled = defaultdict(list)
-for desc in contents.rglob("DESCRIPTION"):
-    if desc.is_file():
-        bundled[desc.parent.name].append(desc.parent)
-
 def field(path, key):
     match = re.search(r"^" + key + r":\s*([^\r\n]+)", (path / "DESCRIPTION").read_text(errors="replace"), re.M)
     return match.group(1).strip() if match else ""
+
+bundled = defaultdict(list)
+for desc in contents.rglob("DESCRIPTION"):
+    if desc.is_file():
+        bundled[field(desc.parent,"Package")].append(desc.parent)
 
 def capture(*args):
     return subprocess.check_output(args, text=True)

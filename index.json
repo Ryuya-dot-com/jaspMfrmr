@@ -22,6 +22,12 @@
         "jaspVersionRange": "0.99.0",
         "assets": [
           {
+            "architecture": "Windows_x86-64",
+            "downloadUrl": "https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_Windows_x86-64.JASPModule",
+            "downloadCount": 0,
+            "sha256": "738ab574ff6a5bff5df8e8d67a42ca12c8d9df970967ca4d50f3a00046ca76d6"
+          },
+          {
             "architecture": "MacOS_arm64",
             "downloadUrl": "https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_MacOS_arm64.JASPModule",
             "downloadCount": 0,

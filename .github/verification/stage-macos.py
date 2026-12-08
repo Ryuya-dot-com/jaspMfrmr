@@ -21,6 +21,17 @@ for desc in contents.rglob("DESCRIPTION"):
 def capture(*args):
     return subprocess.check_output(args, text=True)
 
+def loads(path):
+    names = []
+    for line in capture("otool","-L",path).splitlines()[1:]:
+        dep = line.strip().split(" (compatibility version")[0]
+        if dep != path.name:
+            names.append(dep)
+    return names
+
+def external_native(pkg):
+    return any(dep.startswith(("/opt/","/usr/local/","/Library/","/Users/")) for so in pkg.rglob("*.so") for dep in loads(so))
+
 for pkg in sorted(installed.iterdir()):
     if not (pkg / "DESCRIPTION").is_file():
         continue
@@ -29,8 +40,37 @@ for pkg in sorted(installed.iterdir()):
         if all(field(pkg,k) == field(candidate,k) for k in ("Package","Version","RemoteSha")):
             source = candidate
             break
-    print(pkg.name, field(pkg,"Version"), "JASP" if source != pkg else "release")
+    if source == pkg and pkg.name != "mfrmr" and external_native(pkg) and bundled[pkg.name]:
+        source = bundled[pkg.name][0]
+    print(pkg.name, field(source,"Version"), "JASP" if source != pkg else "release")
     shutil.copytree(source, stage / pkg.name, symlinks=False)
+
+# Some platform-supplied releases introduce additional R imports.
+standard = set()
+for lib in contents.glob("Frameworks/R.framework/Versions/*/Resources/library"):
+    for p in lib.glob("*/DESCRIPTION"):
+        if field(p.parent, "Priority") == "base":
+            standard.add(field(p.parent, "Package"))
+def imports(pkg):
+    desc = (pkg/"DESCRIPTION").read_text(errors="replace")
+    desc = re.sub(r"\n[ \t]+", " ", desc)
+    for key in ("Depends","Imports","LinkingTo"):
+        match=re.search(r"^"+key+r":\s*(.+)$",desc,re.M)
+        if match:
+            yield from [part.split("(")[0].strip() for part in match[1].split(",")]
+queue=list(stage.iterdir())
+while queue:
+    pkg=queue.pop()
+    for name in imports(pkg):
+        if not name or name=="R" or name in standard or (stage/name).exists():
+            continue
+        if not bundled[name]:
+            raise RuntimeError(f"Unresolved import {name} for {pkg.name}")
+        print("Additional JASP dependency",name,field(bundled[name][0],"Version"))
+        shutil.copytree(bundled[name][0],stage/name,symlinks=False)
+        queue.append(stage/name)
+# Compile the release engine against JASP's R without host library references.
+subprocess.run(["bash",Path(__file__).with_name("compile-engine.sh"), stage], check=True)
 
 available = defaultdict(list)
 for file in contents.rglob("*.dylib"):
@@ -51,7 +91,7 @@ for path in stage.rglob("*"):
     with path.open("rb") as stream:
         if stream.read(4) not in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"):
             continue
-    deps = [line.strip().split(" (compatibility version")[0] for line in capture("otool","-L",path).splitlines()[1:]]
+    deps = loads(path)
     changes = []
     for dep in deps:
         if dep.startswith(("@","/System/Library/","/usr/lib/")):

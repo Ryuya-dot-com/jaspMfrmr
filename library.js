@@ -59,7 +59,10 @@ async function initialize() {
       const installed = info.installedModules?.[entry.id];
       byId("version").textContent = `jaspMfrmr ${release.version} · JASP ${info.version} · ${info.arch}`;
       if (normalized !== release.jaspVersionRange || !asset) byId("status").textContent = words.unavailable;
-      else if (installed) byId("status").textContent = installed === release.version ? words.installed : words.different;
+      else if (installed) {
+        const sameVersion = installed === release.version || installed === release.version + "-release.0";
+        byId("status").textContent = sameVersion ? words.installed : words.different;
+      }
       else {
         byId("status").textContent = "";
         action.href = asset.downloadUrl;

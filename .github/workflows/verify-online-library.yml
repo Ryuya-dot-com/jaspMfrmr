@@ -52,12 +52,21 @@ jobs:
           set -euo pipefail
           examples=(inst/examples/*.jasp)
           test "${#examples[@]}" -eq 6
+          mkdir -p "$RUNNER_TEMP/reopen-logs"
+          failed=0
           for example in "${examples[@]}"; do
-            log="$RUNNER_TEMP/$(basename "$example").log"
-            if ! /Applications/JASP.app/Contents/MacOS/JASP --unitTest "$PWD/$example" --timeOut=2 >"$log" 2>&1; then
-              tail -40 "$log"
-              exit 1
+            log="$RUNNER_TEMP/reopen-logs/$(basename "$example").log"
+            if ! /Applications/JASP.app/Contents/MacOS/JASP --unitTest "$PWD/$example" --timeOut=2 >"$log" 2>&1 || ! grep -Fq 'The results are the same!' "$log"; then
+              grep -iE 'failed|fatal|load error|cannot|unable to|error in|is only in new|different|execution halted|library not loaded' "$log" | cut -c 1-500 | head -45 || true
+              failed=1
+              continue
             fi
-            grep -Fq 'The results are the same!' "$log"
             echo "$(basename "$example") matched its saved results."
           done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: desktop-example-logs
+          path: ${{ runner.temp }}/reopen-logs/
+          retention-days: 7

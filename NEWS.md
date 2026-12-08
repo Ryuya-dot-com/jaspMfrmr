@@ -1,5 +1,10 @@
 # Development version
 
+* Set the start, end and step for tasks and raters to project G and Phi for each requested design.
+
+* The D-study plot shows projected G and Phi across task counts at each selected rater count, with plans A and B marked on the curves.
+* When G-study estimation fails, the results start with the reason and instructions for inspecting the assignments.
+
 * Restore mfrmr from the GitHub release tag `v0.4.1`. The lockfile records the release commit.
 * The Phase A/B trial sheets, observer form and figure are available in `first-trial/` in the module source repository.
 

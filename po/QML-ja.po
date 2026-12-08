@@ -319,3 +319,31 @@ msgstr "採点条件の組合せ別"
 msgctxt "RatingScale|"
 msgid "Both groupings"
 msgstr "両方を表示"
+
+msgctxt "Generalizability|"
+msgid "Explore task and rater counts"
+msgstr "課題数と評価者数を指定して比較"
+
+msgctxt "Generalizability|"
+msgid "Tasks per person"
+msgstr "受験者あたりの課題数"
+
+msgctxt "Generalizability|"
+msgid "From"
+msgstr "開始"
+
+msgctxt "Generalizability|"
+msgid "To"
+msgstr "終了"
+
+msgctxt "Generalizability|"
+msgid "Step"
+msgstr "刻み"
+
+msgctxt "Generalizability|"
+msgid "Raters per task"
+msgstr "課題あたりの評価者数"
+
+msgctxt "Generalizability|"
+msgid "Total raters per person"
+msgstr "受験者あたりの評価者総数"

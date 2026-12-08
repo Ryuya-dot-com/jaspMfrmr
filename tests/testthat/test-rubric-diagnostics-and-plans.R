@@ -80,11 +80,80 @@ test_that("nested and incomplete fixed composites retain their scoring occasions
   expect_error(.gStudyFit(wide, list(customWeights = TRUE, weightCells = "Criterion\tWeight\nContent\t-1\nOrganization\t2")), "positive")
 })
 
+test_that("D-study lines vary the task count at fixed rater counts and mark both plans", {
+  d <- read.csv(rubricExample("rubric-planning.csv"))
+  g <- mfrmr::mfrm_g_study(d, person = "Person", facets = c("Rater","Task"),
+    scores = c("Content", "Organization", "Language"), weights = c(.5, .3, .2), method = "urgenova")
+  grid <- data.frame(Rater = c(2L, 1L), Task = c(1L, 2L))
+  plans <- mfrmr::mfrm_d_study(g, grid)
+  plans$Plan <- c("A", "B")
+  plot <- .gStudyPlanPlot(.gStudyProjections(g, plans, list()), plans, FALSE)
+  expect_s3_class(plot$layers[[1L]]$geom, "GeomLine")
+  expect_setequal(plot$data$Task, 1:3)
+  expect_setequal(as.character(plot$data$Rater), c("1", "2"))
+  refGrid <- expand.grid(Rater = 1:2, Task = 1:3)
+  ref <- mfrmr::mfrm_d_study(g, refGrid)
+  expect_equal(plot$data$Coefficient, c(ref$G, ref$Phi))
+  marks <- plot$layers[[2L]]$data
+  for (i in 1:2) {
+    selected <- marks[marks$Plan == plans$Plan[i], , drop = FALSE]
+    expect_equal(selected$Task, rep(plans$Task[i], 2))
+    expect_setequal(selected$Coefficient, c(plans$G[i], plans$Phi[i]))
+  }
+
+  same <- plans[c(1L, 1L), ]
+  same$Plan <- c("A", "B")
+  expect_equal(.gStudyPlanPlot(.gStudyProjections(g, same, list()), same, FALSE)$layers[[2L]]$data$Plan, c("A/B", "A/B"))
+})
+
+test_that("custom D-study ranges project every requested plan and filter A/B markers", {
+  d <- read.csv(rubricExample("rubric-planning.csv"))
+  g <- mfrmr::mfrm_g_study(d, person = "Person", facets = c("Rater", "Task"),
+    scores = c("Content", "Organization", "Language"), weights = c(.5, .3, .2), method = "urgenova")
+  o <- list(customProjection = TRUE, taskFrom = 2L, taskTo = 9L, taskBy = 2L,
+            raterFrom = 1L, raterTo = 5L, raterBy = 2L)
+  plans <- mfrmr::mfrm_d_study(g, data.frame(Rater = c(2L, 1L), Task = c(1L, 2L)))
+  plans$Plan <- c("A", "B")
+  x <- .gStudyProjections(g, plans, o)
+  expected <- expand.grid(Rater = c(1L, 3L, 5L), Task = c(2L, 4L, 6L, 8L))
+  expect_equal(x, mfrmr::mfrm_d_study(g, expected))
+  p <- .gStudyPlanPlot(x, plans, FALSE)
+  expect_setequal(p$layers[[2L]]$data$Plan, "B")
+  expect_equal(sort(unique(p$data$Task)), expected$Task[!duplicated(expected$Task)])
+  expect_equal(nrow(x), 12L)
+
+  single <- .gStudyProjections(g, plans, utils::modifyList(o, list(taskFrom = 6L, taskTo = 6L, raterTo = 15L)))
+  p <- .gStudyPlanPlot(single, plans, FALSE)
+  expect_s3_class(p$layers[[1]]$geom, "GeomPoint")
+  expect_equal(nrow(p$layers[[2L]]$data), 0L)
+  expect_no_warning(ggplot2::ggplot_build(p))
+  one <- .gStudyProjections(g, plans, utils::modifyList(o, list(taskTo = 2L, raterTo = 1L)))
+  expect_equal(nrow(one), 1L)
+  expect_no_warning(ggplot2::ggplot_build(.gStudyPlanPlot(one, plans, FALSE)))
+  expect_error(.gStudyProjections(g, plans, utils::modifyList(o, list(taskTo = 1L))), "start")
+  expect_error(.gStudyProjections(g, plans, utils::modifyList(o, list(raterBy = 0L))), "positive")
+  expect_error(.gStudyProjections(g, plans, utils::modifyList(o, list(taskBy = .5))), "whole")
+  expect_error(.gStudyProjections(g, plans, utils::modifyList(o, list(taskTo = 2000000000L))), "10,000")
+})
+
 test_that("unidentified and zero-variance plans retain the reason for withholding results", {
   o <- list(layout = "wide", person = "Person", rater = "Rater", facets = "Task", criteria = c("Content","Organization","Language"))
   prepare <- function(d) .gStudyScores(.ratingScaleInput(d, o, integerScores = FALSE), TRUE)
   sparse <- read.csv(rubricExample("rubric-wide.csv"))
-  expect_match(.gStudyFit(prepare(sparse), o)$fit, "not identifiable")
+  withheld <- .gStudyFit(prepare(sparse), o)
+  expect_match(withheld$fit, "not identifiable")
+  expect_true(withheld$noSharedTasks)
+  expect_equal(c(withheld$used, withheld$omitted), c(14L, 1L))
+  local_mocked_bindings(createJaspHtml = function(...) list(...))
+  results <- new.env(parent = emptyenv())
+  results$gState <- list(object = withheld)
+  results$weights <- withheld$weights
+  generalizabilityInternal(results, sparse, c(o, list(task = "Task")))
+  expect_equal(results$gStudyWarning$elementType, "errorMsg")
+  expect_equal(results$gStudyWarning$position, 0)
+  expect_match(results$gStudyWarning$text, "No rater scored the same person")
+  expect_null(results$planFigure)
+  expect_false(.gStudyFit(prepare(sparse), list(design = "nested"))$noSharedTasks)
   zero <- read.csv(rubricExample("rubric-planning.csv"))
   zero[o$criteria] <- 0
   g <- .gStudyFit(prepare(zero),o)$fit

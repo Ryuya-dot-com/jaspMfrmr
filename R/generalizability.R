@@ -55,8 +55,79 @@
     weights = stats::setNames(w, scores$keys), method = "urgenova",
     nesting = if (identical(options$design, "nested")) c(Rater = "Task"),
     d_study_grid = data.frame(Rater = 1L, Task = 1L)), error = conditionMessage)
-  list(fit = fit, weights = data.frame(criterion = labels, weight = w),
+  noSharedTasks <- FALSE
+  if (is.character(fit) && !identical(options$design, "nested")) {
+    cells <- unique(scores$data[complete, c("Person", "Rater", "Task"), drop = FALSE])
+    noSharedTasks <- length(unique(cells$Task)) > 1L && !anyDuplicated(cells[c("Person", "Rater")])
+  }
+  list(fit = fit, noSharedTasks = noSharedTasks, weights = data.frame(criterion = labels, weight = w),
        used = sum(complete), omitted = sum(!complete))
+}
+
+.gStudyProjections <- function(g, plans, options) {
+  if (isTRUE(options$customProjection)) {
+    counts <- unlist(options[c("taskFrom", "taskTo", "taskBy", "raterFrom", "raterTo", "raterBy")],
+                     use.names = FALSE)
+    if (length(counts) != 6L || !is.numeric(counts) || any(!is.finite(counts)) ||
+        any(counts < 1 | counts != floor(counts) | counts > .Machine$integer.max))
+      stop(gettext("Enter positive whole numbers for the ranges and increments."), call. = FALSE)
+    if (options$taskFrom > options$taskTo || options$raterFrom > options$raterTo)
+      stop(gettext("The start of each range must be at or below its end."), call. = FALSE)
+    nTasks <- 1 + floor((options$taskTo - options$taskFrom) / options$taskBy)
+    nRaters <- 1 + floor((options$raterTo - options$raterFrom) / options$raterBy)
+    if (nTasks * nRaters > 10000)
+      stop(gettext("More than 10,000 plans were requested. Narrow a range or increase its increment."), call. = FALSE)
+    tasks <- seq(options$taskFrom, options$taskTo, by = options$taskBy)
+    raters <- seq(options$raterFrom, options$raterTo, by = options$raterBy)
+  } else {
+    maxTasks <- max(2L, g$facet_levels[["Task"]], plans$Task)
+    tasks <- sort(unique(c(round(seq(1, maxTasks, length.out = min(100, maxTasks))), plans$Task)))
+    raters <- sort(unique(plans$Rater))
+  }
+  mfrmr::mfrm_d_study(g, design_grid = expand.grid(Rater = raters, Task = tasks))
+}
+
+.gStudyPlanPlot <- function(projection, plans, nested) {
+  tasks <- sort(unique(projection$Task))
+  raters <- sort(unique(projection$Rater))
+  plans <- plans[plans$Task %in% tasks & plans$Rater %in% raters, , drop = FALSE]
+  metrics <- c(gettext("G (relative)"), gettext("Phi (absolute)"))
+  curves <- data.frame(Task = projection$Task, Rater = projection$Rater,
+                       Metric = rep(metrics, each = nrow(projection)),
+                       Coefficient = c(projection$G, projection$Phi))
+  selected <- data.frame(Task = plans$Task, Plan = plans$Plan,
+                         Metric = rep(metrics, each = nrow(plans)),
+                         Coefficient = c(plans$G, plans$Phi))
+  # Coincident plans share a marker, including when only one metric coincides.
+  selected <- selected[is.finite(selected$Coefficient), , drop = FALSE]
+  if (nrow(selected))
+    selected <- stats::aggregate(Plan ~ Task + Metric + Coefficient, data = selected, FUN = paste, collapse = "/")
+  selected$labelVjust <- ifelse(selected$Plan == "B", 1.65, -0.7)
+  legend <- if (nested) gettext("Raters per task") else gettext("Total raters")
+  ticks <- if (length(tasks) <= 6L) tasks else pretty(range(tasks), n = 5)
+  ticks <- ticks[ticks >= min(tasks) & ticks <= max(tasks) & ticks == floor(ticks)]
+  # A single task still gives an estimate for every selected rater count.
+  trace <- if (length(tasks) == 1L) ggplot2::geom_point else ggplot2::geom_line
+  plot <- ggplot2::ggplot(curves, ggplot2::aes(x = .data$Task, y = .data$Coefficient))
+  if (length(raters) <= 6L) {
+    mapping <- if (length(tasks) == 1L) ggplot2::aes(colour = factor(.data$Rater)) else
+      ggplot2::aes(colour = factor(.data$Rater), linetype = factor(.data$Rater), group = .data$Rater)
+    plot <- plot + trace(mapping, na.rm = TRUE) +
+      ggplot2::scale_colour_manual(name = legend, values = c("#0072B2", "#D55E00", "#009E73",
+                                                               "#CC79A7", "#56B4E9", "#333333")) +
+      ggplot2::scale_linetype_discrete(name = legend)
+  } else {
+    plot <- plot + trace(ggplot2::aes(colour = .data$Rater, group = .data$Rater), na.rm = TRUE) +
+      ggplot2::scale_colour_viridis_c(name = legend, end = 0.85)
+  }
+  plot +
+    ggplot2::geom_point(data = selected, shape = 21, fill = "white", size = 2.6) +
+    ggplot2::geom_text(data = selected, ggplot2::aes(label = .data$Plan, vjust = .data$labelVjust), size = 3.6) +
+    ggplot2::facet_wrap(~ Metric) +
+    ggplot2::scale_x_continuous(breaks = ticks) +
+    ggplot2::scale_y_continuous(limits = c(0, 1), expand = ggplot2::expansion(mult = 0.08)) +
+    ggplot2::labs(x = gettext("Tasks per person"), y = gettext("Projected coefficient")) +
+    ggplot2::theme_bw() + ggplot2::theme(legend.position = "bottom")
 }
 
 generalizabilityInternal <- function(jaspResults, dataset, options) {
@@ -89,10 +160,21 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
     table <- .ratingScaleTable(gettext("Fixed criterion composite"), b$weights,
       c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 1)
     table$addFootnote(gettextf("Complete scoring occasions: %1$d. Omitted occasions with a missing score or model ID: %2$d. All fixed criteria are required. SEM is in the units of the weighted score.", b$used, b$omitted))
-    if (is.character(g)) table$addFootnote(gettextf("G- and D-study unavailable: %s", gettext(g)))
     jaspResults[["weights"]] <- table
   }
-  if (is.character(g)) return()
+  if (is.character(g)) {
+    if (is.null(jaspResults[["gStudyWarning"]])) {
+      details <- gettext(g)
+      if (isTRUE(b$noSharedTasks))
+        details <- c(details, gettext("No rater scored the same person on more than one task among the complete scoring occasions."))
+      details <- c(details, gettext("Select 'Show scoring sheet and rater overlap' to inspect the assignments."))
+      jaspResults[["gStudyWarning"]] <- createJaspHtml(
+        title = gettext("Warning: G-study estimates and D-study projections are unavailable"),
+        text = paste(htmltools::htmlEscape(details), collapse = "<br>"),
+        elementType = "errorMsg", dependencies = deps, position = 0)
+    }
+    return()
+  }
   if (is.null(jaspResults[["components"]])) {
     table <- .ratingScaleTable(gettext("G-study variance components"), g$variance_components,
       c(Component = gettext("Component"), RawEstimate = gettext("Raw variance"), Estimate = gettext("Variance used"),
@@ -103,7 +185,13 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
       c(G = gettext("G (relative)"), Phi = gettext("Phi (absolute)"), RelSEM = gettext("Relative SEM"),
         AbsSEM = gettext("Absolute SEM"), GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), deps, 3)
   }
-  if (is.null(jaspResults[["plans"]]) || (isTRUE(options$planPlot) && is.null(jaspResults[["planFigure"]]))) {
+  custom <- isTRUE(options$customProjection)
+  rangeOptions <- c("customProjection", if (custom) c("taskFrom", "taskTo", "taskBy", "raterFrom", "raterTo", "raterBy"))
+  rangeDeps <- c(deps, rangeOptions)
+  plotDeps <- c(plans, "planPlot", rangeOptions)
+  needPlot <- isTRUE(options$planPlot) && is.null(jaspResults[["planFigure"]])
+  needTable <- custom && is.null(jaspResults[["projectionTable"]])
+  if (is.null(jaspResults[["plans"]]) || needTable || needPlot) {
     grid <- data.frame(Rater = c(options$ratersA, options$ratersB), Task = c(options$tasksA, options$tasksB))
     d <- mfrmr::mfrm_d_study(g, design_grid = grid)
     d$Plan <- c("A", "B")
@@ -119,18 +207,28 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
       table$addFootnote(gettext("One reading rates all fixed criteria. G concerns relative standing and Phi concerns absolute scores. Changing the number of tasks changes the amount of task sampling."))
       jaspResults[["plans"]] <- table
     }
-    if (isTRUE(options$planPlot) && is.null(jaspResults[["planFigure"]]) && any(is.finite(c(d$G, d$Phi)))) {
-      fig <- createJaspPlot(title = gettext("Projected coefficients by scoring plan"), width = 610, height = 420,
-                            dependencies = c(plans, "planPlot"), position = 6)
-      jaspResults[["planFigure"]] <- fig
-      labels <- if (nested) gettextf("Plan %1$s\nRaters/task: %2$d, tasks: %3$d", d$Plan, d$Rater, d$Task)
-                else gettextf("Plan %1$s\nTotal raters: %2$d, tasks: %3$d", d$Plan, d$Rater, d$Task)
-      points <- data.frame(Plan = rep(labels, 2L), Metric = rep(c(gettext("G (relative)"), gettext("Phi (absolute)")), each = nrow(d)),
-                           Coefficient = c(d$G, d$Phi))
-      fig$plotObject <- ggplot2::ggplot(points, ggplot2::aes(x = .data$Plan, y = .data$Coefficient)) +
-        ggplot2::geom_point(size = 3, na.rm = TRUE) + ggplot2::facet_wrap(~ Metric) +
-        ggplot2::scale_y_continuous(limits = c(0, 1)) +
-        ggplot2::labs(x = NULL, y = gettext("Projected coefficient")) + ggplot2::theme_bw()
+    if ((needTable || needPlot) && is.null(jaspResults[["projectionWarning"]])) {
+      projection <- tryCatch(.gStudyProjections(g, d, options), error = conditionMessage)
+      if (is.character(projection)) {
+        jaspResults[["projectionWarning"]] <- createJaspHtml(
+          title = gettext("Check the D-study projections"), text = htmltools::htmlEscape(projection),
+          elementType = "errorMsg", dependencies = plotDeps, position = 6)
+      } else {
+        if (needTable) {
+          jaspResults[["projectionTable"]] <- .ratingScaleTable(gettext("D-study projections"),
+            projection, c(Task = gettext("Tasks"), Rater = if (nested) gettext("Raters per task") else gettext("Total raters"),
+                          TotalRatingsPerPerson = gettext("Readings/person"),
+                          G = gettext("G (relative)"), Phi = gettext("Phi (absolute)"),
+                          RelSEM = gettext("Relative SEM"), AbsSEM = gettext("Absolute SEM"),
+                          GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), rangeDeps, 7)
+        }
+        if (needPlot && any(is.finite(c(projection$G, projection$Phi)))) {
+          fig <- createJaspPlot(title = gettext("Projected coefficients by scoring plan"), width = 610, height = 420,
+                                dependencies = plotDeps, position = 6)
+          jaspResults[["planFigure"]] <- fig
+          fig$plotObject <- .gStudyPlanPlot(projection, d, nested)
+        }
+      }
     }
   }
   if (isTRUE(options$variancePlot) && is.null(jaspResults[["varianceFigure"]]) &&

@@ -11,7 +11,8 @@ generalizability(data = NULL, version = "1",
   rater = list(types = list(), value = ""), ratersA = 2, ratersB = 1,
   responseId = list(types = list(), value = ""), score = list(types = list(), value = ""),
   showAssignment = FALSE, task = list(types = list(), value = ""), tasksA = 1,
-  tasksB = 2, variancePlot = TRUE, weightCells = "", ...)
+  tasksB = 2, variancePlot = TRUE, weightCells = "", customProjection = FALSE,
+  taskFrom = 1, taskTo = 6, taskBy = 1, raterFrom = 1, raterTo = 3, raterBy = 1, ...)
 }
 \arguments{
 \item{data, version, ...}{Rating data, JASP syntax version and options from an older syntax version.}
@@ -21,6 +22,7 @@ generalizability(data = NULL, version = "1",
 \item{customWeights, weightCells}{Use equal weights summing to one by default. To specify the composite, paste tab-separated Criterion and Weight columns with one positive weight for every selected criterion. Supplied weights are used as entered.}
 \item{ratersA, ratersB, tasksA, tasksB}{For each candidate plan, the number of raters and tasks per person. Crossed plans use the same raters across tasks. In nested plans the rater count applies to each task separately.}
 \item{planPlot, variancePlot, plotHeight, plotWidth}{Optional figures and JASP plot size options.}
+\item{customProjection, taskFrom, taskTo, taskBy, raterFrom, raterTo, raterBy}{Calculate G and Phi for each combination of the two integer ranges. The bounds and increments are per person for tasks and per person or task for raters according to the design.}
 \item{showAssignment}{Show scoring sheet and rater overlap before complete-occasion selection.}
 }
 \description{

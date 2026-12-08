@@ -135,6 +135,18 @@ msgstr "計画 %1$s\n評価者総数 %2$d 人、%3$d 課題"
 msgid "Projected coefficient"
 msgstr "予測係数"
 
+msgid "Warning: G-study estimates and D-study projections are unavailable"
+msgstr "警告：G-study の分散成分と D-study の予測係数を算出できません"
+
+msgid "No rater scored the same person on more than one task among the complete scoring occasions."
+msgstr "欠測を除いた採点では、同じ受験者を複数の課題にわたって採点した評価者がいません。"
+
+msgid "Select 'Show scoring sheet and rater overlap' to inspect the assignments."
+msgstr "「採点票と評価者間の重なりを表示」で、どの受験者・答案を誰が採点したかを確認してください。"
+
+msgid "Tasks per person"
+msgstr "受験者あたりの課題数"
+
 msgid "Composite variance components"
 msgstr "合成得点の分散成分"
 
@@ -513,3 +525,18 @@ msgstr "対ごとに求めた残差の相関行列が半正定値でないため
 
 msgid "Residual correlations are unavailable for one or more columns or pairs. Check shared-person counts and residual variation; missing correlations are not replaced with zero."
 msgstr "一部の列または列の対で残差相関を求められません。共有受験者数と残差のばらつきを確認してください。欠測の相関を 0 には置換していません。"
+
+msgid "Enter positive whole numbers for the ranges and increments."
+msgstr "範囲と刻みには1以上の整数を入力してください。"
+
+msgid "The start of each range must be at or below its end."
+msgstr "開始値は終了値以下にしてください。"
+
+msgid "More than 10,000 plans were requested. Narrow a range or increase its increment."
+msgstr "計画の組合せが10,000通りを超えています。範囲を狭めるか、刻みを大きくしてください。"
+
+msgid "Check the D-study projections"
+msgstr "D-study の予測設定を確認してください"
+
+msgid "D-study projections"
+msgstr "D-study の予測結果"

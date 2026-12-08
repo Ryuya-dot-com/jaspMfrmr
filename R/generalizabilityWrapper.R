@@ -49,6 +49,9 @@ generalizability <- function(
           tasksB = 2,
           variancePlot = TRUE,
           weightCells = "",
+          customProjection = FALSE,
+          taskFrom = 1, taskTo = 6, taskBy = 1,
+          raterFrom = 1, raterTo = 3, raterBy = 1,
           ...) {
 
    options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)

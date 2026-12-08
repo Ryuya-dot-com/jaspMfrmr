@@ -53,6 +53,27 @@ Form
         IntegerField { name: "ratersB"; label: raterDesign.currentValue === "nested" ? qsTr("Plan B: raters per task") : qsTr("Plan B: total raters"); defaultValue: 1; min: 1 }
         IntegerField { name: "tasksB"; label: qsTr("Tasks"); defaultValue: 2; min: 1 }
     }
+    CheckBox
+    {
+        name: "customProjection"
+        label: qsTr("Explore task and rater counts")
+        Group
+        {
+            title: qsTr("Tasks per person")
+            columns: 3
+            IntegerField { name: "taskFrom"; label: qsTr("From"); defaultValue: 1; min: 1 }
+            IntegerField { name: "taskTo"; label: qsTr("To"); defaultValue: 6; min: 1 }
+            IntegerField { name: "taskBy"; label: qsTr("Step"); defaultValue: 1; min: 1 }
+        }
+        Group
+        {
+            title: raterDesign.currentValue === "nested" ? qsTr("Raters per task") : qsTr("Total raters per person")
+            columns: 3
+            IntegerField { name: "raterFrom"; label: qsTr("From"); defaultValue: 1; min: 1 }
+            IntegerField { name: "raterTo"; label: qsTr("To"); defaultValue: 3; min: 1 }
+            IntegerField { name: "raterBy"; label: qsTr("Step"); defaultValue: 1; min: 1 }
+        }
+    }
     Group
     {
         title: qsTr("Plots")

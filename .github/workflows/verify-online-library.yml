@@ -1,0 +1,59 @@
+name: Verify published Apple Silicon module
+on:
+  push:
+    branches: [validation/online-library-0.1.0]
+    paths: ['.github/workflows/verify-online-library.yml']
+permissions:
+  contents: read
+jobs:
+  installed-examples:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.1.0
+          persist-credentials: false
+      - name: Download JASP 0.99.0 and the published module
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://ryuya-dot-com.github.io/jaspMfrmr/index.json -o catalog.json
+          url=$(jq -er '.[0].releases[] | select(.version=="0.1.0" and .jaspVersionRange=="0.99.0") | .assets[] | select(.architecture=="MacOS_arm64") | .downloadUrl' catalog.json)
+          test "$url" = https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.1.0/jaspMfrmr_0.1.0_MacOS_arm64.JASPModule
+          curl -fsSL --retry 3 "$url" -o jaspMfrmr.JASPModule
+          echo '5b7bdac09d709f452951504f3322faaa041c25a57df806ea3642db71b5b6d338  jaspMfrmr.JASPModule' | shasum -a 256 -c -
+          curl -fsSL --retry 3 'https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-MacOS-arm64.dmg' -o JASP.dmg
+          mkdir "$RUNNER_TEMP/mounted"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mounted" JASP.dmg
+          ditto "$RUNNER_TEMP/mounted/JASP.app" /Applications/JASP.app
+          hdiutil detach "$RUNNER_TEMP/mounted"
+      - name: Install with the package manager shipped in JASP
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=/Applications/JASP.app/Contents
+          rscript=$(find "$app/Frameworks/R.framework/Versions" -path '*/Resources/bin/Rscript' -type f | head -1)
+          manager=$(find "$app" -name jaspModuleBundleManager_library -type d | head -1)
+          test -x "$rscript" && test -d "$manager/jaspModuleBundleManager"
+          target="$HOME/Library/Application Support/JASP/JASP/Modules"
+          mkdir -p "$target"
+          R_LIBS_USER="$manager" "$rscript" --vanilla -e 'args <- commandArgs(TRUE); jaspModuleBundleManager::installJaspModuleBundle(args[1],args[2])' "$target" "$RUNNER_TEMP/jaspMfrmr.JASPModule"
+          test -f "$target/manifests/jaspMfrmr_manifest.json"
+      - name: Recalculate all six saved analyses in JASP Desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          examples=(inst/examples/*.jasp)
+          test "${#examples[@]}" -eq 6
+          for example in "${examples[@]}"; do
+            log="$RUNNER_TEMP/$(basename "$example").log"
+            if ! /Applications/JASP.app/Contents/MacOS/JASP --unitTest "$PWD/$example" --timeOut=2 >"$log" 2>&1; then
+              tail -40 "$log"
+              exit 1
+            fi
+            grep -Fq 'The results are the same!' "$log"
+            echo "$(basename "$example") matched its saved results."
+          done

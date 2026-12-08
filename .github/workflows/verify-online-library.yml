@@ -37,10 +37,14 @@ jobs:
           app=/Applications/JASP.app/Contents
           rscript=$(find "$app/Frameworks/R.framework/Versions" -path '*/Resources/bin/Rscript' -type f | head -1)
           manager=$(find "$app" -name jaspModuleBundleManager_library -type d | head -1)
-          test -x "$rscript" && test -d "$manager/jaspModuleBundleManager"
+          test -x "$rscript"
+          test -d "$manager/jaspModuleBundleManager"
+          export R_HOME="$(dirname "$(dirname "$rscript")")"
+          export DYLD_FALLBACK_LIBRARY_PATH="$R_HOME/lib:$app/Frameworks"
+          test -x "$R_HOME/bin/exec/R"
           target="$HOME/Library/Application Support/JASP/JASP/Modules"
           mkdir -p "$target"
-          R_LIBS_USER="$manager" "$rscript" --vanilla -e 'args <- commandArgs(TRUE); jaspModuleBundleManager::installJaspModuleBundle(args[1],args[2])' "$target" "$RUNNER_TEMP/jaspMfrmr.JASPModule"
+          R_LIBS_USER="$manager" "$R_HOME/bin/exec/R" --vanilla --slave -e 'args <- commandArgs(TRUE); jaspModuleBundleManager::installJaspModuleBundle(args[1],args[2])' --args "$target" "$RUNNER_TEMP/jaspMfrmr.JASPModule"
           test -f "$target/manifests/jaspMfrmr_manifest.json"
       - name: Recalculate all six saved analyses in JASP Desktop
         shell: bash

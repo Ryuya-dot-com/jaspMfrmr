@@ -739,7 +739,7 @@ msgid "Person count (N = %s; bin width %s logits)"
 msgstr "受験者数（N = %1$s、階級幅 %2$s ロジット）"
 
 #, c-format
-msgid "%s to %s"
+msgid "%1$s to %2$s"
 msgstr "%1$s → %2$s"
 
 msgid "Latent Measure Relative to Element Location (Logits)"
@@ -952,8 +952,9 @@ msgstr "厳しさの比較には、評定を行った評価者が2人以上必�
 msgid "No finite rater severity estimates are available."
 msgstr "有限の評価者測度を推定できません。"
 
-msgid "Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95% Wald interval using the model SE."
-msgstr "ロジットが大きいほど厳しい評価者です。破線は較正尺度の原点です。横線はモデル標準誤差から求めた評価者ごとの95% Wald区間です。"
+#, c-format
+msgid "Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95%% Wald interval using the model SE."
+msgstr "ロジットが大きいほど厳しい評価者です。破線は較正尺度の原点です。横線はモデル標準誤差から求めた評価者ごとの95%% Wald区間です。"
 
 msgid "A label without a point has no finite estimate. A point without a line has no positive finite model SE."
 msgstr "点がない評価者は有限の測度が得られていません。横線がない評価者は正の有限なモデル標準誤差が得られていません。"

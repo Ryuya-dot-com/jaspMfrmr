@@ -22,7 +22,8 @@ Suggests:
   jaspSyntax (>= 1.4.7),
   jaspTools (>= 0.21.0),
   jsonlite,
-  testthat
+  testthat,
+  withr
 Remotes:
   jasp-stats/jaspBase,
   jasp-stats/jaspSyntax,

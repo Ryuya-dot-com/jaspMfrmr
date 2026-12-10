@@ -66,7 +66,7 @@
     rows <- which(d$XPos == stepColumn)
     if (length(rows)) {
       i <- match(d$Element[rows], steps$Step)
-      layer$data$Label[rows] <- gettextf("%s to %s", steps$FromCategory[i], steps$ToCategory[i])
+      layer$data$Label[rows] <- gettextf("%1$s to %2$s", steps$FromCategory[i], steps$ToCategory[i])
     }
   }
   p
@@ -94,7 +94,7 @@
   data$Upper <- data$Estimate + margin
   limits <- range(c(0, data$Estimate, data$Lower, data$Upper), finite = TRUE)
   if (diff(limits) == 0) limits <- limits + c(-.5, .5)
-  out[["guide"]] <- createJaspHtml(position = 1, text = gettext("Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95% Wald interval using the model SE."))
+  out[["guide"]] <- createJaspHtml(position = 1, text = gettextf("Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95%% Wald interval using the model SE."))
   if (any(!is.finite(data$Estimate) | !is.finite(margin)))
     out[["missing"]] <- createJaspHtml(position = 2, text = gettext("A label without a point has no finite estimate. A point without a line has no positive finite model SE."))
 

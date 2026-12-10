@@ -39,7 +39,8 @@
       data <- cbind(data, ref[match(data$Person, ref$Person), c("Estimate", "Lower", "Upper", "Uncertainty")])
       cols <- c(cols, Estimate = gettext("Common-plan mean"), Lower = gettext("Lower bound"),
                 Upper = gettext("Upper bound"), Uncertainty = gettext("Interval status"))
-      note <- gettextf("The common-plan mean uses each person's EAP. The 95%% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale.")
+      note <- if (identical(fit$method, "JML")) gettextf("The common-plan mean uses each person's JML measure. The 95%% bounds transform a normal interval based on the person's model SE, holding calibration and plan weights fixed.") else
+        gettextf("The common-plan mean uses each person's EAP. The 95%% bounds transform a conditional normal posterior interval, holding calibration and plan weights fixed. They describe the expected rating on the original scale.")
       plan <- fair$reference_plan
       # JASP column keys must stay distinct from arbitrary facet names.
       labels <- c(fit$encoding$base_facets, gettext("Normalized weight"))
@@ -83,16 +84,20 @@
     table <- .ratingScaleTable(title, data.frame(message = conditionMessage(result)),
                               c(message = gettext("Comparison status")), deps, 14)
   } else {
+    result$SharedResponses <- .ratingPerformanceCount(result$SharedResponses, name(options$responseId))
     result$A <- paste(unlist(options$panelA), collapse = ", ")
     result$B <- paste(unlist(options$panelB), collapse = ", ")
     table <- .ratingScaleTable(title, result, c(A = gettext("Panel A"), B = gettext("Panel B"),
       Estimate = gettext("A minus B (logits)"), SE = gettext("Model SE"), Lower = gettext("Lower bound"),
       Upper = gettext("Upper bound"), SharedPersons = gettext("Shared persons"),
-      SharedResponses = gettext("Shared performances"), Status = gettext("Inference status")), deps, 14,
+      SharedResponses = gettext("Shared performances"),
+      if (identical(fit$method, "JML")) c(JMLInformativeSharedPersons = gettext("Informative shared persons")),
+      Status = gettext("Inference status")), deps, 14,
       intervalTitle = gettextf("95%% Wald interval for A minus B (logits)"))
     table$addFootnote(gettextf("Weight per rater: +1/%1$d in A and -1/%2$d in B. A positive difference means A is more severe. The 95%% Wald interval uses the joint model covariance.",
                                length(options$panelA), length(options$panelB)))
-    table$addFootnote(gettext("MML uses the common person population model and observed assignments. Zero shared performances indicates no direct performance overlap; other facets or persons can provide indirect links. Shared performances are unknown without complete performance IDs for the two panels."))
+    table$addFootnote(if (identical(fit$method, "JML")) gettext("Ordinary JML uses links in the observed assignments. Informative shared persons have ratings in both panels and a nonextreme total. Zero shared performances means there is no direct overlap on the same work.") else
+      gettext("MML uses the common person population model and observed assignments. Zero shared performances indicates no direct performance overlap; other facets or persons can provide indirect links. Shared performances are unknown without complete performance IDs for the two panels."))
   }
   jaspResults[["panelContrast"]] <- table
 }

@@ -13,8 +13,8 @@ msgstr ""
 "X-Qt-Contexts: true\n"
 
 msgctxt "Description|"
-msgid "Many-Facet Rasch"
-msgstr "多相ラッシュ"
+msgid "MFRM & G-theory"
+msgstr "MFRM & G-theory"
 
 msgctxt "Description|"
 msgid "Inspect scoring sheets and estimate person and facet measures."
@@ -25,8 +25,8 @@ msgid "Many-Facet Rating Scale Model"
 msgstr "多相ラッシュ評定尺度モデル"
 
 msgctxt "Description|"
-msgid "Generalizability and Decision Studies"
-msgstr "一般化可能性研究と決定研究"
+msgid "G-study and D-study"
+msgstr "一般化可能性研究とD-study"
 
 msgctxt "Generalizability|"
 msgid "Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed."
@@ -105,8 +105,8 @@ msgid "Show scoring sheet and rater overlap"
 msgstr "採点票と評価者間の重なりを表示"
 
 msgctxt "RatingScale|"
-msgid "Show scoring sheet and rater overlap"
-msgstr "採点票と評価者間の重なりを表示"
+msgid "Show rating rows and rater overlap"
+msgstr "評定行と評価者間の重なりを表示"
 
 msgctxt "Generalizability|"
 msgid "Rater assignment"
@@ -173,8 +173,8 @@ msgid "D-study plan comparison"
 msgstr "D-study の計画比較"
 
 msgctxt "RatingScale|"
-msgid "Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds."
-msgstr "採点票を点検し、周辺最尤法で多相ラッシュ評定尺度モデルを推定します。全観点でカテゴリー閾値を共通とします。"
+msgid "Fit a many-facet rating scale model with common category thresholds by marginal or joint maximum likelihood."
+msgstr "カテゴリー閾値を共有する多相ラッシュ評定尺度モデルを、周辺最尤法または同時最尤法で較正します。"
 
 msgctxt "RatingScale|"
 msgid "Identifies the person whose performance was rated."
@@ -347,3 +347,87 @@ msgstr "課題あたりの評価者数"
 msgctxt "Generalizability|"
 msgid "Total raters per person"
 msgstr "受験者あたりの評価者総数"
+
+msgctxt "RatingScale|"
+msgid "Rating diagnostics"
+msgstr "評定の診断"
+
+msgctxt "RatingScale|"
+msgid "Fit statistics in measure tables"
+msgstr "測度表の適合度統計量"
+
+msgctxt "RatingScale|"
+msgid "Posterior-integrated mean squares"
+msgstr "事後分布で積分した平均平方"
+
+msgctxt "RatingScale|"
+msgid "Plug-in mean squares (Table 7 style)"
+msgstr "測度を代入した平均平方（Table 7 形式）"
+
+msgctxt "RatingScale|"
+msgid "Unexpected ratings"
+msgstr "予想外の評定"
+
+msgctxt "RatingScale|"
+msgid "Exact agreement between raters"
+msgstr "評価者間の完全一致率"
+
+msgctxt "RatingScale|"
+msgid "Use of rating categories"
+msgstr "評定カテゴリーの使用状況"
+
+msgctxt "RatingScale|"
+msgid "Save person scores to the data"
+msgstr "受験者の得点をデータに保存"
+
+msgctxt "RatingScale|"
+msgid "Person EAP column"
+msgstr "受験者 EAP の列名"
+
+msgctxt "RatingScale|"
+msgid "Fair(M) column"
+msgstr "Fair(M) の列名"
+
+msgctxt "Description|"
+msgid "Beta module for scoring sheets, many-facet measures and rating plans."
+msgstr "採点票から多相ラッシュ測度と採点計画を検討するベータ版です。"
+
+msgctxt "RatingScale|"
+msgid "Calibration method"
+msgstr "較正の推定法"
+
+msgctxt "RatingScale|"
+msgid "Marginal maximum likelihood (MML)"
+msgstr "周辺最尤法（MML）"
+
+msgctxt "RatingScale|"
+msgid "Joint maximum likelihood (JML)"
+msgstr "同時最尤法（JML）"
+
+msgctxt "RatingScale|"
+msgid "Person JML measure column"
+msgstr "受験者のJML測度の列"
+
+msgctxt "RatingScale|"
+msgid "Rater-by-criterion bias"
+msgstr "評価者×観点のバイアス"
+
+msgctxt "RatingScale|"
+msgid "Criterion from Other facets"
+msgstr "「その他のファセット」から観点を選択"
+
+msgctxt "RatingScale|"
+msgid "Adjusted scores"
+msgstr "調整後評点"
+
+msgctxt "RatingScale|"
+msgid "Advanced panel comparison"
+msgstr "詳細設定：事前に指定したパネルの比較"
+
+msgctxt "RatingScale|"
+msgid "Rater severity (forest plot)"
+msgstr "評価者の厳しさ（フォレストプロット）"
+
+msgctxt "RatingScale|"
+msgid "Assign a Rater ID to show every rater on one logit scale, with an individual 95% interval."
+msgstr "評価者 ID を指定すると、全評価者の厳しさと個別の95%区間を共通のロジット尺度で表示します。"

@@ -4,7 +4,7 @@ import JASP.Controls
 
 Form
 {
-    info: qsTr("Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds.")
+    info: qsTr("Fit a many-facet rating scale model with common category thresholds by marginal or joint maximum likelihood.")
 
     DropDown
     {
@@ -71,7 +71,7 @@ Form
         }
     }
 
-    CheckBox { name: "showAssignment"; label: qsTr("Show scoring sheet and rater overlap"); visible: ratingFormat.currentValue === "long" }
+    CheckBox { name: "showAssignment"; label: qsTr("Show rating rows and rater overlap"); visible: ratingFormat.currentValue === "long" }
     CheckBox { name: "inspectOnly"; label: qsTr("Inspect assignments without fitting the model") }
 
     CheckBox
@@ -83,9 +83,20 @@ Form
         IntegerField { name: "ratingMax"; label: qsTr("Maximum"); defaultValue: 4; negativeValues: true }
     }
 
-    Group
+    DropDown
     {
-        title: qsTr("Adjusted scores and rater comparisons")
+        id: calibrationMethod
+        name: "estimationMethod"
+        label: qsTr("Calibration method")
+        values: [
+            { label: qsTr("Marginal maximum likelihood (MML)"), value: "MML" },
+            { label: qsTr("Joint maximum likelihood (JML)"), value: "JML" }
+        ]
+    }
+
+    Section
+    {
+        title: qsTr("Adjusted scores")
         columns: 1
         CheckBox
         {
@@ -115,22 +126,58 @@ Form
                 }
             }
         }
+
+    }
+    Section
+    {
+        title: qsTr("Rating diagnostics")
+        columns: 1
+        DropDown
+        {
+            name: "fitStatistic"
+            visible: calibrationMethod.currentValue === "MML"
+            label: qsTr("Fit statistics in measure tables")
+            values: [
+                { label: qsTr("Posterior-integrated mean squares"), value: "posterior" },
+                { label: qsTr("Plug-in mean squares (Table 7 style)"), value: "plugin" }
+            ]
+        }
+        CheckBox { name: "unexpectedRatings"; label: qsTr("Unexpected ratings") }
+        CheckBox { name: "raterAgreement"; label: qsTr("Exact agreement between raters") }
+        CheckBox { name: "categoryUse"; label: qsTr("Use of rating categories") }
         CheckBox
         {
-            name: "compareRaters"
-            label: qsTr("Compare rater or panel severity (A minus B)")
-            info: qsTr("Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel.")
-            VariablesForm
+            name: "raterCriterionBias"
+            label: qsTr("Rater-by-criterion bias")
+            DropDown
             {
-                AvailableVariablesList { name: "availableRaters"; title: qsTr("Raters"); source: [{ name: "rater", use: "levels" }] }
-                AssignedVariablesList { name: "panelA"; title: qsTr("Panel A") }
-                AssignedVariablesList { name: "panelB"; title: qsTr("Panel B") }
+                name: "biasCriterion"
+                visible: ratingFormat.currentValue === "long"
+                label: qsTr("Criterion from Other facets")
+                source: "facets"
+                addEmptyValue: true
             }
         }
     }
-    Group
+    CheckBox
+    {
+        name: "saveScores"
+        label: qsTr("Save person scores to the data")
+        ComputedColumnField { name: "eapColumn"; visible: calibrationMethod.currentValue === "MML"; label: qsTr("Person EAP column"); placeholderText: "EAP" }
+        ComputedColumnField { name: "jmlColumn"; visible: calibrationMethod.currentValue === "JML"; label: qsTr("Person JML measure column"); placeholderText: "PersonJML" }
+        ComputedColumnField { name: "fairColumn"; label: qsTr("Fair(M) column"); placeholderText: "FairM" }
+    }
+    Section
     {
         title: qsTr("Plots")
+        columns: 1
+        CheckBox
+        {
+            name: "raterForest"
+            label: qsTr("Rater severity (forest plot)")
+            checked: true
+            info: qsTr("Assign a Rater ID to show every rater on one logit scale, with an individual 95% interval.")
+        }
         CheckBox { name: "wrightMap"; label: qsTr("Wright map"); info: qsTr("Show persons and facet levels on the common logit scale.") }
         CheckBox { name: "categoryCurves"; label: qsTr("Category probability curves"); info: qsTr("Show the model probability of each rating category across the latent scale.") }
         CheckBox
@@ -149,4 +196,22 @@ Form
             }
         }
     }
+    Section
+    {
+        title: qsTr("Advanced panel comparison")
+        columns: 1
+        CheckBox
+        {
+            name: "compareRaters"
+            label: qsTr("Compare rater or panel severity (A minus B)")
+            info: qsTr("Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel.")
+            VariablesForm
+            {
+                AvailableVariablesList { name: "availableRaters"; title: qsTr("Raters"); source: [{ name: "rater", use: "levels" }] }
+                AssignedVariablesList { name: "panelA"; title: qsTr("Panel A") }
+                AssignedVariablesList { name: "panelB"; title: qsTr("Panel B") }
+            }
+        }
+    }
+
 }

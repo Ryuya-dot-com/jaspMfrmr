@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMfrmr 0.1.0\n"
-"PO-Revision-Date: 2026-12-07 17:00+0900\n"
+"PO-Revision-Date: 2026-12-10 00:00+0900\n"
 "Language-Team: Japanese\n"
 "Last-Translator: jaspMfrmr contributors\n"
 "Language: ja\n"
@@ -484,26 +484,12 @@ msgid "Category probability curves"
 msgstr "カテゴリー確率曲線"
 
 #. Status messages from the pinned mfrmr engine displayed in the result tables.
-msgid "provided"
-msgstr "推定済み"
 
-msgid "cross_subset_link_unverified"
-msgstr "非連結の集団間の差を推定できないため保留"
 
-msgid "covariance_unavailable"
-msgstr "共分散を算出できないため保留"
 
-msgid "fixed_by_design"
-msgstr "計画により固定"
 
-msgid "nonpositive_or_unavailable_variance"
-msgstr "分散が正でないか算出できないため保留"
 
-msgid "conditional_normal_posterior_approximation"
-msgstr "条件付き事後区間（正規近似）"
 
-msgid "unavailable"
-msgstr "算出不可"
 
 msgid "Zero total variance"
 msgstr "全分散が 0 のため未定義"
@@ -540,3 +526,434 @@ msgstr "D-study の予測設定を確認してください"
 
 msgid "D-study projections"
 msgstr "D-study の予測結果"
+
+msgid "Estimate available"
+msgstr "推定済み"
+
+msgid "Inference withheld"
+msgstr "推定を保留"
+
+msgid "A difference across disconnected groups cannot be estimated"
+msgstr "非連結の集団間の差を推定できないため保留"
+
+msgid "Fixed by design"
+msgstr "計画により固定"
+
+msgid "The covariance could not be estimated"
+msgstr "共分散を算出できないため保留"
+
+msgid "The variance is nonpositive or unavailable"
+msgstr "分散が正でないか算出できないため保留"
+
+msgid "Conditional posterior interval (normal approximation)"
+msgstr "条件付き事後区間（正規近似）"
+
+msgid "Not calculated"
+msgstr "未計算"
+
+msgid "Some pairs could be evaluated"
+msgstr "一部の評価者対で算出可能"
+
+msgid "No pairs had usable model probabilities"
+msgstr "確率を算出できる評価者対がありません"
+
+msgid "The numerical solver failed"
+msgstr "数値推定でエラーが発生"
+
+msgid "Estimates changed with numerical integration accuracy"
+msgstr "数値積分の精度により推定値が変化"
+
+msgid "Check repeated ratings of the same unit"
+msgstr "同じ採点単位への重複評定を要確認"
+
+msgid "An anchor level was absent from the data"
+msgstr "指定したアンカー水準がデータにありません"
+
+msgid "Inference is unverified for unequal observation weights"
+msgstr "評定の重みが1以外のときの推論は未検証"
+
+msgid "The comparison depends on the common person population assumption"
+msgstr "比較が受験者の共通母集団の仮定に依存"
+
+msgid "The assignments do not identify all conditional locations"
+msgstr "割当からすべての条件付き位置を識別できません"
+
+msgid "The optimizer did not converge"
+msgstr "最適化が収束していません"
+
+msgid "The rating design contains disconnected groups"
+msgstr "採点割当が複数の非連結の集団に分かれています"
+
+msgid "Check that ratings are numeric rubric scores"
+msgstr "評点が採点規準の数値であるかを確認"
+
+msgid "The model does not identify all population and facet locations"
+msgstr "母集団とファセットの位置をすべて識別できません"
+
+msgid "The information matrix cannot support standard errors"
+msgstr "情報行列から標準誤差を求められません"
+
+msgid "The scale is weakly identified"
+msgstr "尺度の識別が弱い状態です"
+
+msgid "Calibration returned a nonfinite value"
+msgstr "較正結果に有限でない値があります"
+
+msgid "The likelihood reaches its optimum at a boundary"
+msgstr "尤度の最適解が境界にあります"
+
+msgid "Some model parameters are unidentified"
+msgstr "一部のパラメータを識別できません"
+
+msgid "The likelihood boundary could not be checked"
+msgstr "尤度の境界を確認できません"
+
+msgid "Unobserved categories prevent estimation of all thresholds"
+msgstr "未観測のカテゴリーがあり、すべての閾値を推定できません"
+
+msgid "The population estimate requires a boundary check"
+msgstr "母集団推定値の境界を要確認"
+
+msgid "The engine could not verify this result"
+msgstr "この結果の推定条件を確認できません"
+
+#, c-format
+msgid "mfrmr %1$s. Model: %2$s with common thresholds. Calibration: %3$s. Person scores: %4$s."
+msgstr "mfrmr %1$s。モデル：%2$s（共通閾値）。較正：%3$s。受験者の得点：%4$s。"
+
+msgid "Separation and reliability"
+msgstr "分離指数と信頼性"
+
+msgid "Levels"
+msgstr "水準数"
+
+msgid "Model separation"
+msgstr "モデル分離指数"
+
+msgid "Model reliability"
+msgstr "モデル信頼性"
+
+msgid "Real separation"
+msgstr "適合度補正後の分離指数"
+
+msgid "Real reliability"
+msgstr "適合度補正後の信頼性"
+
+msgid "Person separation uses the variance of EAP scores and mean squared posterior SD. Facet separation uses the spread of measures after subtracting mean squared SE. Real indices use fit-inflated SEs."
+msgstr "受験者の分離指数は EAP の分散と事後分散の平均から、ファセットの分離指数は測度の分散から標準誤差の二乗平均を引いて算出します。適合度補正後の指標は不適合に応じて拡大した標準誤差を使います。"
+
+msgid "Posterior infit MnSq"
+msgstr "事後 Infit 平均平方"
+
+msgid "Posterior outfit MnSq"
+msgstr "事後 Outfit 平均平方"
+
+msgid "Plug-in infit MnSq"
+msgstr "代入法 Infit 平均平方"
+
+msgid "Plug-in outfit MnSq"
+msgstr "代入法 Outfit 平均平方"
+
+msgid "Expected rating"
+msgstr "期待評点"
+
+msgid "Standardized residual"
+msgstr "標準化残差"
+
+#, c-format
+msgid "Ratings with an absolute Pearson residual of at least 2: %d. Listed in descending order of absolute residual."
+msgstr "Pearson 残差の絶対値が 2 以上の評定は %d 件です。絶対値が大きい順に表示します。"
+
+msgid "Assign a Rater ID to compare ratings."
+msgstr "評価者間の一致を確認するには評価者 ID を指定してください。"
+
+msgid "Assign a Performance ID to identify ratings of the same work."
+msgstr "同じ作品への評定を特定するため、答案・録音 ID を指定してください。"
+
+msgid "Observed proportion"
+msgstr "観測一致率"
+
+msgid "Model-expected proportion"
+msgstr "モデル期待一致率"
+
+msgid "Paired units"
+msgstr "比較できた採点単位数"
+
+msgid "Observed pairs"
+msgstr "観測評定対数"
+
+msgid "Usable pairs"
+msgstr "算出に使った評定対数"
+
+#, c-format
+msgid "Ratings are paired within %s. Both proportions use the same usable rater pairs. The expectation assumes independent ratings conditional on the fitted person measure."
+msgstr "%s がすべて同じ評定を対応づけました。両方の一致率は同じ評定対で算出します。期待値は受験者の推定測度を条件として評定の独立を仮定します。"
+
+msgid "No rating units were evaluated by 2 or more raters."
+msgstr "2人以上の評価者が採点した単位がありません。"
+
+msgid "Repeated ratings for the same unit and rater are ambiguous. Include occasion in `unit`/`context_facets` or resolve duplicates explicitly."
+msgstr "同じ採点単位と評価者の組合せに複数の評定があります。採点機会を区別するか、重複を確認してください。"
+
+msgid "Mean person EAP (logits)"
+msgstr "平均受験者 EAP（ロジット）"
+
+msgid "Category"
+msgstr "カテゴリー"
+
+msgid "Each mean weights the person measure once per retained rating in the category. A zero count marks an unused rubric category."
+msgstr "平均はそのカテゴリーの有効評定ごとに受験者測度を1回ずつ数えて算出します。度数 0 は未使用のカテゴリーを示します。"
+
+#, c-format
+msgid "Thresholds out of order: the threshold entering category %s is lower than the preceding threshold."
+msgstr "閾値が逆転しています。カテゴリー %s に入る閾値が直前の閾値を下回ります。"
+
+msgid "Unexpected ratings"
+msgstr "予想外の評定"
+
+msgid "Exact agreement between raters"
+msgstr "評価者間の完全一致率"
+
+msgid "Use of rating categories"
+msgstr "評定カテゴリーの使用状況"
+
+#, c-format
+msgid "mfrmr %s. Fixed criterion composite, Henderson Method 1."
+msgstr "mfrmr %s。固定した観点の合成得点を Henderson の方法 1 で分析しました。"
+
+msgid "Step offsets"
+msgstr "ステップの相対位置"
+
+msgid "Fair average"
+msgstr "調整後平均評点"
+
+msgid "Logits"
+msgstr "ロジット"
+
+#, c-format
+msgid "Person ability (N = %s)"
+msgstr "受験者の能力（N = %s）"
+
+#, c-format
+msgid "Person count (N = %s; bin width %s logits)"
+msgstr "受験者数（N = %1$s、階級幅 %2$s ロジット）"
+
+#, c-format
+msgid "%s to %s"
+msgstr "%1$s → %2$s"
+
+msgid "Latent Measure Relative to Element Location (Logits)"
+msgstr "要素の位置を基準とした潜在測度（ロジット）"
+
+msgid "Category Response Probability"
+msgstr "カテゴリーの選択確率"
+
+#, c-format
+msgid "Omitted %s rating row(s). First row: %s. Missing IDs: %s, missing scores: %s, missing weights: %s, zero weights: %s."
+msgstr "評定データから %1$s 行を除外しました。最初の除外は %2$s 行目です。ID の欠測 %3$s 件、評点の欠測 %4$s 件、重みの欠測 %5$s 件、重みがゼロ %6$s 件でした。"
+
+#, c-format
+msgid "Trimmed whitespace in rating IDs: %s."
+msgstr "次の列の ID から前後の空白を取り除きました（%s）。"
+
+#, c-format
+msgid "Repeated person-facet cells: %s additional rating row(s). Review repeat occasions before inference (or set `repeated_ratings = 'independent'` for independent repeat occasions)."
+msgstr "同じ受験者・ファセットの組合せに %s 行の追加評定があります。結果の解釈前に、別々の採点機会として扱えるか確認してください。"
+
+#, c-format
+msgid "Repeated person-facet cells: %s additional rating row(s). Unused column(s) in `data` that distinguish these rows: %s. Did you omit a facet in `facets = c(...)`? Otherwise review repeat occasions before inference (or set `repeated_ratings = 'independent'`)."
+msgstr "同じ受験者・ファセットの組合せに %1$s 行の追加評定があります。未使用の列（%2$s）でこれらの行を区別できます。ファセットの指定と、各行が別々の採点機会かを確認してください。"
+
+#, c-format
+msgid "Disconnected rating design detected (%s disjoint subsets across Person and active facets). Relative locations across subsets are not jointly identified without common links or anchors; inspect check_mfrm_connectivity()."
+msgstr "受験者とファセットの採点割当が %s 個の集団に分かれています。集団間の相対位置を決めるには、集団をつなぐ共通の評定対象またはアンカーが必要です。採点割当を確認してください。"
+
+#, c-format
+msgid "The Person-by-%s graph has %s components with no shared persons between them. Cross-component comparisons rely on calibration assumptions or anchors."
+msgstr "受験者と「%1$s」の対応は、受験者を共有しない %2$s 個の集団に分かれています。集団間の比較は較正の仮定またはアンカーに依存します。"
+
+#, c-format
+msgid "The Person-by-%s graph loses connectivity if an individual linking person is removed: %s."
+msgstr "受験者と「%1$s」の対応は、次の受験者のいずれか1人を除くと分断されます（%2$s）。"
+
+#, c-format
+msgid "Additive facet design matrix is rank-deficient across (%s): rank %s < %s free facet parameters (nullity = %s). Check for confounded facets (e.g., nested/panel-mode-cohort collinearity) or supply identifying anchors."
+msgstr "ファセット（%1$s）の計画行列の階数は %2$s で、自由パラメータ数 %3$s を下回ります（不足 %4$s）。個別の効果を識別できるよう、割当の交絡やアンカーを確認してください。"
+
+#, c-format
+msgid "No finite structural %s estimate: a likelihood-increasing boundary direction was detected. Inference requires review."
+msgstr "尤度が境界に向かって増加し続けるため、%s の構造パラメータに有限の推定値が得られません。推論の条件を確認してください。"
+
+#, c-format
+msgid "Missing intermediate score categories. Preserved rubric codes. Observed score (count): %s."
+msgstr "観測されていない中間カテゴリーがあります。ルーブリックの評点コードを維持しました。観測評点（件数）は %s です。"
+
+#, c-format
+msgid "Single ratings next to a gap: %s."
+msgstr "未使用カテゴリーに隣接し、1回だけ観測された評点は %s です。"
+
+#, c-format
+msgid "%s at input row %s"
+msgstr "%1$s（評定データの %2$s 行目）"
+
+msgid "One or more interior rating categories have zero observed counts within their declared support; step thresholds may be weakly or non-finitely identified without step_constraints or category_support."
+msgstr "指定した範囲の中に、一度も使われていない中間カテゴリーがあります。閾値や使用カテゴリーに制約を置かない場合、閾値の推定が不安定になるか、有限の推定値が得られないことがあります。"
+
+msgid "One or more rating categories within a step ladder have zero observed counts without identifying `step_constraints` or `category_support`; affected step thresholds are withheld and inference requires review."
+msgstr "一度も使われていないカテゴリーがあり、閾値を識別するための制約がありません。該当する閾値の推定を保留しました。評定カテゴリーの使用状況を確認してください。"
+
+msgid "MML estimates, predictions or covariance changed across quadrature orders; increase quad_points and review quadrature_check before inference."
+msgstr "数値積分の点数によって MML の推定値、予測値、または共分散が変化しました。推論に使う前に、積分点を増やして結果の安定性を確認してください。"
+
+msgid "No complete finite rating rows remain after omitting missing values."
+msgstr "欠測のある行を除くと、推定に使用できる評定がありません。"
+
+msgid "Person scores are unavailable"
+msgstr "受験者の得点を算出できません"
+
+msgid "Unknown (missing performance ID)"
+msgstr "不明（答案・録音IDに欠測あり）"
+
+msgid "Unknown (no performance ID assigned)"
+msgstr "不明（答案・録音IDの指定なし）"
+
+msgid "Person score details"
+msgstr "受験者別得点の詳細"
+
+msgid "Input row details"
+msgstr "元データの行を確認"
+
+msgid "For raters, higher reliability means their severity differences are easier to distinguish."
+msgstr "評価者の信頼性が高いほど、評価者間の厳しさの差を識別しやすいことを示します。"
+
+msgid "Ordinary JML used %1$d of %2$d ratings for calibration. Persons with only minimum or only maximum ratings have no finite measure. No extreme-score adjustment was applied."
+msgstr "通常JMLでは全%2$d評定のうち%1$d件を較正に使用しました。全評定が最低点または最高点の受験者には有限の測度がありません。極端得点の補正は適用していません。"
+
+msgid "JML measure (logits)"
+msgstr "JML測度（ロジット）"
+
+msgid "JML separation uses the sample variance of finite measures corrected for mean squared measurement error. Real indices use fit-inflated standard errors."
+msgstr "JMLの分離指数は、有限な測度の標本分散を標準誤差の二乗平均で補正して算出します。適合度補正後の指標では、不適合に応じて拡大した標準誤差を使います。"
+
+msgid "Mean finite JML measure (logits)"
+msgstr "有限なJML測度の平均（ロジット）"
+
+msgid "The common-plan mean uses each person's JML measure. The 95%% bounds transform a normal interval based on the person's model SE, holding calibration and plan weights fixed."
+msgstr "共通計画の期待評点は各受験者のJML測度から求めます。95%%区間は、較正値と計画の重みを固定し、測度のモデル標準誤差に基づく正規近似区間を評点に換算したものです。"
+
+msgid "Ordinary JML uses links in the observed assignments. Informative shared persons have ratings in both panels and a nonextreme total. Zero shared performances means there is no direct overlap on the same work."
+msgstr "通常JMLは観測された採点割当のつながりを使います。較正に情報を与える共有受験者は、両パネルに評定があり、総得点が極端でない人です。共有答案0件は、同じ作品での直接の重なりがないことを示します。"
+
+msgid "Informative shared persons"
+msgstr "較正に情報を与える共有受験者"
+
+msgid "Conditional normal interval for the person measure"
+msgstr "受験者測度の条件付き正規近似区間"
+
+msgid "The contrast is invariant but its covariance at the likelihood boundary is unverified"
+msgstr "対比は不変ですが、尤度の境界での共分散を確認できません"
+
+msgid "The assignments do not identify this contrast"
+msgstr "この採点割当では対比を識別できません"
+
+msgid "This contrast has no finite joint maximum likelihood estimate"
+msgstr "この対比には有限の同時最尤推定値がありません"
+
+msgid "The likelihood boundary could not be checked for this contrast"
+msgstr "この対比の尤度の境界を確認できません"
+
+msgid "Calibration ratings"
+msgstr "較正に使用した評定数"
+
+msgid "Calibration rating mean"
+msgstr "較正に使用した評定の平均"
+
+msgid "Rater-by-criterion bias"
+msgstr "評価者×観点のバイアス"
+
+msgid "Assign a Rater ID to examine rater-by-criterion bias."
+msgstr "評価者×観点のバイアスを調べるには「評価者 ID」を指定してください。"
+
+msgid "Assign the criterion to Other facets, then select it for this table."
+msgstr "観点を「その他のファセット」に割り当て、この表で使う観点を選んでください。"
+
+msgid "No rater and criterion combination has usable ratings."
+msgstr "使用できる評定のある評価者と観点の組合せがありません。"
+
+msgid "Rater"
+msgstr "評価者"
+
+msgid "Usable ratings"
+msgstr "使用した評定数"
+
+msgid "Observed minus expected (points)"
+msgstr "観測平均 − 期待平均（評点）"
+
+msgid "Extra severity (logits)"
+msgstr "追加的な厳しさ（ロジット）"
+
+msgid "Conditional SE"
+msgstr "条件付き標準誤差"
+
+msgid "t"
+msgstr "t"
+
+msgid "df"
+msgstr "自由度"
+
+msgid "p"
+msgstr "p"
+
+msgid "Holm-adjusted p"
+msgstr "Holm補正済み p"
+
+msgid "Extreme cell total adjusted"
+msgstr "極端な合計点を補正"
+
+msgid "Local estimate unavailable"
+msgstr "局所推定を保留"
+
+msgid "Cell test unavailable"
+msgstr "この組の検定を保留"
+
+msgid "Cell note"
+msgstr "注記"
+
+msgid "Positive extra severity means the rater scored this criterion lower than the additive model expected. The observed minus expected column uses the original rating scale."
+msgstr "追加的な厳しさが正なら、この評価者はこの観点に、主効果モデルの期待より低い評点を付けています。観測平均と期待平均の差は元の評点単位です。"
+
+msgid "The local tests hold person and facet measures fixed. Holm adjustment applies across the tested rater-by-criterion cells. Only combinations with usable ratings are shown."
+msgstr "局所検定では受験者とファセットの測度を固定します。Holm補正は、検定できた評価者×観点の組合せ全体に適用します。使用できる評定がある組だけを表示します。"
+
+msgid "For a cell with only minimum or maximum ratings, the local fit moves its total 0.3 points towards the interior. The observed score difference uses the original ratings."
+msgstr "全評定が最低点または最高点の組では、局所推定の際に合計点を尺度の内側へ0.3点補正します。観測平均と期待平均の差には元の評定を使います。"
+
+msgid "This comparison requires usable ratings from at least two raters and two criteria."
+msgstr "この比較には、少なくとも2人の評価者と2つの観点で使用できる評定が必要です。"
+
+msgid "Rater severity (forest plot)"
+msgstr "評価者の厳しさ（フォレストプロット）"
+
+msgid "Severity estimates"
+msgstr "厳しさの推定値"
+
+msgid "Rater severity (logits)"
+msgstr "評価者の厳しさ（ロジット）"
+
+msgid "Raters %1$d–%2$d of %3$d"
+msgstr "全%3$d人中%1$d～%2$d人目"
+
+msgid "The rating design contains disconnected groups. A common severity plot is unavailable."
+msgstr "採点割当が非連結のため、全評価者を共通尺度に置いた図は表示できません。"
+
+msgid "At least two rated rater levels are needed to compare severity."
+msgstr "厳しさの比較には、評定を行った評価者が2人以上必要です。"
+
+msgid "No finite rater severity estimates are available."
+msgstr "有限の評価者測度を推定できません。"
+
+msgid "Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95% Wald interval using the model SE."
+msgstr "ロジットが大きいほど厳しい評価者です。破線は較正尺度の原点です。横線はモデル標準誤差から求めた評価者ごとの95% Wald区間です。"
+
+msgid "A label without a point has no finite estimate. A point without a line has no positive finite model SE."
+msgstr "点がない評価者は有限の測度が得られていません。横線がない評価者は正の有限なモデル標準誤差が得られていません。"

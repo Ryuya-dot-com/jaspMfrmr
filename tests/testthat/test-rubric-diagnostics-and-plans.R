@@ -1,12 +1,3 @@
-rubricExample <- function(name) system.file("examples", name, package = "jaspMfrmr")
-
-savedRubricAnalysis <- function(name) {
-  con <- unz(rubricExample(name), "analyses.json", open = "r")
-  on.exit(close(con))
-  jsonlite::fromJSON(paste(readLines(con, warn = FALSE), collapse = "\n"),
-                     simplifyVector = FALSE)$analyses[[1L]]
-}
-
 test_that("Desktop PCA shows first contrasts and withholds only unsupported groups", {
   d <- read.csv(rubricExample("rubric-long.csv"))
   f <- suppressWarnings(mfrmr::fit_mfrm(d, "Person", c("Rater","Task","Criterion"), "Score", method = "MML"))
@@ -146,6 +137,7 @@ test_that("unidentified and zero-variance plans retain the reason for withholdin
   expect_equal(c(withheld$used, withheld$omitted), c(14L, 1L))
   local_mocked_bindings(createJaspHtml = function(...) list(...))
   results <- new.env(parent = emptyenv())
+  results$addCitation <- function(x) invisible(NULL)
   results$gState <- list(object = withheld)
   results$weights <- withheld$weights
   generalizabilityInternal(results, sparse, c(o, list(task = "Task")))
@@ -175,6 +167,6 @@ test_that("the speaking trial opens with the same ratings and overlap as its CSV
   expect_equal(savedRows("raterOverlap")[names(audit$overlap)], audit$overlap)
   expect_setequal(savedRows("sharedPerformances")$performance, audit$coRated$performance)
   expect_equal(savedRows("ratingIssues")$source, which(is.na(d$Fluency)))
-  preview <- savedRows("inputPreview")
+  preview <- do.call(rbind, lapply(a$results$inputDetails$collection$inputDetails_inputPreview$data, as.data.frame))
   expect_equal(preview$field6[preview$field2 == "REC01" & preview$field5 == "Fluency"], 0)
 })

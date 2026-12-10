@@ -1,0 +1,7 @@
+bibentry("Manual",
+  title = meta$Title,
+  author = person("Ryuya", "Komuro"),
+  year = "2026",
+  note = paste("JASP module version", meta$Version),
+  url = meta$URL
+)

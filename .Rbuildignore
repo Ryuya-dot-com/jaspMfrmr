@@ -9,3 +9,4 @@
 ^\.Rproj\.user$
 ^\.travis\.yml$
 ^first-trial$
+^tools/generate-example-tests\.R$

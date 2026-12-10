@@ -45,6 +45,10 @@ def main():
             description = (src / name / "DESCRIPTION").read_text().splitlines()
             if f"Version: {version}" not in description or not any(line.startswith("Built: R 4.5.") for line in description):
                 parser.error(f"Restore and install {name} {version} under R 4.5 before continuing.")
+            if name in ("jaspBase", "jaspGraphs"):
+                sha = lock["Packages"][name]["RemoteSha"]
+                if f"RemoteSha: {sha}" not in description:
+                    parser.error(f"Restore the locked {name} commit {sha} before preparing the plotting runtime.")
             package = stage / name
             shutil.copytree(src / name, package)
             for binary in (*package.rglob("*.so"), *package.rglob("*.dylib")):

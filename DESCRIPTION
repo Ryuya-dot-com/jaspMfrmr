@@ -1,13 +1,13 @@
 Package: jaspMfrmr
 Type: Package
-Title: Many-Facet Rasch Measurement for JASP
+Title: MFRM & G-theory
 Version: 0.1.0
 Authors@R: c(
     person("Ryuya", "Komuro", role = c("aut", "cre"), email = "ryuya.komuro.c4@tohoku.ac.jp"),
     person("JASP Team", role = "ctb", comment = "Original module template"))
-Description: Inspects long or criterion-wide scoring sheets and fits a many-facet rating scale model in JASP.
+Description: This beta module inspects long or criterion-wide scoring sheets and fits a many-facet rating scale model in JASP.
     Reports person and facet measures, category thresholds, fair averages, rater severity contrasts and residual principal component plots.
-    Compares generalizability and decision study designs for fixed rubric composites.
+    Compares G-study results and D-study projections for fixed rubric composites.
 URL: https://github.com/Ryuya-dot-com/jaspMfrmr
 Website: https://github.com/Ryuya-dot-com/jaspMfrmr
 License: GPL (>= 2)
@@ -19,8 +19,12 @@ Imports:
   mfrmr (>= 0.4.1),
   rlang
 Suggests:
+  jaspSyntax (>= 1.4.7),
+  jaspTools (>= 0.21.0),
   jsonlite,
   testthat
 Remotes:
   jasp-stats/jaspBase,
+  jasp-stats/jaspSyntax,
+  jasp-stats/jaspTools,
   Ryuya-dot-com/mfrmr@v0.4.1

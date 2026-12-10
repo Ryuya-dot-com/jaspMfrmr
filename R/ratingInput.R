@@ -52,7 +52,7 @@
        response = decoded(response), score = score, n = n)
 }
 
-.ratingScaleAudit <- function(input, raterParent = NULL) {
+.ratingScaleAudit <- function(input, raterParent = NULL, details = TRUE) {
   data <- input$data
   ids <- c(input$person, input$facets)
   for (key in c(ids, input$response)) {
@@ -89,6 +89,8 @@
     performances = if (length(input$response) && !anyNA(performance)) length(unique(performance)) else NA_integer_,
     raters = if (length(input$rater)) length(unique(rater)) else NA_integer_)
 
+  if (!details) return(list(summary = summary))
+
   overlap <- NULL
   coRated <- NULL
   if (length(unique(rater)) >= 2L) {
@@ -124,18 +126,24 @@
        preview = utils::head(trace, 12L), issues = trace[!used | repeats, , drop = FALSE])
 }
 
-.ratingScaleShowAudit <- function(jaspResults, input, options, deps, raterParent = NULL) {
-  audit <- .ratingScaleAudit(input, raterParent)
+.ratingScaleShowAudit <- function(jaspResults, input, options, deps, raterParent = NULL, details = TRUE) {
+  audit <- .ratingScaleAudit(input, raterParent, details)
+  audit$summary$performances <- .ratingPerformanceCount(audit$summary$performances, input$response)
   summary <- .ratingScaleTable(gettext("Scoring sheet"), audit$summary,
     c(inputRows = gettext("Input rows"), cells = gettext("Rating cells"), used = gettext("Used"),
       omitted = gettext("Omitted"), missingRatingOnly = gettext("Missing rating only"),
       missingIDOnly = gettext("Missing model ID only"), missingBoth = gettext("Both missing"),
-      persons = gettext("Persons"), performances = gettext("Performances"), raters = gettext("Raters")), deps, 7)
+      persons = gettext("Persons"), performances = gettext("Performances"), raters = gettext("Raters")), deps, 1)
   summary$addFootnote(gettext("Counts use the active data rows. A performance is identified within person. Missing performance IDs leave the total unknown and do not exclude a rating."))
   jaspResults[["scoringSheet"]] <- summary
-  jaspResults[["inputPreview"]] <- .ratingScaleTable(gettext("Rating rows (first 12)"), audit$preview,
-                                                     audit$columns, deps, 8)
+  if (!details) return(invisible(NULL))
+  rows <- createJaspContainer(title = gettext("Input row details"), dependencies = deps,
+                              position = 25, initCollapsed = !isTRUE(options$inspectOnly))
+  rows[["inputPreview"]] <- .ratingScaleTable(gettext("Rating rows (first 12)"), audit$preview,
+                                              audit$columns, deps, 1)
+  jaspResults[["inputDetails"]] <- rows
   if (!is.null(audit$overlap)) {
+    audit$overlap$performances <- .ratingPerformanceCount(audit$overlap$performances, input$response)
     table <- .ratingScaleTable(gettext("Rater overlap"), audit$overlap, c(first = gettext("Rater A"),
       second = gettext("Rater B"), persons = gettext("Shared persons"),
       performances = gettext("Shared performances")), deps, 9)

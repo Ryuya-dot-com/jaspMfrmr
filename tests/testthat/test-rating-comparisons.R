@@ -26,7 +26,8 @@ test_that("saved JASP scores and panel uncertainty match the pinned R engine", {
   expect_equal(fair$Person, ref$reference_scores$Person)
   for (key in c("ObsCount", "ObsAvg", "FairM"))
     expect_equal(fair[[key]], ref$stacked[[key]], tolerance = 1e-6)
-  for (key in c("Estimate", "Lower", "Upper", "Uncertainty"))
+  expect_equal(fair$Uncertainty, .ratingStatus(ref$reference_scores$Uncertainty))
+  for (key in c("Estimate", "Lower", "Upper"))
     expect_equal(fair[[key]], ref$reference_scores[[key]], tolerance = 1e-6)
   expect_equal(rows("referencePlan")$plan4, c(0.25, 0.75))
 
@@ -34,7 +35,8 @@ test_that("saved JASP scores and panel uncertainty match the pinned R engine", {
   direct <- mfrmr::mfrm_contrasts(fit, list(panel = weights), facet = "Rater",
                                   response_id = "Performance")$estimates
   comparison <- rows("panelContrast")
-  for (key in c("Estimate", "SE", "Lower", "Upper", "SharedPersons", "SharedResponses", "Status"))
+  expect_equal(comparison$Status, .ratingStatus(direct$Status))
+  for (key in c("Estimate", "SE", "Lower", "Upper", "SharedPersons", "SharedResponses"))
     expect_equal(comparison[[key]], direct[[key]], tolerance = 1e-6)
   raters <- names(weights)
   V <- vcov(fit, facet = "Rater")[raters, raters]

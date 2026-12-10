@@ -1,7 +1,7 @@
 \name{generalizability}
 \alias{generalizability}
 \alias{generalizabilityInternal}
-\title{Generalizability and Decision Studies for Analytic Rubrics}
+\title{G-study and D-study for Analytic Rubrics}
 \usage{
 generalizability(data = NULL, version = "1",
   criteria = list(types = list(), value = list()),

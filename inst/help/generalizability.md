@@ -1,4 +1,4 @@
-# Generalizability and Decision Studies
+# G-study and D-study
 
 ## Which scores enter the comparison?
 
@@ -22,3 +22,9 @@ These are projections from the observed G-study variance components, assuming th
 **G (relative)** concerns the stability of relative standing when tasks and raters are sampled again. **Phi (absolute)** concerns the reproducibility of score levels. Its error also includes shifts such as differences in task difficulty or rater severity that affect everyone. Phi describes a plan as a whole. It cannot give an individual candidate's probability of passing. Relative and absolute SEM express the corresponding measurement error in composite-score units.
 
 A second rating of the same recording and a rating of a second speaking task can cost the same. Fewer distinct tasks give the person fewer opportunities to demonstrate different performances. Alongside the coefficients, consider which required content each plan samples and whether it preserves the intended criterion weights.
+
+## References
+
+For the distinction between relative and absolute decisions and the role of task and rater sampling, see Brennan (2001). [Generalizability Theory](https://doi.org/10.1007/978-1-4757-3456-0)
+
+The JASP results include software citations for the application, module and estimation engine, with the versions used for this analysis.

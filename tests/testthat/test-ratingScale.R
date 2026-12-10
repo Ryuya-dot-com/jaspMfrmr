@@ -39,3 +39,53 @@ test_that("calibration retains the reason to withhold disconnected measures", {
   expect_true(all(is.na(contrast[c("Estimate", "SE", "Lower", "Upper")])))
   expect_equal(contrast$SharedPersons, 0L)
 })
+
+test_that("Wright map translations keep the original facet names, ratings and positions", {
+  d <- utils::read.csv(rubricExample("rubric-long.csv"))
+  names(d)[3L] <- "Step offsets"
+  d[[3L]][d[[3L]] == "R01"] <- "0 to 1"
+  names(d)[4L] <- "Fair average"
+  f <- suppressWarnings(mfrmr::fit_mfrm(d, names(d)[1L], names(d)[3:5], names(d)[6L], method = "MML"))
+  original <- plot(f, type = "wright")
+  en <- .ratingScalePlot(f, "wright")
+  expect_identical(en$labels$x, original$labels$x)
+  expect_identical(en$scales$get_scales("x")$labels, original$scales$get_scales("x")$labels)
+  old <- Sys.getenv("LANGUAGE", unset = NA_character_)
+  on.exit(if (is.na(old)) Sys.unsetenv("LANGUAGE") else Sys.setenv(LANGUAGE = old))
+  Sys.setenv(LANGUAGE = "ja")
+  ja <- .ratingScalePlot(f, "wright")
+  axis <- ja$scales$get_scales("x")
+  expect_identical(axis$breaks, en$scales$get_scales("x")$breaks)
+  expect_true(all(c("Step offsets", "Fair average", "ステップの相対位置", "調整後平均評点") %in% axis$labels))
+  expect_identical(ja$labels$y, "ロジット")
+  expect_match(ja$labels$x, "受験者数（N = 6、階級幅")
+  a <- ggplot2::ggplot_build(en)$data
+  b <- ggplot2::ggplot_build(ja)$data
+  i <- which(vapply(b, function(layer) "0 to 1" %in% layer$label, logical(1)))
+  expect_length(i, 1L)
+  expect_true(all(c("0 to 1", "0 → 1", "1 → 2", "2 → 3") %in% b[[i]]$label))
+  expect_identical(a[[i]][c("x", "y")], b[[i]][c("x", "y")])
+  wide <- .ratingScalePlot(f, "wright", wide = TRUE)
+  expect_true("観点" %in% wide$scales$get_scales("x")$labels)
+  expect_true("Criterion" %in% axis$labels)
+  curves <- .ratingScalePlot(f, "category_curves")
+  expect_identical(curves$labels$y, "カテゴリーの選択確率")
+  expect_true(all(vapply(c("colour", "linetype", "shape"), function(aes)
+    identical(curves$scales$get_scales(aes)$name, "カテゴリー"), logical(1))))
+})
+
+test_that("calibration warnings are translated at display time with their original counts and IDs", {
+  omitted <- "Omitted 3 rating row(s). First row: 10. Missing IDs: 2, missing scores: 1, missing weights: 0, zero weights: 0."
+  gap <- paste("Missing intermediate score categories. Preserved rubric codes. Observed score (count): 1 (1), 3 (1).",
+               "Single ratings next to a gap: 1 at input row 2, 3 at input row 4.")
+  expect_identical(.ratingEngineWarning(omitted), omitted)
+  expect_identical(.ratingEngineWarning(gap), gap)
+  old <- Sys.getenv("LANGUAGE", unset = NA_character_)
+  on.exit(if (is.na(old)) Sys.unsetenv("LANGUAGE") else Sys.setenv(LANGUAGE = old))
+  Sys.setenv(LANGUAGE = "ja")
+  expect_match(.ratingEngineWarning(omitted), "3 行を除外.*10 行目.*ID の欠測 2 件、評点の欠測 1 件")
+  expect_match(.ratingEngineWarning(gap), "1（評定データの 2 行目）, 3（評定データの 4 行目）", fixed = TRUE)
+  expect_match(.ratingEngineWarning("Trimmed whitespace in rating IDs: 評価者, 100% ID."),
+               "（評価者, 100% ID）", fixed = TRUE)
+  expect_identical(.ratingEngineWarning("Unknown warning: 100%"), "Unknown warning: 100%")
+})

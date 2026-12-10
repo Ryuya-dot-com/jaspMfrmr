@@ -131,6 +131,7 @@
 }
 
 generalizabilityInternal <- function(jaspResults, dataset, options) {
+  .ratingCitations(jaspResults)
   wide <- identical(options$layout, "wide")
   nested <- identical(options$design, "nested")
   selection <- c("layout", "person", "rater", "task", "responseId", if (wide) "criteria" else c("criterion", "score"))
@@ -160,6 +161,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
     table <- .ratingScaleTable(gettext("Fixed criterion composite"), b$weights,
       c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 1)
     table$addFootnote(gettextf("Complete scoring occasions: %1$d. Omitted occasions with a missing score or model ID: %2$d. All fixed criteria are required. SEM is in the units of the weighted score.", b$used, b$omitted))
+    table$addFootnote(gettextf("mfrmr %s. Fixed criterion composite, Henderson Method 1.", as.character(utils::packageVersion("mfrmr"))))
     jaspResults[["weights"]] <- table
   }
   if (is.character(g)) {

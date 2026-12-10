@@ -19,7 +19,7 @@
 
 #' Many-Facet Rating Scale Model
 #'
-#' Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds.
+#' Fit a many-facet rating scale model with common category thresholds by marginal or joint maximum likelihood.
 #'
 #' @param categoryCurves, Show the model probability of each rating category across the latent scale.
 #'    Defaults to \code{FALSE}.
@@ -42,15 +42,20 @@
 #'    Defaults to \code{FALSE}.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 ratingScale <- function(
           data = NULL,
           version = "1",
           categoryCurves = FALSE,
+          categoryUse = FALSE,
           commonPlan = FALSE,
           compareRaters = FALSE,
           criteria = list(types = list(), value = list()),
+          eapColumn = "",
           facets = list(types = list(), value = list()),
           fairAverage = FALSE,
+          fairColumn = "",
+          fitStatistic = "posterior",
           inspectOnly = FALSE,
           layout = "long",
           panelA = list(types = list(), value = list()),
@@ -62,14 +67,22 @@ ratingScale <- function(
           plotHeight = 320,
           plotWidth = 480,
           rater = list(types = list(), value = ""),
+          raterAgreement = FALSE,
           ratingMax = 4,
           ratingMin = 0,
           residualPca = FALSE,
           responseId = list(types = list(), value = ""),
+          saveScores = FALSE,
           score = list(types = list(), value = ""),
           showAssignment = FALSE,
           specifyRange = FALSE,
+          unexpectedRatings = FALSE,
           wrightMap = FALSE,
+          estimationMethod = "MML",
+          jmlColumn = "",
+          raterCriterionBias = FALSE,
+          biasCriterion = "",
+          raterForest = TRUE,
           ...) {
 
    options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
@@ -86,7 +99,7 @@ ratingScale <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("criteria", "facets", "panelA", "panelB", "person", "planCells", "rater", "responseId", "score")
+   optionsWithFormula <- c("biasCriterion", "criteria", "estimationMethod", "facets", "fitStatistic", "layout", "panelA", "panelB", "pcaGrouping", "person", "planCells", "planMode", "rater", "responseId", "score")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

@@ -17,7 +17,7 @@
 
 # This is a generated file. Don't change it!
 
-#' Generalizability and Decision Studies
+#' G-study and D-study
 #'
 #' Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed.
 #'

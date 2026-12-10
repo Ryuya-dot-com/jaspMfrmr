@@ -4,14 +4,14 @@ import JASP.Module
 Description
 {
     name: "jaspMfrmr"
-    title: qsTr("Many-Facet Rasch")
-    description: qsTr("Inspect scoring sheets and estimate person and facet measures.")
+    title: qsTr("MFRM & G-theory")
+    description: qsTr("Beta module for scoring sheets, many-facet measures and rating plans.")
     version: "0.1.0"
     author: "Ryuya Komuro"
     maintainer: "Ryuya Komuro"
     website: "https://github.com/Ryuya-dot-com/jaspMfrmr"
     license: "GPL (>= 2)"
-    icon: "mfrmr.png"
+    icon: "wright-map.png"
     preloadData: true
     requiresData: true
     hasWrappers: true
@@ -24,7 +24,7 @@ Description
     }
     Analysis
     {
-        title: qsTr("Generalizability and Decision Studies")
+        title: qsTr("G-study and D-study")
         func: "generalizability"
         qml: "Generalizability.qml"
     }

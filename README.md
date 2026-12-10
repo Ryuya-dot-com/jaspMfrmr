@@ -1,83 +1,94 @@
-# jaspMfrmr 0.1.0
+# MFRM & G-theory for JASP
 
-JASP の **Many-Facet Rasch → Many-Facet Rating Scale Model** で、採点票の割当を点検し、多相ラッシュ評定尺度モデルを実行できます。**One rating column** は1行1評定、**One column per criterion** は1行に1人の評価者が同じ答案に付けた観点別の評点を並べる形式です。
+[日本語の利用案内](README.ja.md)
 
-| 入力 | 割り当てる列 |
+Use many-facet Rasch measurement (MFRM) and generalizability theory (G-theory) to estimate how strongly raters differ in severity, see how a person's expected rating changes under a common scoring plan, and compare the precision of alternative rating designs. The module accepts one row per rating or a scoring sheet with one column per rubric criterion. The interface and analysis help are available in English and Japanese.
+
+![Wright map for the six writers and three raters in the example](man/figures/wright-map.png)
+
+The writing example, plotted in the beta. The bars on the left count writers at each ability level. In the **Rater** column, a higher position indicates a more severe rater.
+
+## Start with the saved writing example
+
+1. Install the module in JASP Desktop 0.99.0. The [module catalog](https://ryuya-dot-com.github.io/jaspMfrmr/) provides version **0.1.0** for Windows x64 and Apple Silicon Macs. In **Preferences → Advanced**, enable **Developer mode** and set **Module library URL** to `https://ryuya-dot-com.github.io/jaspMfrmr/`. Open **+** in the analysis ribbon and install **Many-Facet Rasch**.
+2. Download the [writing example for 0.1.0](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.1.0/inst/examples/rubric-wide.jasp) and open it in JASP. Its column assignments and results are already saved.
+3. Read **Scoring sheet**. The 15 input rows contain 45 rating cells. JASP uses 44. **Omitted ratings and repeated entries** identifies the blank Organization score on data row 7. The zero on row 1 counts as a rating.
+4. Read **Rater overlap**. Each pair of raters scored four of the same people, but only one of the same essays. A person can contribute two different essays. **Performances scored by multiple raters** identifies the actual shared work.
+
+## Interpret the beta results
+
+The local beta appears in the ribbon as **MFRM & G-theory** and also uses version **0.1.0**. Its **Rating diagnostics** and **Save person scores to the data** controls identify this build. To install it, enable **Developer mode**, choose **+ → Install Local Module**, and select the `.JASPModule` file for your platform. Open the [saved rater diagnostics and score columns](inst/examples/rating-diagnostics.jasp) in the beta to inspect the tables and the two person-level variables in the data sheet.
+
+Open the [annotated writing example for this beta](inst/examples/rubric-wide.jasp). Read **Scoring sheet**, **Model summary**, **Facet measures**, then **Separation and reliability**. Expand **Person score details** for individual measures and **Input row details** to check the first 12 rating rows. The writing, rater comparison, diagnostic and scoring-plan examples include English and Japanese notes in the results.
+
+| Question | Result |
 | --- | --- |
-| Person ID | 採点される受験者・対象者の識別子 |
-| Rater ID | 評価者。指定するとモデルと割当表の両方で使用 |
-| Performance ID | 受験者内で同じ作文・録音を識別するID。共有答案を数えるときに指定 |
-| Other facets | 課題などの識別子。ロング形式では観点もここに指定 |
-| Rating / Criterion score columns | ロングでは評点1列、ワイドでは観点ごとの整数評点列。順序尺度のカテゴリラベルには数値を使う |
+| How severe and how predictable is each rater? | The facet measures table gives severity in logits, SE, rating count, observed mean, Fair(M), infit and outfit. MML offers posterior or plug-in fit. JML uses plug-in fit. The separation table reports model and fit-adjusted indices. High rater reliability means the differences in severity are distinguishable. |
+| Is one rater especially severe on one criterion? | **Rating diagnostics → Rater-by-criterion bias** shows the extra severity in logits, its conditional SE, the number of usable ratings and the Holm-adjusted p value. The [writing example](inst/examples/rubric-bias.jasp) shows how to compare the size of the shift with the evidence for it. |
+| Which ratings should I revisit? | **Unexpected ratings** lists the input row, identifiers, observed and expected ratings, and signed Pearson residual for each flagged rating. |
+| Did raters give the same score to the same work? | **Exact agreement between raters** shows observed and model-expected proportions for the same usable pairs. Supply a performance ID to identify the work. |
+| How did raters use the rubric? | **Use of rating categories** includes unused categories, counts and the mean finite person measure. The common threshold table flags reversals in the estimated steps. |
+| Can I use adjusted scores in another analysis? | Select **Save person scores to the data** and enter new column names for the person measure (MML EAP or JML) or Fair(M). The same person receives the same value on each of their input rows. Use one row per person for a person-level correlation or regression. |
 
-### 日本語で初回試用を実施する
+The rating scale model uses common category thresholds. **Calibration method** defaults to marginal maximum likelihood (MML), including when you open an older analysis. The model summary identifies the engine version and scoring method. The beta pins the mfrmr 0.4.1 release tag and commit in its lockfile. The [rating-scale help](inst/help/ratingScale.md) and [G- and D-study help](inst/help/generalizability.md) explain the statistics. Recalculate older saved analyses to display beta results.
 
-JASP の「設定 → 言語」で日本語を選びます。「多相ラッシュ」から分析を開き、フォーム上部のヘルプ（ⓘ）を押すと、その分析の日本語ヘルプが開きます。英語で保存した例は、実施者が試用前に分析を再計算し、結果の表見出しも日本語になったことを確認してください。画面の言語を変えても、データの列名・水準名、貼り付ける見出し `Criterion` と `Weight` は元の表記を使います。
+FACETS users can start with the facet measures and the Wright map. For an ordinary joint maximum likelihood calibration, select **Calibration method → Joint maximum likelihood (JML)**. In the [JML writing example](inst/examples/rubric-jml.jasp), P01 has a measure of −2.44 logits (model SE 0.87). The same ratings give an EAP of −1.38 logits under MML. The analysis help explains how its fit statistics compare with FACETS Table 7 and which other models and estimators are available in R. [Guide for FACETS users](inst/help/ratingScale.md#from-facets-to-jasp)
 
-- **Phase A** は[試用者の4課題](first-trial/phase-a.docx)から始めます。最初の課題は[作文 CSV](inst/examples/rubric-wide.csv)を使い、スピーキング担当者には[スピーキング CSV](inst/examples/speaking-wide.csv)も選べます。残りの3課題では、下記の作文の得点比較・残差 PCA・採点計画の保存例を使います。
-- **Phase B** は4課題の観察を終えてから、[追加表示についての課題票](first-trial/phase-b.docx)と[試用者用の2図](first-trial/phase-b-figures.png)を一緒に渡します。課題1でスピーキングを使った人にも、左図で答案IDを探せるように[作文 CSV](inst/examples/rubric-wide.csv)を渡します。[観察者用の記録・照合シート](first-trial/observer.docx)には課題別の根拠、案内前後の発言、S1〜S3 と再試用結果を記入できます。
-- [スピーキングの保存例](inst/examples/speaking-wide.jasp)には、同じ CSV のデータ、列の割当、採点票の点検結果と調整後評点があります。録音は写真描写（Picture）と意見陳述（Opinion）の2課題で、課題達成度・流暢さ・明瞭さを各0〜3点で採点する合成例です。無誘導の入力課題では CSV を渡し、保存例は照合に使います。
+### Compare all raters on one scale
 
-### 作文の採点票で試す
+Assign **Rater ID** to display **Rater severity (forest plot)**. The most severe rater appears first. A point farther right indicates greater severity. The horizontal line is that rater’s individual 95% interval. The [100-rater example](inst/examples/rater-severity-100.jasp) shows 25 raters per plot on a common logit axis. Use **Advanced panel comparison** when you have a specific contrast between two prespecified groups.
 
-[設定と結果を保存した JASP 例](inst/examples/rubric-wide.jasp)を開くと、入力表・共有答案・推定結果をすぐ確認できます。
+## Work with your own ratings
 
-[ワイドの採点票](inst/examples/rubric-wide.csv)を開き、Person ID に `Person`、Rater ID に `Rater`、Performance ID に `Performance`、Other facets に `Task` を指定します。**One column per criterion** を選び、`Content`・`Organization`・`Language` を観点得点列に入れます。この例の規準は0～3点です。[同じデータのロング版](inst/examples/rubric-long.csv)では `Criterion` を Other facets に加え、`Score` を Rating に指定します。
+Open a scoring sheet in JASP and choose **MFRM & G-theory → Many-Facet Rating Scale Model**. For the [wide writing sheet](inst/examples/rubric-wide.csv), choose **One column per criterion**. For the [same scores in long format](inst/examples/rubric-long.csv), choose **One rating column**.
 
-**Inspect assignments without fitting the model** で推定前に割当を点検できます。ワイドの15入力行は45評定セルに対応し、7行目の空欄1件を除いた44件（6人・12答案・3評価者）が使われます。1行目の0点は有効です。各評価者ペアが共通に採点した受験者は4人、同じ答案は1件です。共有答案の表で答案と評価者を確認できます。答案IDを省略した場合や比較対象の評価者に答案IDの欠測がある場合、共有答案数は不明です。ロング形式では **Show scoring sheet and rater overlap** で同じ表を表示できます。
+| Field | Wide sheet | Long sheet |
+| --- | --- | --- |
+| Person ID / Rater ID / Performance ID | `Person` / `Rater` / `Performance` | Same |
+| Other facets | `Task` | `Task`, `Criterion` |
+| Criterion score columns or Rating | `Content`, `Organization`, `Language` | `Score` |
 
-各ファセットに共通の閾値を置き、MMLで較正します。評定尺度の両端は観測値から取得します。採点規準の最低点・最高点が観測されていない場合は **Specify possible rating range** で指定できます。
+Use the same performance ID when different raters score the same essay or recording by the same person. Select **Inspect assignments without fitting the model** to check the counts and shared work. Both writing sheets give 44 usable ratings for six people and twelve essays. The writing rubric runs from 0 to 3. Use **Specify possible rating range** if a permitted endpoint was never observed.
 
-結果には推定に使用した評定数、連結成分数、全評定が最低点または最高点だった人数、収束・推論の状態が表示されます。推論可能な場合は受験者のEAPと事後標準偏差、ファセット測度とモデル標準誤差、共通閾値が表示されます。Wright map と Category probability curves は同じ推定結果から追加できます。
+### Interpret the Wright map
 
-### 個人の調整後評点と評価者差を読む
+Choose **Plots → Wright map**. The left histogram shows person counts by ability interval. Raters, other facets and adjacent-category steps use the same vertical logit axis. The right-hand fair-average scale gives the expected rating at each ability when the facets are at their calibration means. The plot labels follow the JASP interface language. Rater IDs and labels from your data keep their original spelling.
 
-[比較設定を保存した作文例](inst/examples/rubric-comparisons.jasp)では、**Person fair averages** で各受験者の評定数、観測平均、平均的なファセット位置でのモデル期待評点 Fair(M) を確認できます。**Score everyone on a common rating plan** を選ぶと、全員を同じ条件で採点した場合の期待評点も並びます。観測された評価者・課題・観点の組合せを均等に扱うか、**Specify combinations and weights** で計画を指定します。表計算ソフトから、各ファセットを列にした表を見出し付きで貼り付けます。列名と水準名は分析で使用した表記に合わせます。任意の `Weight` 列には正の重みを指定し、省略すると各行が等重みになります。出力には合計1に換算した重みが残ります。
+### Compare scores and rater severity
 
-例では「R01・Essay A・Content」に25%、「R02・Essay B・Language」に75%を割り当てています。P01 の観測平均は1.00点、Fair(M) は1.11点、この計画での期待評点は1.32点です（0～3点）。95%区間［0.96, 1.70］は、較正値と計画の重みを固定し、本人の能力の事後不確実性を期待評点に換算したものです。
+Open the [writing example with a common scoring plan](inst/examples/rubric-comparisons.jasp). The plan gives 25% weight to R01 scoring Content on Essay A and 75% to R02 scoring Language on Essay B. P01 has an observed mean of 1.00, a Fair(M) of 1.11 and a common-plan expected rating of 1.32. Its conditional 95% interval is 0.96 to 1.70 on the 0–3 rubric. It reflects uncertainty in the person's ability with calibration and plan weights held fixed. To enter a custom plan, paste tab-separated facet headers and levels. An optional positive `Weight` column sets the relative contribution of each row.
 
-**Compare rater or panel severity (A minus B)** では、Rater ID の水準から左右のパネルを選びます。各側1人なら評価者どうしの比較です。例では R01 と R02・R03 の平均の厳しさの差が +1.25 logits、95%区間は［−0.15, 2.65］です。正値は A の方が厳しい向きです。この例には両側が採点した受験者5人・同じ答案2件があり、区間は差ゼロを含みます。答案IDが欠けた場合の共有答案数は不明です。パネルが非連結で差を推定できない場合は、表の Inference status に理由が表示されます。
+R01's estimated severity is 1.25 logits above the mean for R02 and R03. The 95% interval (−0.15 to 2.65) includes zero, so the direction of the difference is uncertain. Both panels rated five of the same people. Only two essays were scored by both panels and provide direct links on the same work.
 
-### 残差の主成分を読む
+### Inspect residual correlations
 
-**Plots → Residual PCA (first contrast)** を選ぶと、受験者を行、各ファセットの水準または採点条件の組合せを列として、セル内で平均した標準化残差の相関から第1主成分負荷量を描きます。**Each facet separately** は例えば内容・構成・言語の残差を比較し、**Joint rating contexts** は評価者・課題・観点の組合せを比較します。表には第1固有値と、列の対ごとの共有受験者数の最小・最大が出ます。負荷量の符号は反転可能で、図は残差のまとまりを探索するために使います。
+The [residual PCA example](inst/examples/rubric-residual-pca.jasp) uses **Plots → Residual PCA (first contrast)**. The criterion pairs each share six people and the first eigenvalue is 1.710. The table also shows when the pairwise residual correlation matrix cannot support a PCA, or when some pairs have no people in common.
 
-[残差 PCA の保存例](inst/examples/rubric-residual-pca.jasp)では、観点別で全ペアが6人を共有し、第1固有値は1.710です。評価者別はペアごとの相関から作った行列が半正定値にならず、組合せ別には共有受験者が0人のペアがあります。計算できないグループは理由を表示します。
+### Compare scoring plans
 
-### 一般化可能性と採点計画を比較する
+Open the [G-study and D-study example](inst/examples/rubric-planning.jasp) or the [scoring sheet](inst/examples/rubric-planning.csv). **G-study and D-study** uses observed scores. Choose crossed raters if the same rater pool scores different tasks, or nested raters for task-specific pools. Each scoring occasion needs scores for all fixed criteria. To specify criterion weights, paste columns headed `Criterion` and `Weight`.
 
-**Many-Facet Rasch → Generalizability and Decision Studies** は観測評点を使う独立した分析です。[採点計画を比較する JASP 例](inst/examples/rubric-planning.jasp)または[合成採点票](inst/examples/rubric-planning.csv)で、受験者・評価者・課題を割り当て、毎回採点する観点を指定します。観点ワイドでは1行を1採点機会として扱います。評点ロングでは同一受験者・評価者・課題の行を観点で対応づけ、同じ組合せに複数の答案があれば Performance ID で区別します。全観点とモデルIDがそろった採点機会を使い、除外数を表示します。
+In the example, two raters on one task and one rater on two tasks each require two readings per person. Both plans give G = 0.788 for relative decisions. For absolute decisions, Φ is 0.597 and 0.552, respectively. These projections use the fitted design and fixed composite weights (0.5, 0.3 and 0.2).
 
-評価者・課題を一般化の対象とし、同じ評価者プールが複数課題を採点する交差計画、または課題ごとに評価者プールを分ける入れ子計画を選びます。観点は固定し、既定では等重みの平均を使います。**Specify fixed criterion weights** では見出し `Criterion` と `Weight` を付けた2列を貼り付け、各観点に正の重みを指定します。入力した重みのまま合成するので、合計1なら加重平均です。観点間の共分散を含む Henderson 法の分散成分を推定し、負の生推定値は表に残して計画の予測には0を使います。
+## Build from a checkout
 
-例は20人・3評価者・3課題で、内容・構成・言語の重みは0.5・0.3・0.2です。計画 A（2評価者 × 1課題）と B（1評価者 × 2課題）は、どちらも1人あたり答案を読むのが2回、観点評定が6件です。順位づけの G は両案で0.788、絶対評価の Φ は A で0.597、B で0.552でした。この割当と合成得点についての点予測です。課題数を変えると、1人から得る答案の数も変わります。表には相対・絶対 SEM、係数が未定義の場合はその理由も表示します。
+Run `renv::restore()` at the repository root. The beta pins mfrmr 0.4.1 at commit `05596cd20a3c11001a348351a1f5373d4f6e9044`. For the original [catalog release](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0), use the corresponding tagged source and instructions.
 
-## JASPで開く
-
-1. JASP 0.99 の **Preferences → Advanced** で **Developer mode** と **Enable renv mode** を有効にします。
-2. **Project library** にJASP用ライブラリのディレクトリを、**Module name** に `jaspMfrmr` を入力します。
-3. モジュールメニューの **Install Developer Module** で読み込みます。[同梱の分析例](inst/examples/many-facet-rating-scale.jasp) を開くと、合成データ48人・768評定の列割り当て、4表、2図を確認できます。
-
-## GitHub タグからのエンジン復元
-
-このチェックアウトでは、プロジェクト直下で R を起動し、次の手順で依存パッケージを復元します。`renv.lock` は [mfrmr v0.4.1](https://github.com/Ryuya-dot-com/mfrmr/releases/tag/v0.4.1) のコミットを記録しています。JASP 0.99 の macOS arm64 版に合わせる場合は R 4.5.2 を使います。
-
-```r
-renv::restore()
-engine <- packageDescription("mfrmr")
-stopifnot(engine$Version == "0.4.1",
-          identical(engine$RemoteSha, "05596cd20a3c11001a348351a1f5373d4f6e9044"))
-```
-
-公開済みの [jaspMfrmr v0.1.0](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0) を再現する場合は、そのタグのソースZIPに同梱したアーカイブとREADMEを使います。初回試用の課題票・観察票・提示図は、このチェックアウトの [first-trial](first-trial/) にあります。
-
-macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じRセッションで次を実行します。`destination` には新規ディレクトリを指定してください。ヘルパーは固定したパッケージをコピーし、そのコピー内のネイティブライブラリをJASP内蔵Rにリンクします。ビルドにはXcode Command Line ToolsとPython 3を使用します。
+To prepare a development library for JASP 0.99 on Apple Silicon, use R 4.5.2, Python 3 and the Xcode Command Line Tools. Run the following in the restored project.
 
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-github")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-beta")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
 
-日本語訳を編集した場合は、開発ツリーの直下で Qt Linguist の `lrelease po/QML-ja.po -qm inst/qml/translations/jaspMfrmr-ja.qm` と GNU gettext の `msgfmt --check po/R-ja.po -o inst/po/ja/LC_MESSAGES/R-jaspMfrmr.mo` を実行してから導入します。
+In **Preferences → Advanced**, enable **Developer mode** and **Enable renv mode**. Set **Project library** to the prepared library and **Module name** to `jaspMfrmr`, then choose **Install Developer Module**. The [48-person example](inst/examples/many-facet-rating-scale.jasp) includes 768 ratings.
+
+After editing Japanese translations, rebuild the QML catalog with `lrelease po/QML-ja.po -qm inst/qml/translations/jaspMfrmr-ja.qm` and the R catalog with `msgfmt --check po/R-ja.po -o inst/po/ja/LC_MESSAGES/R-jaspMfrmr.mo`.
+
+## Test saved analyses
+
+With the test dependencies installed and jaspTools configured, run `Rscript tests/testthat.R` from the checkout. The tests reopen the distributed examples and a panel comparison saved in 0.1.0. To regenerate full table expectations from the examples, run `Rscript tools/generate-example-tests.R`. It prints the directory containing the generated files.
+
+When building a Desktop bundle, use the `jaspBase` and `jaspGraphs` commits recorded together in `renv.lock`. After installing the bundle, run `python3 tools/check-wright-map.py /path/to/JASP`. It turns on the Wright map in a copy of the speaking example, checks that Desktop saved a new PNG, and reopens the file.

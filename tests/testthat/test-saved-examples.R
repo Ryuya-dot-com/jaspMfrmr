@@ -112,9 +112,7 @@ test_that("readiness codes become explanations in English and Japanese", {
   code <- "inference_not_ready/cross_subset_link_unverified"
   expect_equal(.ratingStatus(code), "Inference withheld; A difference across disconnected groups cannot be estimated")
   expect_equal(.ratingStatus("an_unrecognized_code"), "The engine could not verify this result")
-  old <- Sys.getenv("LANGUAGE", unset = NA_character_)
-  on.exit(if (is.na(old)) Sys.unsetenv("LANGUAGE") else Sys.setenv(LANGUAGE = old))
-  Sys.setenv(LANGUAGE = "ja")
+  localMessageLanguage("ja")
   expect_match(.ratingStatus(code), "非連結")
   expect_match(.ratingStatus("optimizer_not_converged"), "収束")
 })

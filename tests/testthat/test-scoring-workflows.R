@@ -104,6 +104,7 @@ test_that("all-missing and invalid scores lead to actionable results in each lan
 
   on.exit(jaspTools::setPkgOption("language", "en"))
   for (language in c("en", "ja")) {
+    localMessageLanguage(language)
     jaspTools::setPkgOption("language", language)
     fit <- writingResult(w, wrightMap = TRUE)
     expect_true(fit$error)

@@ -1,5 +1,6 @@
 ^renv$
 ^tools/prepare-jasp-macos\.py$
+^\.git$
 ^\.github$
 ^\.editorconfig$
 (^|/)\.gitkeep$
@@ -9,3 +10,7 @@
 ^\.Rproj\.user$
 ^\.travis\.yml$
 ^first-trial$
+^tools/generate-example-tests\.R$
+^tools/make-example-starters\.py$
+^gallery$
+^guide$

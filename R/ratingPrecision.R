@@ -1,0 +1,97 @@
+# Counts are actual exposures for one person. Fair(M) weights have a different meaning.
+.ratingPrecisionPlan <- function(fit, text) {
+  facets <- fit$encoding$base_facets
+  if ("Count" %in% facets)
+    stop(gettext("Rename the facet called Count before specifying rating counts."), call. = FALSE)
+  plan <- .ratingWeightCells(text, weights = FALSE)
+  if (anyDuplicated(names(plan)) || !setequal(names(plan), c(facets, "Count")))
+    stop(gettextf("Include exactly these columns in each plan: %s.", paste(c(facets, "Count"), collapse = ", ")), call. = FALSE)
+  plan[] <- lapply(plan, trimws)
+  count <- suppressWarnings(as.numeric(plan$Count))
+  if (!nrow(plan) || any(!is.finite(count) | count <= 0 | count != trunc(count) | count > .Machine$integer.max))
+    stop(gettext("Count must be a positive whole number for each combination."), call. = FALSE)
+  plan$Count <- as.integer(count)
+  for (key in facets) {
+    unknown <- setdiff(plan[[key]], fit$encoding$facet_levels[[key]])
+    if (length(unknown))
+      stop(gettextf("Use only calibrated levels of %1$s. Check %2$s.", key, paste(unknown, collapse = ", ")), call. = FALSE)
+  }
+  if (anyDuplicated(plan[facets]))
+    stop(gettext("Combine repeated rows for the same facet levels in a single Count."), call. = FALSE)
+  plan[c(facets, "Count")]
+}
+
+.ratingPrecisionData <- function(fit, options) {
+  theta <- options$precisionTheta
+  if (is.null(theta)) theta <- 0
+  if (!is.numeric(theta) || length(theta) != 1L || !is.finite(theta) || abs(theta) > 10)
+    stop(gettext("Enter a reference ability between -10 and 10 logits."), call. = FALSE)
+  data <- fit$encoding$retained_data
+  plans <- list(NULL)
+  if (isTRUE(options$precisionCustom)) {
+    parse <- function(text, name) {
+      if (!length(text) || !nzchar(trimws(text)))
+        stop(gettextf("Paste the facet levels and Count for plan %s.", name), call. = FALSE)
+      tryCatch(.ratingPrecisionPlan(fit, text), error = function(e)
+        stop(gettextf("Plan %1$s. %2$s", name, conditionMessage(e)), call. = FALSE))
+    }
+    plans <- list(parse(options$precisionPlanA, "A"))
+    if (length(options$precisionPlanB) && nzchar(trimws(options$precisionPlanB)))
+      plans[[2L]] <- parse(options$precisionPlanB, "B")
+  }
+  limits <- range(-4, 4, floor(theta - .5), ceiling(theta + .5))
+  curves <- lapply(seq_along(plans), function(i) {
+    plan <- plans[[i]]
+    curve <- mfrmr::compute_information(fit, limits, 201L, rating_plan = plan)$test_information
+    # Evaluate at the exact reference rather than rounding to a grid position.
+    at <- mfrmr::compute_information(fit, c(theta, theta + 1), 2L, rating_plan = plan)$test_information[1L, ]
+    curve <- rbind(curve[abs(curve$Theta - theta) > 1e-10, ], at)
+    curve$reference <- curve$Theta == theta
+    curve$plan <- LETTERS[i]
+    curve$count <- if (is.null(plan)) nrow(unique(data[fit$encoding$base_facets])) else sum(plan$Count)
+    curve[order(curve$Theta), ]
+  })
+  do.call(rbind, curves)
+}
+
+.ratingPrecisionPlot <- function(data, information) {
+  key <- if (information) "Information" else "SE"
+  label <- if (information) gettext("Test information") else gettext("Conditional SE (logits)")
+  data$value <- data[[key]]
+  data$value[!is.finite(data$value)] <- NA_real_
+  at <- data[data$reference, ]
+  ggplot2::ggplot(data, ggplot2::aes(x = .data$Theta, y = .data$value, colour = .data$plan)) +
+    ggplot2::geom_vline(xintercept = at$Theta[1L], colour = "grey45", linetype = "dotted") +
+    ggplot2::geom_line(ggplot2::aes(linetype = .data$plan), linewidth = .9, na.rm = TRUE) +
+    ggplot2::geom_point(data = at, size = 3, na.rm = TRUE) +
+    ggplot2::scale_colour_viridis_d(begin = .1, end = .64) +
+    ggplot2::scale_y_continuous(limits = c(0, NA)) +
+    ggplot2::labs(x = gettext("Ability (logits)"), y = label,
+      colour = gettext("Plan"), linetype = gettext("Plan")) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank())
+}
+
+.ratingPrecision <- function(fit, options, deps) {
+  out <- createJaspContainer(title = gettext("Measurement precision by ability"), dependencies = deps, position = 12)
+  data <- if (!fit$readiness$ready) paste(.ratingStatus(fit$readiness$reason_codes), collapse = "; ") else
+    tryCatch(.ratingPrecisionData(fit, options), error = function(e) conditionMessage(e))
+  if (is.character(data)) {
+    out[["reason"]] <- createJaspHtml(text = htmltools::htmlEscape(data), position = 1)
+    return(out)
+  }
+  at <- data[data$reference, ]
+  tab <- .ratingScaleTable(gettext("Precision at the reference ability"), at,
+    c(plan = gettext("Plan"), count = gettext("Ratings per person"), Theta = gettext("Ability (logits)"),
+      SE = gettext("Conditional SE (logits)"), Information = gettext("Test information")), deps, 1)
+  if (!isTRUE(options$precisionCustom))
+    tab$addFootnote(gettext("Plan A counts each distinct observed combination of facet levels once for one person."))
+  tab$addFootnote(gettext("Smaller conditional SE means greater precision. Calculations assume fixed calibration and conditionally independent ratings. The dotted line marks the reference ability."))
+  out[["reference"]] <- tab
+  info <- identical(options$precisionMetric, "information")
+  figure <- createJaspPlot(title = if (info) gettext("Test information") else gettext("Conditional SE (logits)"),
+    width = 610, height = 380, position = 2)
+  figure$plotObject <- .ratingPrecisionPlot(data, info)
+  out[["curve"]] <- figure
+  out
+}

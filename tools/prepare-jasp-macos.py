@@ -1,6 +1,7 @@
 """Prepare a separate developer library for JASP 0.99 on Apple Silicon."""
 
 import argparse
+from email.parser import Parser
 import json
 from pathlib import Path
 import platform
@@ -42,9 +43,22 @@ def main():
     with tempfile.TemporaryDirectory(dir=dest.parent) as work:
         stage = Path(work) / "library"
         for name, version in packages.items():
-            description = (src / name / "DESCRIPTION").read_text().splitlines()
+            metadata = (src / name / "DESCRIPTION").read_text()
+            description = metadata.splitlines()
             if f"Version: {version}" not in description or not any(line.startswith("Built: R 4.5.") for line in description):
                 parser.error(f"Restore and install {name} {version} under R 4.5 before continuing.")
+            if name in ("jaspBase", "jaspGraphs"):
+                sha = lock["Packages"][name]["RemoteSha"]
+                if f"RemoteSha: {sha}" not in description:
+                    parser.error(f"Restore the locked {name} commit {sha} before preparing the plotting runtime.")
+            if name == "mfrmr":
+                engine = Parser().parsestr(metadata)
+                pin = lock["Packages"][name]
+                url = pin["RemoteUrl"]
+                if (engine.get("Repository") != pin["Repository"] or
+                        (engine.get("RemoteUrl", "").strip() != url and
+                         engine.get("RemotePkgRef", "").strip() != "mfrmr=url::" + url)):
+                    parser.error("Restore mfrmr from the locked R-universe archive before preparing the library.")
             package = stage / name
             shutil.copytree(src / name, package)
             for binary in (*package.rglob("*.so"), *package.rglob("*.dylib")):

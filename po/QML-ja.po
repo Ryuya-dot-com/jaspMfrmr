@@ -13,8 +13,8 @@ msgstr ""
 "X-Qt-Contexts: true\n"
 
 msgctxt "Description|"
-msgid "Many-Facet Rasch"
-msgstr "多相ラッシュ"
+msgid "MFRM & G-theory"
+msgstr "MFRM & G-theory"
 
 msgctxt "Description|"
 msgid "Inspect scoring sheets and estimate person and facet measures."
@@ -25,7 +25,7 @@ msgid "Many-Facet Rating Scale Model"
 msgstr "多相ラッシュ評定尺度モデル"
 
 msgctxt "Description|"
-msgid "Generalizability and Decision Studies"
+msgid "G-study and D-study"
 msgstr "一般化可能性研究と決定研究"
 
 msgctxt "Generalizability|"
@@ -73,16 +73,16 @@ msgid "Task ID"
 msgstr "課題 ID"
 
 msgctxt "Generalizability|"
-msgid "Performance ID (optional)"
+msgid "Essay or recording ID (optional)"
 msgstr "答案・録音 ID（任意）"
 
 msgctxt "RatingScale|"
-msgid "Performance ID (optional)"
+msgid "Essay or recording ID (optional)"
 msgstr "答案・録音 ID（任意）"
 
 msgctxt "Generalizability|"
-msgid "Distinguishes repeated performances when matching long-format criteria within a person, rater and task."
-msgstr "ロング形式で観点を対応付ける際、同じ受験者・評価者・課題の組合せに複数の答案や録音があれば、この ID で区別します。"
+msgid "In long format, use the same ID for all criteria scored on one essay or recording. Use a different ID for a second response to the same task by the same person."
+msgstr "ロング形式では、1件の作文や録音に付けた各観点の行に同じ ID を使います。同じ受験者が同じ課題にもう一度答えた場合は別の ID を付けます。"
 
 msgctxt "Generalizability|"
 msgid "Fixed criterion score columns"
@@ -105,20 +105,20 @@ msgid "Show scoring sheet and rater overlap"
 msgstr "採点票と評価者間の重なりを表示"
 
 msgctxt "RatingScale|"
-msgid "Show scoring sheet and rater overlap"
-msgstr "採点票と評価者間の重なりを表示"
+msgid "Show rating rows and rater overlap"
+msgstr "評定行と評価者間の重なりを表示"
 
 msgctxt "Generalizability|"
-msgid "Rater assignment"
-msgstr "評価者の割当"
+msgid "Same raters across tasks?"
+msgstr "同じ評価者が全課題を担当？"
 
 msgctxt "Generalizability|"
-msgid "Raters crossed with tasks"
-msgstr "交差（同じ評価者が各課題を採点）"
+msgid "Yes, crossed"
+msgstr "はい（交差）"
 
 msgctxt "Generalizability|"
-msgid "Raters nested within tasks (separate pools per task)"
-msgstr "入れ子（課題ごとに別の評価者を割当）"
+msgid "No, nested by task"
+msgstr "別の人（入れ子）"
 
 msgctxt "Generalizability|"
 msgid "Specify fixed criterion weights"
@@ -129,12 +129,12 @@ msgid "The default composite is the equal-weight average. Supplied weights are u
 msgstr "既定の合成得点は等重みの平均です。指定した重みは入力どおりに使い、その合計によって合成得点の尺度が変わります。"
 
 msgctxt "Generalizability|"
-msgid "Paste two columns with headers Criterion and Weight"
-msgstr "見出しを Criterion と Weight にした2列を貼り付け"
+msgid "Paste Criterion and Weight columns (tab-separated)"
+msgstr "Criterion と Weight の2列を貼り付け（タブ区切り）"
 
 msgctxt "Generalizability|"
 msgid "D-study plans (per person)"
-msgstr "D-study の計画（受験者1人あたり）"
+msgstr "D研究の計画（受験者1人あたり）"
 
 msgctxt "Generalizability|"
 msgid "Plan A: raters per task"
@@ -166,19 +166,15 @@ msgstr "図"
 
 msgctxt "Generalizability|"
 msgid "G-study variance components"
-msgstr "G-study の分散成分"
+msgstr "G研究の分散成分"
 
 msgctxt "Generalizability|"
 msgid "D-study plan comparison"
-msgstr "D-study の計画比較"
+msgstr "D研究の計画比較"
 
 msgctxt "RatingScale|"
-msgid "Inspect a scoring sheet and fit a many-facet rating scale model by marginal maximum likelihood. All criteria share the same category thresholds."
-msgstr "採点票を点検し、周辺最尤法で多相ラッシュ評定尺度モデルを推定します。全観点でカテゴリー閾値を共通とします。"
-
-msgctxt "RatingScale|"
-msgid "Identifies the person whose performance was rated."
-msgstr "採点対象の受験者を識別します。"
+msgid "Identifies the person who wrote the essay or made the recording."
+msgstr "作文を書いた人、または録音で話した人を識別します。"
 
 msgctxt "RatingScale|"
 msgid "Rater ID (optional)"
@@ -189,8 +185,8 @@ msgid "Select the rater here to inspect overlap. The rater is included as a mode
 msgstr "評価者を指定すると、採点した答案の重なりを確認できます。評価者はモデルのファセットにも含まれます。"
 
 msgctxt "RatingScale|"
-msgid "Identifies the same essay or recording within a person across raters. Used to count shared performances."
-msgstr "同じ受験者の作文や録音を評価者間で対応付け、共有答案数を数えます。"
+msgid "Use the same ID when two raters score the same essay or recording. Give a second essay or recording by that person a different ID."
+msgstr "同じ作文や録音を2人が採点したら、同じ ID を使います。同じ受験者でも、別の作文や録音には別の ID を付けます。"
 
 msgctxt "RatingScale|"
 msgid "Other facets"
@@ -347,3 +343,387 @@ msgstr "課題あたりの評価者数"
 msgctxt "Generalizability|"
 msgid "Total raters per person"
 msgstr "受験者あたりの評価者総数"
+
+msgctxt "RatingScale|"
+msgid "Rating diagnostics"
+msgstr "評定の診断"
+
+msgctxt "RatingScale|"
+msgid "Fit statistics in measure tables"
+msgstr "測度表の適合度統計量"
+
+msgctxt "RatingScale|"
+msgid "Posterior-integrated mean squares"
+msgstr "事後分布で積分した平均平方"
+
+msgctxt "RatingScale|"
+msgid "Plug-in mean squares (Table 7 style)"
+msgstr "測度を代入した平均平方（Table 7 形式）"
+
+msgctxt "RatingScale|"
+msgid "Unexpected ratings"
+msgstr "予想外の評定"
+
+msgctxt "RatingScale|"
+msgid "Exact agreement between raters"
+msgstr "評価者間の完全一致率"
+
+msgctxt "RatingScale|"
+msgid "Use of rating categories"
+msgstr "評定カテゴリーの使用状況"
+
+msgctxt "RatingScale|"
+msgid "Save person scores to the data"
+msgstr "受験者の得点をデータに保存"
+
+msgctxt "RatingScale|"
+msgid "Person EAP column"
+msgstr "受験者 EAP の列名"
+
+msgctxt "RatingScale|"
+msgid "Fair(M) column"
+msgstr "Fair(M) の列名"
+
+msgctxt "Description|"
+msgid "Beta module for scoring sheets, many-facet measures and rating plans."
+msgstr "採点票から多相ラッシュ測度と採点計画を検討するベータ版です。"
+
+msgctxt "RatingScale|"
+msgid "Calibration method"
+msgstr "較正の推定法"
+
+msgctxt "RatingScale|"
+msgid "Marginal maximum likelihood (MML)"
+msgstr "周辺最尤法（MML）"
+
+msgctxt "RatingScale|"
+msgid "Joint maximum likelihood (JML)"
+msgstr "同時最尤法（JML）"
+
+msgctxt "RatingScale|"
+msgid "Person JML measure column"
+msgstr "受験者のJML測度の列"
+
+msgctxt "RatingScale|"
+msgid "Rater-by-criterion bias (FACETS Table 13)"
+msgstr "評価者×観点のバイアス（FACETS 表13）"
+
+msgctxt "RatingScale|"
+msgid "Does this rater score this criterion more severely or more leniently than their overall severity and the other model effects predict? Each row shows one rater and one criterion."
+msgstr "この評価者は、この観点で全体としての厳しさや他のモデル効果から予想されるより厳しく、または甘く採点していますか。1行が評価者1人と観点1つの組合せです。"
+
+msgctxt "RatingScale|"
+msgid "Criterion from Other facets"
+msgstr "「その他のファセット」から観点を選択"
+
+msgctxt "RatingScale|"
+msgid "Adjusted scores"
+msgstr "調整後評点"
+
+msgctxt "RatingScale|"
+msgid "Advanced panel comparison"
+msgstr "詳細設定：事前に指定したパネルの比較"
+
+msgctxt "RatingScale|"
+msgid "Rater severity (forest plot)"
+msgstr "評価者の厳しさ（フォレストプロット）"
+
+msgctxt "RatingScale|"
+msgid "Assign a Rater ID to show every rater on one logit scale, with an individual 95% interval."
+msgstr "評価者 ID を指定すると、全評価者の厳しさと個別の95%区間を共通のロジット尺度で表示します。"
+
+msgctxt "RatingScale|"
+msgid "Fit shared thresholds (RSM), criterion-specific thresholds (PCM), or criterion-specific thresholds and discrimination (GMFRM)."
+msgstr "共通閾値（RSM）、観点別閾値（PCM）、または観点別の閾値と識別力（GMFRM）を推定します。"
+
+msgctxt "RatingScale|"
+msgid "Measurement model"
+msgstr "測定モデル"
+
+msgctxt "RatingScale|"
+msgid "Common thresholds (RSM)"
+msgstr "共通閾値（RSM）"
+
+msgctxt "RatingScale|"
+msgid "Thresholds by criterion (PCM)"
+msgstr "観点別の閾値（PCM）"
+
+msgctxt "RatingScale|"
+msgid "Thresholds and discrimination by criterion (GMFRM)"
+msgstr "観点別の閾値と識別力（GMFRM）"
+
+msgctxt "RatingScale|"
+msgid "Criterion for model parameters"
+msgstr "モデルに使う観点列"
+
+msgctxt "RatingScale|"
+msgid "Criterion for thresholds and curves (blank for all)"
+msgstr "閾値と確率曲線に表示する観点（空欄で全観点）"
+
+msgctxt "RatingScale|"
+msgid "Show R script"
+msgstr "R スクリプトを表示"
+
+msgctxt "RatingScale|"
+msgid "Reproduce the calibration and inspect person measures, facet measures and thresholds in R."
+msgstr "R で較正を再現し、受験者・ファセットの測度と閾値を確認します。"
+
+msgctxt "Generalizability|"
+msgid "Show R script"
+msgstr "R スクリプトを表示"
+
+msgctxt "Generalizability|"
+msgid "Reproduce the fixed composite, variance components and scoring plans A and B in R."
+msgstr "R で固定観点の合成得点、分散成分、採点計画 A・B を再現します。"
+
+msgctxt "RatingScale|"
+msgid "Fix known facet locations or abilities (anchors)"
+msgstr "既知のファセット位置・能力値を固定（アンカー）"
+
+msgctxt "RatingScale|"
+msgid "Supply reference logits for facet levels. With ordinary JML, use the Person ID column name and the person or script ID to fix its ability."
+msgstr "各ファセットの基準位置をロジットで入力します。通常 JML では、受験者 ID に指定した列名と受験者または答案の ID を入力すると、その能力値を固定できます。"
+
+msgctxt "RatingScale|"
+msgid "Paste three columns with headers Facet, Level and Anchor"
+msgstr "Facet、Level、Anchor の見出しを含む3列を貼り付け"
+
+msgctxt "RatingScale|"
+msgid "List essays or recordings scored by both panels"
+msgstr "両班が採点した答案・録音を一覧にする"
+
+msgctxt "RatingScale|"
+msgid "Release each fixed ability in turn"
+msgstr "固定した能力値を1件ずつ解除"
+
+msgctxt "RatingScale|"
+msgid "Use the person ID as the essay or recording ID"
+msgstr "受験者 ID を答案・録音 ID としても使う"
+
+msgctxt "RatingScale|"
+msgid "Select this when the person ID identifies a globally unique essay or recording."
+msgstr "受験者 ID に指定した列が、データ全体で答案または録音を一意に識別する場合に選びます。"
+
+msgctxt "RatingScale|"
+msgid "Rating counts by person and rater"
+msgstr "受験者別・評価者別の評点度数"
+
+msgctxt "RatingScale|"
+msgid "Choose JML for a FACETS Table 7 comparison with matching settings. MML reports EAP person measures."
+msgstr "FACETS の Table 7 と照合するには、条件をそろえて JML を選びます。MML では受験者の EAP を表示します。"
+
+msgctxt "RatingScale|"
+msgid "Show how many times each person received each rating and, when a rater ID is assigned, how often each rater used it. Also available when inspecting assignments."
+msgstr "各受験者が各評点を受けた回数と、評価者 ID を指定した場合は各評価者が各評点を付けた回数を表示します。割当だけを点検するときも使えます。"
+
+msgctxt "RatingScale|"
+msgid "Heatmap of extra severity"
+msgstr "追加的な厳しさのヒートマップ"
+
+msgctxt "RatingScale|"
+msgid "Compare extra severity (FACETS Table 14)"
+msgstr "追加的な厳しさの比較（FACETS 表14）"
+
+msgctxt "RatingScale|"
+msgid "Raters within each criterion"
+msgstr "観点ごとに評価者を比較"
+
+msgctxt "RatingScale|"
+msgid "Criteria within each rater"
+msgstr "評価者ごとに観点を比較"
+
+msgctxt "RatingScale|"
+msgid "Inspect ratings for one combination"
+msgstr "選択した組の評定を確認"
+
+msgctxt "RatingScale|"
+msgid "Rater"
+msgstr "評価者"
+
+msgctxt "RatingScale|"
+msgid "Criterion"
+msgstr "観点"
+
+msgctxt "RatingScale|"
+msgid "Rater overlap heatmap"
+msgstr "評価者間の共有状況のヒートマップ"
+
+msgctxt "RatingScale|"
+msgid "Shared essays or recordings"
+msgstr "共有答案・録音の数"
+
+msgctxt "RatingScale|"
+msgid "Shared persons"
+msgstr "共通の受験者数"
+
+msgctxt "RatingScale|"
+msgid "Measurement precision by ability"
+msgstr "能力水準別の測定精度"
+
+msgctxt "RatingScale|"
+msgid "Estimate precision for one person. The default plan counts each observed combination once."
+msgstr "受験者1人分の測定精度を推定します。初期設定では、観測された各組合せを1回ずつ使います。"
+
+msgctxt "RatingScale|"
+msgid "Conditional standard error"
+msgstr "条件付き標準誤差"
+
+msgctxt "RatingScale|"
+msgid "Test information"
+msgstr "テスト情報量"
+
+msgctxt "RatingScale|"
+msgid "Reference ability (logits)"
+msgstr "基準能力値（ロジット）"
+
+msgctxt "RatingScale|"
+msgid "Specify one or two rating plans"
+msgstr "採点計画を1案または2案指定する"
+
+msgctxt "RatingScale|"
+msgid "Paste tab-separated columns for all facets and Count. Use a positive whole number for the number of ratings per person in each row."
+msgstr "すべてのファセットと Count の列をタブ区切りで貼り付けます。各行の Count には受験者1人あたりの評定回数を正の整数で入力します。"
+
+msgctxt "RatingScale|"
+msgid "Plan A"
+msgstr "計画 A"
+
+msgctxt "RatingScale|"
+msgid "Plan B (optional)"
+msgstr "計画 B（任意）"
+
+msgctxt "Generalizability|"
+msgid "Rater overlap heatmap"
+msgstr "評価者間の共有状況のヒートマップ"
+
+msgctxt "Generalizability|"
+msgid "Shared essays or recordings"
+msgstr "共有答案・録音の数"
+
+msgctxt "Generalizability|"
+msgid "Shared persons"
+msgstr "共通の受験者数"
+
+msgctxt "Generalizability|"
+msgid "Show a reference line"
+msgstr "参照線を表示"
+
+msgctxt "Generalizability|"
+msgid "Reference coefficient"
+msgstr "基準とする係数"
+
+msgctxt "RatingScale|"
+msgid "Rater fit: infit and outfit"
+msgstr "評価者の適合度（Infit・Outfit）"
+
+msgctxt "RatingScale|"
+msgid "Category use by rater"
+msgstr "評価者別のカテゴリー使用状況"
+
+msgctxt "RatingScale|"
+msgid "Compare how often each rater used each category. Available before fitting a model."
+msgstr "評価者ごとに各評点を使った頻度を比較します。モデル推定前にも確認できます。"
+
+msgctxt "RatingScale|"
+msgid "Percentage within each rater"
+msgstr "評価者ごとの割合"
+
+msgctxt "RatingScale|"
+msgid "Number of ratings"
+msgstr "評定数"
+
+msgctxt "RatingScale|"
+msgid "Compare each rater's infit and outfit mean squares. The lines mark the expected value of 1."
+msgstr "評価者ごとに Infit と Outfit の平均平方を比較します。破線は期待値の 1 を示します。"
+
+msgctxt "RatingScale|"
+msgid "Pathway map"
+msgstr "パスウェイマップ"
+
+msgctxt "RatingScale|"
+msgid "Residual heatmap by person"
+msgstr "受験者別の残差ヒートマップ"
+
+msgctxt "RatingScale|"
+msgid "Compare rater severity with fit. Higher points indicate stricter raters."
+msgstr "評価者の厳しさと適合度を比較します。上にある点ほど厳しい評価者です。"
+
+msgctxt "RatingScale|"
+msgid "Horizontal axis"
+msgstr "横軸"
+
+msgctxt "RatingScale|"
+msgid "Infit"
+msgstr "Infit"
+
+msgctxt "RatingScale|"
+msgid "Outfit"
+msgstr "Outfit"
+
+msgctxt "RatingScale|"
+msgid "Inspect the largest absolute Pearson residual in each cell. The sign shows whether the rating was higher or lower than expected."
+msgstr "各セルで絶対値が最大の Pearson 残差を確認します。符号から評点が予測より高いか低いかが分かります。"
+
+msgctxt "RatingScale|"
+msgid "Only persons with an absolute residual of at least 2"
+msgstr "残差の絶対値が2以上の評定がある受験者のみ"
+
+msgctxt "RatingScale|"
+msgid "Show the corresponding input rows"
+msgstr "対応する入力行を表示"
+
+msgctxt "RatingScale|"
+msgid "Residual map page"
+msgstr "残差図のページ"
+
+msgctxt "RatingScale|"
+msgid "Use criteria for the pathway and residual maps"
+msgstr "パスウェイマップと残差図を観点別に表示"
+
+msgctxt "RatingScale|"
+msgid "Compare scores for one person"
+msgstr "受験者の評点を比較"
+
+msgctxt "RatingScale|"
+msgid "Show the observed mean and Fair(M). Select a common rating plan above to include its expected rating."
+msgstr "観測平均と Fair(M) を表示します。上で共通採点計画を有効にすると、その計画での期待評点も表示します。"
+
+msgctxt "RatingScale|"
+msgid "Person (blank for first in table)"
+msgstr "受験者（空欄なら表の先頭）"
+
+msgctxt "RatingScale|"
+msgid "Compare ratings of the same work"
+msgstr "同じ答案・録音の評点を比較"
+
+msgctxt "RatingScale|"
+msgid "Compare original scores within the same person, work and other facet levels. Leave filters blank for all matches. Available before fitting the model."
+msgstr "受験者、答案・録音、観点などの条件が同じ評点を比較します。空欄の条件では絞り込みません。モデル推定前にも使えます。"
+
+msgctxt "RatingScale|"
+msgid "Person"
+msgstr "受験者"
+
+msgctxt "RatingScale|"
+msgid "Essay or recording"
+msgstr "答案・録音"
+
+msgctxt "RatingScale|"
+msgid "Filter by a column in Other facets"
+msgstr "「その他のファセット」の列で絞り込み"
+
+msgctxt "RatingScale|"
+msgid "Value to include"
+msgstr "表示する値"
+
+msgctxt "RatingScale|"
+msgid "Only show disagreements"
+msgstr "評点が異なる場合のみ表示"
+
+msgctxt "RatingScale|"
+msgid "Matched ratings page"
+msgstr "評点比較のページ"
+
+msgctxt "Generalizability|"
+msgid "Check the roster. If each task uses a separate pool, select nested even when rater numbers repeat."
+msgstr "名簿を確認してください。同じ番号でも課題ごとに別の人が担当する場合は、入れ子を選びます。"

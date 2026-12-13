@@ -1,11 +1,31 @@
+.ratingResponseId <- function(options) {
+  id <- if (isTRUE(options$personIsPerformance)) options$person else options$responseId
+  if (length(id) && nzchar(id)) id
+}
+
+# Only the two columns created when reshaping wide data get display names.
+.ratingWideLabels <- function(columns, criterion, score) {
+  generated <- c(criterion, score)
+  original <- setdiff(columns, generated)
+  display <- enc2utf8(c(original, gettext("Criterion"), gettext("Score")))
+  translated <- utils::tail(make.unique(display), 2L)
+  stats::setNames(translated, generated)
+}
+
+.ratingLabels <- function(columns, labels) {
+  i <- match(columns, names(labels))
+  columns[!is.na(i)] <- unname(labels[i[!is.na(i)]])
+  columns
+}
+
 .ratingScaleInput <- function(dataset, options, decode = identity, integerScores = TRUE) {
   wide <- identical(options$layout, "wide")
   person <- options$person
   rater <- options$rater[nzchar(options$rater)]
-  response <- options$responseId[nzchar(options$responseId)]
+  response <- .ratingResponseId(options)
   facets <- c(rater, unlist(options$facets, use.names = FALSE))
   ratings <- if (wide) unlist(options$criteria, use.names = FALSE) else options$score
-  roles <- c(person, facets, response, ratings)
+  roles <- c(person, facets, if (!isTRUE(options$personIsPerformance)) response, ratings)
   if (anyDuplicated(roles) || !all(roles %in% names(dataset)))
     .quitAnalysis(gettext("Assign a different data column to each role."))
 
@@ -29,8 +49,14 @@
   })
   n <- nrow(dataset)
   source <- rep(seq_len(n), each = length(ratings))
-  ids <- c(person, facets, response)
+  ids <- unique(c(person, facets, response))
   data <- as.data.frame(dataset)[source, ids, drop = FALSE]
+  # Desktop can supply numeric NaN for a missing ID. Preserve it as missing when
+  # ID columns are later converted to text, along with whitespace-only cells.
+  for (key in ids) {
+    id <- data[[key]]
+    data[[key]][is.na(id) | !nzchar(trimws(as.character(id)))] <- NA
+  }
   names(data) <- decoded(ids)
   if (length(response)) {
     id <- trimws(as.character(data[[decoded(response)]]))
@@ -45,21 +71,38 @@
     data[[generated[1L]]] <- rep(decoded(ratings), times = n)
     facets <- c(facets, generated[1L])
     score <- generated[2L]
-  } else score <- decoded(ratings)
+    criterion <- generated[1L]
+  } else {
+    score <- decoded(ratings)
+    criterion <- NULL
+    other <- unlist(options$facets, use.names = FALSE)
+    selected <- options$modelCriterion
+    if (length(selected) == 1L && nzchar(selected)) {
+      if (selected %in% other) criterion <- decoded(selected)
+      else if (selected %in% decoded(other)) criterion <- selected
+    }
+  }
   data[[score]] <- as.vector(t(do.call(cbind, values)))
   rownames(data) <- NULL
   list(data = data, source = source, person = person, facets = facets, rater = decoded(rater),
-       response = decoded(response), score = score, n = n)
+       response = decoded(response), score = score, criterion = criterion, n = n,
+       displayLabels = if (wide) .ratingWideLabels(names(data), criterion, score))
 }
 
-.ratingScaleAudit <- function(input, raterParent = NULL) {
+.ratingAuditData <- function(input) {
   data <- input$data
   ids <- c(input$person, input$facets)
-  for (key in c(ids, input$response)) {
+  for (key in unique(c(ids, input$response))) {
     x <- trimws(as.character(data[[key]]))
     x[!nzchar(x)] <- NA_character_
     data[[key]] <- x
   }
+  data
+}
+
+.ratingScaleAudit <- function(input, raterParent = NULL, details = TRUE) {
+  data <- .ratingAuditData(input)
+  ids <- c(input$person, input$facets)
   missingID <- !stats::complete.cases(data[ids])
   missingScore <- is.na(data[[input$score]])
   used <- !(missingID | missingScore)
@@ -74,13 +117,14 @@
   if (length(raterParent))
     rater <- paste(encodeString(rater, quote = '"'), gettext("within"), encodeString(valid[[raterParent]], quote = '"'))
   performance <- rep(NA_character_, nrow(valid))
-  repeats <- rep(FALSE, nrow(data))
+  repeats <- missingWork <- rep(FALSE, nrow(data))
   if (length(input$response)) {
     resp <- valid[[input$response]]
     # Integer pairs keep reused performance labels distinct across persons.
     known <- !is.na(resp)
+    missingWork[used] <- !known
     performance[known] <- paste(match(person[known], unique(person)), match(resp[known], unique(resp)))
-    keys <- valid[c(ids, input$response)]
+    keys <- valid[unique(c(ids, input$response))]
     repeats[used] <- known & (duplicated(keys) | duplicated(keys, fromLast = TRUE))
   }
   summary <- data.frame(inputRows = input$n, cells = nrow(data), used = sum(used), omitted = sum(!used),
@@ -88,6 +132,8 @@
     missingBoth = sum(missingID & missingScore), persons = length(unique(person)),
     performances = if (length(input$response) && !anyNA(performance)) length(unique(performance)) else NA_integer_,
     raters = if (length(input$rater)) length(unique(rater)) else NA_integer_)
+
+  if (!details && !any(repeats | missingWork)) return(list(summary = summary))
 
   overlap <- NULL
   coRated <- NULL
@@ -114,42 +160,58 @@
   }
 
   # Column keys belong to JASP; display labels come from the user's scoring sheet.
-  fields <- data[c(input$person, input$response, input$facets, input$score)]
-  fieldLabels <- names(fields)
+  fields <- data[unique(c(input$person, input$response, input$facets, input$score))]
+  fieldLabels <- .ratingLabels(names(fields), input$displayLabels)
   names(fields) <- paste0("field", seq_along(fields))
   status[repeats] <- gettext("Used (repeated cell)")
+  status[missingWork] <- gettext("Used (missing work ID)")
   trace <- data.frame(source = input$source, fields, status = status, check.names = FALSE)
   columns <- c(source = gettext("Input row"), stats::setNames(fieldLabels, names(fields)), status = gettext("Use"))
   list(summary = summary, overlap = overlap, coRated = coRated, columns = columns,
-       preview = utils::head(trace, 12L), issues = trace[!used | repeats, , drop = FALSE])
+       repeatRows = length(unique(input$source[repeats])),
+       missingWorkRows = length(unique(input$source[missingWork])),
+       preview = utils::head(trace, 12L), issues = trace[!used | repeats | missingWork, , drop = FALSE])
 }
 
-.ratingScaleShowAudit <- function(jaspResults, input, options, deps, raterParent = NULL) {
-  audit <- .ratingScaleAudit(input, raterParent)
+.ratingScaleShowAudit <- function(jaspResults, input, options, deps, raterParent = NULL, details = TRUE) {
+  audit <- .ratingScaleAudit(input, raterParent, details)
+  audit$summary$performances <- .ratingPerformanceCount(audit$summary$performances, input$response)
   summary <- .ratingScaleTable(gettext("Scoring sheet"), audit$summary,
-    c(inputRows = gettext("Input rows"), cells = gettext("Rating cells"), used = gettext("Used"),
-      omitted = gettext("Omitted"), missingRatingOnly = gettext("Missing rating only"),
+    c(inputRows = gettext("Input rows"), cells = gettext("Rating cells"), used = gettext("Used ratings"),
+      omitted = gettext("Omitted ratings"), missingRatingOnly = gettext("Missing rating only"),
       missingIDOnly = gettext("Missing model ID only"), missingBoth = gettext("Both missing"),
-      persons = gettext("Persons"), performances = gettext("Performances"), raters = gettext("Raters")), deps, 7)
-  summary$addFootnote(gettext("Counts use the active data rows. A performance is identified within person. Missing performance IDs leave the total unknown and do not exclude a rating."))
+      persons = gettext("Persons"), performances = gettext("Essays or recordings"), raters = gettext("Raters")), deps, 1)
+  summary$addFootnote(gettext("Each distinct essay or recording counts once per person, even when several raters score it. A missing ID makes the total unknown. The rating can still be used."))
+  summary$addFootnote(gettext("Counts cover entered ratings only. Check the assignment roster for missing submissions. A blank score is missing. Zero counts as a score."))
+  if (isTRUE(audit$repeatRows > 0L))
+    summary$addFootnote(gettextf("Input rows with repeated ratings: %d. The ratings were retained. Check the original rows in Ratings to review.", audit$repeatRows))
+  if (isTRUE(audit$missingWorkRows > 0L))
+    summary$addFootnote(gettextf("Input rows with usable ratings but no work ID: %d. Check Ratings to review before comparing the same work.", audit$missingWorkRows))
   jaspResults[["scoringSheet"]] <- summary
-  jaspResults[["inputPreview"]] <- .ratingScaleTable(gettext("Rating rows (first 12)"), audit$preview,
-                                                     audit$columns, deps, 8)
+  if (is.null(audit$preview)) return(invisible(NULL))
+  rows <- createJaspContainer(title = gettext("Input row details"), dependencies = deps,
+                              position = 25, initCollapsed = !isTRUE(options$inspectOnly))
+  rows[["inputPreview"]] <- .ratingScaleTable(gettext("Rating rows (first 12)"), audit$preview,
+                                              audit$columns, deps, 1)
+  jaspResults[["inputDetails"]] <- rows
+  if (isTRUE(options$overlapMap))
+    jaspResults[["overlapMap"]] <- .ratingOverlapMap(audit$overlap, options, deps)
   if (!is.null(audit$overlap)) {
+    audit$overlap$performances <- .ratingPerformanceCount(audit$overlap$performances, input$response)
     table <- .ratingScaleTable(gettext("Rater overlap"), audit$overlap, c(first = gettext("Rater A"),
       second = gettext("Rater B"), persons = gettext("Shared persons"),
-      performances = gettext("Shared performances")), deps, 9)
-    table$addFootnote(gettext("Counts use distinct IDs among usable ratings. Zero means no direct overlap. Shared performances are unknown when either rater lacks a performance ID."))
+      performances = gettext("Shared essays or recordings")), deps, 9)
+    table$addFootnote(gettext("A shared essay or recording has the same person ID and essay or recording ID for both raters. Zero means the raters scored different work. A missing ID on either side makes the count unknown."))
     jaspResults[["raterOverlap"]] <- table
   }
   if (!is.null(audit$coRated))
-    jaspResults[["sharedPerformances"]] <- .ratingScaleTable(gettext("Performances scored by multiple raters"),
-      audit$coRated, c(person = gettext("Person"), performance = gettext("Performance"),
+    jaspResults[["sharedPerformances"]] <- .ratingScaleTable(gettext("Essays or recordings scored by multiple raters"),
+      audit$coRated, c(person = gettext("Person"), performance = gettext("Essay or recording ID"),
       count = gettext("Number of raters"), raters = gettext("Raters")), deps, 10)
   if (nrow(audit$issues)) {
-    table <- .ratingScaleTable(gettext("Omitted ratings and repeated entries"),
+    table <- .ratingScaleTable(gettext("Ratings to review"),
                                audit$issues, audit$columns, deps, 11)
-    table$addFootnote(gettext("Repeated entries with the same performance and model facet levels are retained. Input row numbers follow the active data order."))
+    table$addFootnote(gettext("Repeated entries for the same essay or recording and the same facet levels are retained. Input row numbers follow the active data order."))
     jaspResults[["ratingIssues"]] <- table
   }
   if (isTRUE(options$inspectOnly) && audit$summary$used > 0) {
@@ -159,7 +221,8 @@
       rating_min = if (isTRUE(options$specifyRange)) options$ratingMin,
       rating_max = if (isTRUE(options$specifyRange)) options$ratingMax),
       error = function(e) e)
-    if (inherits(connectivity, "error")) summary$addFootnote(conditionMessage(connectivity))
+    if (inherits(connectivity, "error"))
+      summary$addFootnote(.ratingEngineWarning(.ratingSourceMessage(conditionMessage(connectivity), options)))
     else {
       summary$addFootnote(gettextf("Connected subsets across all model facets: %d.", connectivity$n_subsets))
       if (length(input$rater) && !is.null(connectivity$rater_linkage$n_components))

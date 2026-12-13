@@ -17,13 +17,13 @@
 
 # This is a generated file. Don't change it!
 
-#' Generalizability and Decision Studies
+#' G-study and D-study
 #'
 #' Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed.
 #'
 #' @param customWeights, The default composite is the equal-weight average. Supplied weights are used as entered; their sum determines the composite score scale.
 #'    Defaults to \code{FALSE}.
-#' @param responseId, Distinguishes repeated performances when matching long-format criteria within a person, rater and task.
+#' @param responseId, In long format, use the same ID for all criteria scored on one essay or recording. Use a different ID for a second response to the same task by the same person.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 generalizability <- function(
@@ -52,6 +52,11 @@ generalizability <- function(
           customProjection = FALSE,
           taskFrom = 1, taskTo = 6, taskBy = 1,
           raterFrom = 1, raterTo = 3, raterBy = 1,
+          showRScript = FALSE,
+          overlapMap = FALSE,
+          overlapUnit = "performances",
+          planGuide = FALSE,
+          planTarget = 0.8,
           ...) {
 
    options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
@@ -68,7 +73,7 @@ generalizability <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("criteria", "criterion", "person", "rater", "responseId", "score", "task", "weightCells")
+   optionsWithFormula <- c("overlapUnit", "criteria", "criterion", "person", "rater", "responseId", "score", "task", "weightCells")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

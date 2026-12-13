@@ -1,12 +1,3 @@
-rubricExample <- function(name) system.file("examples", name, package = "jaspMfrmr")
-
-savedRubricAnalysis <- function(name) {
-  con <- unz(rubricExample(name), "analyses.json", open = "r")
-  on.exit(close(con))
-  jsonlite::fromJSON(paste(readLines(con, warn = FALSE), collapse = "\n"),
-                     simplifyVector = FALSE)$analyses[[1L]]
-}
-
 test_that("Desktop PCA shows first contrasts and withholds only unsupported groups", {
   d <- read.csv(rubricExample("rubric-long.csv"))
   f <- suppressWarnings(mfrmr::fit_mfrm(d, "Person", c("Rater","Task","Criterion"), "Score", method = "MML"))
@@ -14,6 +5,11 @@ test_that("Desktop PCA shows first contrasts and withholds only unsupported grou
   a <- savedRubricAnalysis("rubric-residual-pca.jasp")
   expect_equal(a$options$pcaGrouping, "both")
   rows <- a$results$pcaSummary$data
+  notes <- vapply(a$results$pcaSummary$footnotes, "[[", "", "text")
+  checkWithheld <- function(i, reason) {
+    expect_equal(rows[[i]]$status, sprintf("Withheld (%d)", i))
+    expect_true(any(grepl(paste0(rows[[i]]$status, ". ", reason), notes, fixed = TRUE)))
+  }
   for (i in 1:3) {
     row <- rows[[i]]
     ref <- diagnostic$residual_pca_by_facet[[row$group]]
@@ -24,11 +20,11 @@ test_that("Desktop PCA shows first contrasts and withholds only unsupported grou
       expect_equal(row$eigenvalue, eigen(ref$cor_matrix, symmetric = TRUE, only.values = TRUE)$values[1L], tolerance = 1e-6)
       expect_match(a$results[[key]]$title, row$group, fixed = TRUE)
     } else {
-      expect_equal(row$status, ref$error)
+      checkWithheld(i, ref$error)
       expect_null(a$results[[key]])
     }
   }
-  expect_equal(rows[[4L]]$status, diagnostic$residual_pca_overall$error)
+  checkWithheld(4L, diagnostic$residual_pca_overall$error)
   expect_null(a$results$pcaPlot4)
 })
 
@@ -89,6 +85,8 @@ test_that("D-study lines vary the task count at fixed rater counts and mark both
   plans$Plan <- c("A", "B")
   plot <- .gStudyPlanPlot(.gStudyProjections(g, plans, list()), plans, FALSE)
   expect_s3_class(plot$layers[[1L]]$geom, "GeomLine")
+  expect_equal(plot$scales$get_scales("linetype")$guide, "none")
+  expect_equal(plot$guides$guides$colour$params$override.aes$linetype, c("solid", "dashed"))
   expect_setequal(plot$data$Task, 1:3)
   expect_setequal(as.character(plot$data$Rater), c("1", "2"))
   refGrid <- expand.grid(Rater = 1:2, Task = 1:3)
@@ -127,6 +125,22 @@ test_that("custom D-study ranges project every requested plan and filter A/B mar
   expect_s3_class(p$layers[[1]]$geom, "GeomPoint")
   expect_equal(nrow(p$layers[[2L]]$data), 0L)
   expect_no_warning(ggplot2::ggplot_build(p))
+  expect_setequal(ggplot2::layer_data(p, 1L)$x, single$Rater)
+  expect_equal(p$labels$x, "Total raters")
+  expect_equal(p$labels$subtitle, "Tasks per person: 6")
+  marks <- single[c(1, 3), ]
+  marks$Plan <- c("A", "B")
+  # Equal coefficients at different rater counts occupy different positions.
+  marks$G <- .8
+  p <- .gStudyPlanPlot(single, marks, TRUE)
+  expect_equal(p$labels$x, "Raters per task")
+  drawn <- p$layers[[2L]]$data
+  expect_setequal(drawn$Plan, c("A", "B"))
+  expect_setequal(drawn$Rater, marks$Rater)
+  single$G <- NA_real_
+  single$GStatus <- "Zero total variance"
+  marks$G <- NA_real_
+  expect_match(.gStudyPlanPlot(single, marks, TRUE)$labels$caption, "Zero total variance")
   one <- .gStudyProjections(g, plans, utils::modifyList(o, list(taskTo = 2L, raterTo = 1L)))
   expect_equal(nrow(one), 1L)
   expect_no_warning(ggplot2::ggplot_build(.gStudyPlanPlot(one, plans, FALSE)))
@@ -146,6 +160,7 @@ test_that("unidentified and zero-variance plans retain the reason for withholdin
   expect_equal(c(withheld$used, withheld$omitted), c(14L, 1L))
   local_mocked_bindings(createJaspHtml = function(...) list(...))
   results <- new.env(parent = emptyenv())
+  results$addCitation <- function(x) invisible(NULL)
   results$gState <- list(object = withheld)
   results$weights <- withheld$weights
   generalizabilityInternal(results, sparse, c(o, list(task = "Task")))
@@ -175,6 +190,69 @@ test_that("the speaking trial opens with the same ratings and overlap as its CSV
   expect_equal(savedRows("raterOverlap")[names(audit$overlap)], audit$overlap)
   expect_setequal(savedRows("sharedPerformances")$performance, audit$coRated$performance)
   expect_equal(savedRows("ratingIssues")$source, which(is.na(d$Fluency)))
-  preview <- savedRows("inputPreview")
+  preview <- do.call(rbind, lapply(a$results$inputDetails$collection$inputDetails_inputPreview$data, as.data.frame))
   expect_equal(preview$field6[preview$field2 == "REC01" & preview$field5 == "Fluency"], 0)
+})
+
+test_that("long G-studies count unidentified rows and retain all fixed criteria", {
+  w <- read.csv(rubricExample("rubric-planning.csv"))
+  o <- list(layout = "wide", person = "Person", rater = "Rater", facets = "Task",
+            criteria = c("Content", "Organization", "Language"))
+  d <- .ratingScaleInput(w, o, integerScores = FALSE)$data
+  unassigned <- d[c(1, 1), ]
+  unassigned$Person <- NA_character_
+  run <- function(data) {
+    jaspTools::runAnalysisSyntax(jaspMfrmr::generalizability(data = data, layout = "long",
+      person = ~Person, rater = ~Rater, task = ~Task, criterion = ~Criterion, score = ~Score,
+      variancePlot = FALSE, planPlot = FALSE), quiet = TRUE, view = FALSE)$results
+  }
+  x <- run(rbind(d, unassigned))
+  expect_null(x$error)
+  notes <- vapply(x$weights$footnotes, "[[", "", "text")
+  expect_true(any(grepl("Complete scoring occasions: 180.", notes, fixed = TRUE)))
+  expect_true(any(grepl("Additionally excluded 2 input rows", notes, fixed = TRUE)))
+  expect_length(x$plans$data, 2L)
+
+  unassigned$Criterion <- "Extra"
+  incomplete <- run(rbind(d, unassigned))
+  expect_length(incomplete$weights$data, 4L)
+  expect_null(incomplete$plans)
+  expect_true(any(grepl("Complete scoring occasions: 0.", vapply(incomplete$weights$footnotes,
+    "[[", "", "text"), fixed = TRUE)))
+  empty <- run(unassigned)
+  expect_null(empty$plans)
+  expect_match(empty$gStudyWarning$text, "No scoring occasion has all model IDs")
+})
+
+test_that("the variance legend describes interactions and residuals in replicated designs", {
+  w <- read.csv(rubricExample("rubric-planning.csv"))
+  g <- mfrmr::mfrm_g_study(rbind(w, w), person = "Person", facets = c("Rater", "Task"),
+    scores = c("Content", "Organization", "Language"), method = "urgenova")
+  localMessageLanguage("ja")
+  p <- .gStudyVariancePlot(g)
+  role <- as.character(p$data$Role[match(c("Rater:Task", "Residual"), p$data$Component)])
+  for (key in c("colour", "shape", "linetype"))
+    expect_equal(unname(p$scales$get_scales(key)$labels[role]),
+                 c("絶対評価で加わる誤差", "全域得点または相対評価の誤差"))
+  expect_equal(.gStudyComponentLabels("Residual"), "残差")
+  guide <- p$guides$guides$colour$params$override.aes
+  expect_equal(guide$shape, c(16, 17))
+  expect_equal(guide$linetype, c("solid", "dashed"))
+  expect_no_warning(ggplot2::ggplot_build(p))
+})
+
+
+test_that("requested plots explain zero variance in both form languages", {
+  d <- read.csv(rubricExample("rubric-planning.csv"))
+  d[c("Content", "Organization", "Language")] <- 0
+  withr::defer(jaspTools::setPkgOption("language", "en"))
+  for (lang in c("en", "ja")) {
+    jaspTools::setPkgOption("language", lang)
+    r <- jaspTools::runAnalysisSyntax(jaspMfrmr::generalizability(data = d, person = ~Person,
+      rater = ~Rater, task = ~Task, criteria = ~Content + Organization + Language,
+      planPlot = TRUE, variancePlot = TRUE), quiet = TRUE, view = FALSE)$results
+    expect_null(r$error)
+    expect_match(r$planFigure$text, if (lang == "en") "Zero total variance" else "全分散が 0")
+    expect_match(r$varianceFigure$text, if (lang == "en") "total variance is zero" else "全分散がゼロ")
+  }
 })

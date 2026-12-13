@@ -1,4 +1,4 @@
-Person,Performance,Rater,Task,Criterion,Score
+Person,EssayID,Rater,Task,Criterion,Score
 P01,E01,R01,Essay A,Content,1
 P01,E01,R01,Essay A,Organization,0
 P01,E01,R01,Essay A,Language,1

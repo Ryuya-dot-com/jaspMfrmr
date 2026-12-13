@@ -1,0 +1,65 @@
+# Install jaspMfrmr
+
+[Quick start](../README.md) · [日本語版](setup.ja.md) · [Visualization gallery](../gallery/README.md)
+
+## Install the development module
+
+Use a `.JASPModule` file for JASP 0.99. If you do not have one, try the [catalog release and its writing example](#install-the-catalog-release).
+
+1. In **Preferences → Advanced**, enable **Developer mode**.
+2. Choose **+ → Install Local Module** and select the `.JASPModule` file for your platform.
+3. Look for **MFRM & G-theory** in the ribbon and open the [development writing example (.jasp)](../inst/examples/start/rubric-wide.jasp). The essay ID column is `EssayID`.
+
+Both builds use version 0.1.0. The development module includes **Rating diagnostics** and **Save person scores to the data**.
+
+## Install the catalog release
+
+The [module catalog](https://ryuya-dot-com.github.io/jaspMfrmr/) provides version 0.1.0 for JASP Desktop 0.99.0 on Windows x64 and Apple Silicon Macs.
+
+1. In JASP, open **Preferences → Advanced** and enable **Developer mode**.
+2. Set **Module library URL** to `https://ryuya-dot-com.github.io/jaspMfrmr/`.
+3. Select **+** in the analysis ribbon and install **Many-Facet Rasch**.
+4. Open the [writing example for the catalog release (.jasp)](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.1.0/inst/examples/rubric-wide.jasp).
+
+In this example, `Person` identifies the writer and `Performance` identifies the essay.
+
+## Build from a checkout
+
+Use R 4.5.2 for JASP 0.99. The module pins the mfrmr 0.4.3 release from the author’s R-universe. The URL identifies the source archive by SHA-256. [Upstream source](https://github.com/Ryuya-dot-com/mfrmr/commit/7104f719592d115bc33f86a2175515802ad75ee1) · [R-universe package](https://ryuya-dot-com.r-universe.dev/mfrmr)
+
+```r
+renv::restore()
+pin <- renv::lockfile_read("renv.lock")$Packages$mfrmr
+engine <- packageDescription("mfrmr")
+stopifnot(identical(engine$Version, pin$Version),
+          identical(engine$Repository, pin$Repository),
+          identical(engine$RemoteUrl, pin$RemoteUrl),
+          "mfrm_anchor_sensitivity" %in% getNamespaceExports("mfrmr"))
+```
+
+For the original catalog release use the source and instructions from its tag. [Catalog release 0.1.0](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.1.0)
+
+### Prepare a library on Apple Silicon
+
+To prepare a development library for JASP 0.99 on Apple Silicon, use R 4.5.2, Python 3 and the Xcode Command Line Tools. Run the following in the restored project.
+
+```r
+projectLibrary <- renv::paths$library()
+install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-beta")
+stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
+```
+
+### Load the developer module
+
+In **Preferences → Advanced**, enable **Developer mode** and **Enable renv mode**. Set **Project library** to the prepared library and **Module name** to `jaspMfrmr`, then choose **Install Developer Module**. The [48-person example](../inst/examples/start/many-facet-rating-scale.jasp) includes 768 ratings.
+
+### Update translations
+
+After editing Japanese translations, rebuild the QML catalog with `lrelease po/QML-ja.po -qm inst/qml/translations/jaspMfrmr-ja.qm` and the R catalog with `msgfmt --check po/R-ja.po -o inst/po/ja/LC_MESSAGES/R-jaspMfrmr.mo`.
+
+## Test saved analyses
+
+With the test dependencies installed and jaspTools configured, run `Rscript tests/testthat.R` from the checkout. The tests reopen the distributed examples and a panel comparison saved in 0.1.0. To regenerate full table expectations from the examples, run `Rscript tools/generate-example-tests.R`. It prints the directory containing the generated files.
+
+When building a Desktop bundle, use the `jaspBase` and `jaspGraphs` commits recorded together in `renv.lock`. After installing the bundle, run `python3 tools/check-wright-map.py /path/to/JASP`. It turns on the Wright map in a copy of the speaking example, checks that Desktop saved a new PNG, and reopens the file.

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import JASP
 import JASP.Controls
 
@@ -21,28 +22,53 @@ Form
         AssignedVariablesList { name: "person"; title: qsTr("Person ID"); singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"] }
         AssignedVariablesList { name: "rater"; title: qsTr("Rater ID"); singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"] }
         AssignedVariablesList { name: "task"; title: qsTr("Task ID"); singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"] }
-        AssignedVariablesList { name: "responseId"; title: qsTr("Performance ID (optional)"); singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"]; info: qsTr("Distinguishes repeated performances when matching long-format criteria within a person, rater and task.") }
+        AssignedVariablesList { name: "responseId"; title: qsTr("Essay or recording ID (optional)"); singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"]; info: qsTr("In long format, use the same ID for all criteria scored on one essay or recording. Use a different ID for a second response to the same task by the same person.") }
         AssignedVariablesList { name: "criteria"; title: qsTr("Fixed criterion score columns"); visible: ratingFormat.currentValue === "wide"; allowedColumns: ["ordinal", "scale"] }
         AssignedVariablesList { name: "criterion"; title: qsTr("Fixed criterion ID"); visible: ratingFormat.currentValue === "long"; singleVariable: true; allowedColumns: ["nominal", "ordinal", "scale"] }
         AssignedVariablesList { name: "score"; title: qsTr("Rating"); visible: ratingFormat.currentValue === "long"; singleVariable: true; allowedColumns: ["ordinal", "scale"] }
+    }
+    CheckBox
+    {
+        name: "overlapMap"
+        label: qsTr("Rater overlap heatmap")
+        DropDown
+        {
+            name: "overlapUnit"
+            values: [
+                { label: qsTr("Shared essays or recordings"), value: "performances" },
+                { label: qsTr("Shared persons"), value: "persons" }
+            ]
+        }
     }
     CheckBox { name: "showAssignment"; label: qsTr("Show scoring sheet and rater overlap") }
     DropDown
     {
         id: raterDesign
         name: "design"
-        label: qsTr("Rater assignment")
+        fieldWidth: 145 * preferencesModel.uiScale
+        label: qsTr("Same raters across tasks?")
+        info: qsTr("Check the roster. If each task uses a separate pool, select nested even when rater numbers repeat.")
         values: [
-            { label: qsTr("Raters crossed with tasks"), value: "crossed" },
-            { label: qsTr("Raters nested within tasks (separate pools per task)"), value: "nested" }
+            { label: qsTr("Yes, crossed"), value: "crossed" },
+            { label: qsTr("No, nested by task"), value: "nested" }
         ]
     }
     CheckBox
     {
+        id: weightChoice
         name: "customWeights"
         label: qsTr("Specify fixed criterion weights")
         info: qsTr("The default composite is the equal-weight average. Supplied weights are used as entered; their sum determines the composite score scale.")
-        TextArea { name: "weightCells"; title: qsTr("Paste two columns with headers Criterion and Weight"); useTabAsSpaces: false }
+    }
+    TextArea
+    {
+        name: "weightCells"
+        title: qsTr("Paste Criterion and Weight columns (tab-separated)")
+        visible: weightChoice.checked
+        Layout.columnSpan: 2
+        Layout.fillWidth: true
+        height: 145 * preferencesModel.uiScale
+        useTabAsSpaces: false
     }
     Group
     {
@@ -74,10 +100,27 @@ Form
             IntegerField { name: "raterBy"; label: qsTr("Step"); defaultValue: 1; min: 1 }
         }
     }
+    CheckBox
+    {
+        name: "showRScript"
+        label: qsTr("Show R script")
+        info: qsTr("Reproduce the fixed composite, variance components and scoring plans A and B in R.")
+    }
     Group
     {
         title: qsTr("Plots")
         CheckBox { name: "variancePlot"; label: qsTr("G-study variance components"); checked: true }
-        CheckBox { name: "planPlot"; label: qsTr("D-study plan comparison"); checked: true }
+        CheckBox
+        {
+            name: "planPlot"
+            label: qsTr("D-study plan comparison")
+            checked: true
+            CheckBox
+            {
+                name: "planGuide"
+                label: qsTr("Show a reference line")
+                DoubleField { name: "planTarget"; label: qsTr("Reference coefficient"); min: 0; max: 1; defaultValue: 0.8 }
+            }
+        }
     }
 }

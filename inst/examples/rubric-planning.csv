@@ -1,4 +1,4 @@
-"Person","Performance","Rater","Task","Content","Organization","Language"
+"Person","EssayID","Rater","Task","Content","Organization","Language"
 "P01","P01 Essay A","R01","Essay A",1,1,2
 "P02","P02 Essay A","R01","Essay A",1,1,1
 "P03","P03 Essay A","R01","Essay A",3,3,4

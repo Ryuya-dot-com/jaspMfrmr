@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMfrmr 0.2.0\n"
-"PO-Revision-Date: 2026-12-14 06:16+0900\n"
+"PO-Revision-Date: 2026-12-14 08:06+0900\n"
 "Language-Team: Japanese\n"
 "Last-Translator: jaspMfrmr contributors\n"
 "Language: ja\n"
@@ -14,7 +14,7 @@ msgstr ""
 
 msgctxt "Description|"
 msgid "MFRM & G-theory"
-msgstr "MFRM & G-theory"
+msgstr "MFRM & 一般化可能性理論"
 
 msgctxt "Description|"
 msgid "Inspect scoring sheets and estimate person and facet measures."
@@ -26,7 +26,7 @@ msgstr "多相ラッシュ評定尺度モデル"
 
 msgctxt "Description|"
 msgid "G-study and D-study"
-msgstr "一般化可能性研究と決定研究"
+msgstr "G-Study と D-Study"
 
 msgctxt "Generalizability|"
 msgid "Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed."
@@ -134,7 +134,7 @@ msgstr "Criterion と Weight の2列を貼り付け（タブ区切り）"
 
 msgctxt "Generalizability|"
 msgid "D-study plans (per person)"
-msgstr "D研究の計画（受験者1人あたり）"
+msgstr "D-Study の計画（受験者1人あたり）"
 
 msgctxt "Generalizability|"
 msgid "Plan A: raters per task"
@@ -166,11 +166,11 @@ msgstr "図"
 
 msgctxt "Generalizability|"
 msgid "G-study variance components"
-msgstr "G研究の分散成分"
+msgstr "G-Study の分散成分"
 
 msgctxt "Generalizability|"
 msgid "D-study plan comparison"
-msgstr "D研究の計画比較"
+msgstr "D-Study の計画比較"
 
 msgctxt "RatingScale|"
 msgid "Identifies the person who wrote the essay or made the recording."
@@ -738,4 +738,4 @@ msgstr "評価者・課題の適合度は「ファセットの測度・分離指
 
 msgctxt "Generalizability|"
 msgid "Include the variance plot in the G-study section below the plan comparison."
-msgstr "採点計画の比較に続く「G研究の詳細」に分散成分の図を追加します。"
+msgstr "採点計画の比較に続く「G-Study の詳細」に分散成分の図を追加します。"

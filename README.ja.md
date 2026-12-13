@@ -10,7 +10,7 @@
 
 6人が2枚ずつ書いた作文を、3人の評価者が分担して採点した例です。データと分析設定はファイルに入っています。
 
-1. [開発版の導入手順](guide/setup.ja.md)に沿って、JASP に **MFRM & G-theory** を追加します。
+1. [開発版の導入手順](guide/setup.ja.md)に沿って、JASP に **MFRM & 一般化可能性理論** を追加します。
 2. [作文の採点例（.jasp）](inst/examples/start/rubric-wide.jasp)をダウンロードして JASP で開きます。JASP の表示言語で結果が計算されます。
 
 ## 結果を解釈する

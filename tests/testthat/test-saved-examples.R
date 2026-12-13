@@ -369,8 +369,9 @@ test_that("Japanese result tables and the variance plot translate generated labe
   g <- replayExample("start/rubric-planning.jasp")
   expect_equal(vapply(g$.meta, "[[", "", "name"), c("plans", "weights", "planFigure", "gDetails"))
   expect_true(g$gDetails$initCollapsed)
-  expect_identical(g$gDetails$collection$gDetails_components$title, "G研究の分散成分")
-  expect_identical(g$plans$title, "D研究の採点計画")
+  expect_identical(g$gDetails$title, "G-Study の詳細（実際の採点割当・分散成分）")
+  expect_identical(g$gDetails$collection$gDetails_components$title, "G-Study の分散成分")
+  expect_identical(g$plans$title, "D-Study の採点計画")
   components <- vapply(g$gDetails$collection$gDetails_components$data, "[[", "", "Component")
   expect_true(all(c("受験者", "課題", "評価者") %in% components))
   axes <- g$gDetails$collection$gDetails_varianceFigure$editOptions

@@ -24,7 +24,7 @@ Higher positions in the **Rater** column indicate stricter scoring. R01 has the 
 
 [![Three dots show rater severity. Each individual 95% interval crosses the dashed zero line.](rater-severity.png)](rater-severity.png)
 
-A point farther right indicates greater severity. Each line is an individual 95% interval. All three include zero. To assess a specific difference between raters, use the panel comparison and check the interval for the difference.
+A point farther right indicates greater severity. Each line is an individual 95% interval. The right margin gives the rating count, severity estimate and interval for each rater. All three include zero. To assess a specific difference between raters, use the panel comparison and check the interval for the difference.
 
 **Plots → Rater severity (forest plot)** · [Writing example (.jasp)](../inst/examples/rubric-wide.jasp) · [100-rater example](../inst/examples/rater-severity-100.jasp)
 
@@ -116,7 +116,7 @@ Each rater scores four criteria. At an ability of 0 logits, conditional SE is **
 
 [![On Language, R01 is 1.71 logits stricter and R02 is 2.38 logits more lenient than expected.](bias-heatmap.png)](bias-heatmap.png)
 
-Teal shows stricter scoring and purple shows more lenient scoring. The **Language** difference between R01 and R02 is +4.10 logits. In Table 14 the unadjusted p is .037 and the Holm-adjusted p is .329. Check the five ratings from R01 against the rubric before drawing conclusions.
+Teal shows stricter scoring and purple shows more lenient scoring. An asterisk marks a cell with Holm-adjusted p < .05, a dagger marks an unavailable test and a dash marks a missing estimate. The **Language** difference between R01 and R02 is +4.10 logits. In Table 14 the unadjusted p is .037 and the Holm-adjusted p is .329. Check the five ratings from R01 against the rubric before drawing conclusions.
 
 **Rating diagnostics → Rater-by-criterion bias → Heatmap of extra severity** · [Writing example with comparisons (.jasp)](rubric-bias-comparisons.jasp)
 
@@ -126,7 +126,7 @@ Teal shows stricter scoring and purple shows more lenient scoring. The **Languag
 
 [![Four curves for ratings 1 to 4. Categories 2 and 3 peak in the middle of the scale.](category-curves.png)](category-curves.png)
 
-Pick a location on the horizontal axis and find the highest curve. In this example with 48 people and 768 ratings, category 3 is slightly more likely than category 2 at zero logits. The two curves cross near −0.06 logits, where the two scores are equally likely.
+Bold segments identify the most probable score. Vertical dotted lines mark the thresholds between adjacent scores. In this example with 48 people and 768 ratings, category 3 is slightly more likely than category 2 at zero logits. The two curves cross near −0.06 logits, where the two scores are equally likely.
 
 **Plots → Category probability curves** · [Four-category example (.jasp)](../inst/examples/many-facet-rating-scale.jasp)
 

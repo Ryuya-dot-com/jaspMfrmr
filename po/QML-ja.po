@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: jaspMfrmr 0.1.0\n"
-"PO-Revision-Date: 2026-12-07 17:00+0900\n"
+"Project-Id-Version: jaspMfrmr 0.2.0\n"
+"PO-Revision-Date: 2026-12-14 06:16+0900\n"
 "Language-Team: Japanese\n"
 "Last-Translator: jaspMfrmr contributors\n"
 "Language: ja\n"
@@ -30,7 +30,7 @@ msgstr "一般化可能性研究と決定研究"
 
 msgctxt "Generalizability|"
 msgid "Compare two scoring plans on observed ratings. Persons are the objects of measurement, raters and tasks are random facets, and the selected rubric criteria are fixed."
-msgstr "観測評点から2つの採点計画を比較します。受験者を測定対象とし、評価者と課題は抽出し直し得るものとして扱い、選んだ採点観点は固定します。"
+msgstr "観点を固定し、評価者と課題を変えた場合の測定精度を2つの採点計画で比較します。"
 
 msgctxt "Generalizability|"
 msgid "Rating format"
@@ -110,15 +110,15 @@ msgstr "評定行と評価者間の重なりを表示"
 
 msgctxt "Generalizability|"
 msgid "Same raters across tasks?"
-msgstr "同じ評価者が全課題を担当？"
+msgstr "評価者と課題の割当"
 
 msgctxt "Generalizability|"
 msgid "Yes, crossed"
-msgstr "はい（交差）"
+msgstr "交差（同一評価者）"
 
 msgctxt "Generalizability|"
 msgid "No, nested by task"
-msgstr "別の人（入れ子）"
+msgstr "入れ子（別評価者）"
 
 msgctxt "Generalizability|"
 msgid "Specify fixed criterion weights"
@@ -126,7 +126,7 @@ msgstr "固定観点の重みを指定"
 
 msgctxt "Generalizability|"
 msgid "The default composite is the equal-weight average. Supplied weights are used as entered; their sum determines the composite score scale."
-msgstr "既定の合成得点は等重みの平均です。指定した重みは入力どおりに使い、その合計によって合成得点の尺度が変わります。"
+msgstr "既定の合成得点は各観点の単純平均です。指定した重みは合計を1に換算せず、そのまま使用します。"
 
 msgctxt "Generalizability|"
 msgid "Paste Criterion and Weight columns (tab-separated)"
@@ -174,7 +174,7 @@ msgstr "D研究の計画比較"
 
 msgctxt "RatingScale|"
 msgid "Identifies the person who wrote the essay or made the recording."
-msgstr "作文を書いた人、または録音で話した人を識別します。"
+msgstr "作文の書き手や録音の話し手を識別する列です。"
 
 msgctxt "RatingScale|"
 msgid "Rater ID (optional)"
@@ -186,7 +186,7 @@ msgstr "評価者を指定すると、採点した答案の重なりを確認で
 
 msgctxt "RatingScale|"
 msgid "Use the same ID when two raters score the same essay or recording. Give a second essay or recording by that person a different ID."
-msgstr "同じ作文や録音を2人が採点したら、同じ ID を使います。同じ受験者でも、別の作文や録音には別の ID を付けます。"
+msgstr "同一の答案・録音には評価者間で共通の ID を割り当てます。同じ受験者の別の答案には別の ID が必要です。"
 
 msgctxt "RatingScale|"
 msgid "Other facets"
@@ -262,11 +262,11 @@ msgstr "各ファセット名を見出しにし、必要に応じて Weight 列�
 
 msgctxt "RatingScale|"
 msgid "Compare rater or panel severity (A minus B)"
-msgstr "評価者・パネルの厳しさを比較（A − B）"
+msgstr "評価者・採点班の厳しさを比較（A − B）"
 
 msgctxt "RatingScale|"
 msgid "Assign a Rater ID above. Select raters for each side. Each rater has equal weight within their panel."
-msgstr "上で評価者 ID を指定し、左右のパネルに評価者を割り当てます。各パネル内の評価者は等重みです。"
+msgstr "評価者 ID を指定し、採点班 A と B に評価者を割り当てます。各班の厳しさは所属する評価者の単純平均です。"
 
 msgctxt "RatingScale|"
 msgid "Raters"
@@ -274,11 +274,11 @@ msgstr "評価者"
 
 msgctxt "RatingScale|"
 msgid "Panel A"
-msgstr "パネル A"
+msgstr "採点班 A"
 
 msgctxt "RatingScale|"
 msgid "Panel B"
-msgstr "パネル B"
+msgstr "採点班 B"
 
 msgctxt "RatingScale|"
 msgid "Wright map"
@@ -410,7 +410,7 @@ msgstr "評価者×観点のバイアス（FACETS 表13）"
 
 msgctxt "RatingScale|"
 msgid "Does this rater score this criterion more severely or more leniently than their overall severity and the other model effects predict? Each row shows one rater and one criterion."
-msgstr "この評価者は、この観点で全体としての厳しさや他のモデル効果から予想されるより厳しく、または甘く採点していますか。1行が評価者1人と観点1つの組合せです。"
+msgstr "評価者の厳しさや観点の難度などを考慮したうえで、特定の観点での採点が予測よりどの程度厳しいか、または緩いかを示します。1行が評価者と観点の1組に対応します。"
 
 msgctxt "RatingScale|"
 msgid "Criterion from Other facets"
@@ -422,7 +422,7 @@ msgstr "調整後評点"
 
 msgctxt "RatingScale|"
 msgid "Advanced panel comparison"
-msgstr "詳細設定：事前に指定したパネルの比較"
+msgstr "詳細設定：事前に指定した採点班の比較"
 
 msgctxt "RatingScale|"
 msgid "Rater severity (forest plot)"

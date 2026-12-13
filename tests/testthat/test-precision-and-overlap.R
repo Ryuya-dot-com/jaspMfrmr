@@ -47,10 +47,14 @@ test_that("specified exposures recover the reference conditional information and
   expect_equal(round(tab$SE, 3), c(.429, .303))
   expect_equal(round(tab$Information, 3), c(5.427, 10.920))
   expect_equal(data$SE, 1 / sqrt(data$Information))
+  plot <- .ratingPrecisionPlot(data, FALSE)
+  expect_equal(plot$scales$get_scales("linetype")$guide, "none")
+  expect_equal(plot$guides$guides$colour$params$override.aes$linetype, c("solid", "dashed"))
   opts$precisionTheta <- .137
   opts$precisionPlanB <- ""
   other <- .ratingPrecisionData(fit, opts)
   expect_equal(other$Theta[other$reference], .137)
+  expect_no_warning(ggplot2::ggplotGrob(.ratingPrecisionPlot(other, TRUE)))
   expect_true(all(diff(other$Theta) > 0))
   default <- .ratingPrecisionData(fit, list())
   expect_equal(default$Information[default$reference], tab$Information[2])

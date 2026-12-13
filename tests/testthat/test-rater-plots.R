@@ -99,3 +99,15 @@ test_that("the form separates descriptive counts from model-based fit", {
   expect_match(missing$raterFit$text, "unavailable")
   expect_equal(missing$raterCategories$collection$raterCategories_plot1$status, "complete")
 })
+
+test_that("severity labels distinguish fixed, missing and estimated locations", {
+  d <- data.frame(Level = c("R01", "R03", "R02"), ObsCount = c(15, 14, 1),
+    Estimate = c(.83, -.002, NA), Lower = c(-.10, NA, NA), Upper = c(1.76, NA, NA),
+    Fixed = c(FALSE, TRUE, FALSE))
+  panel <- ggplot2::ggplot_build(.ratingForestPlot(d, c(-1, 2)))$layout$panel_params[[1L]]
+  expect_identical(panel$y$get_labels(), rev(d$Level))
+  # ggplot2 rounds secondary break positions to the nearest 0.001.
+  expect_lt(max(abs(panel$y.sec$break_positions() - panel$y$break_positions())), .00051)
+  expect_identical(panel$y.sec$get_labels(),
+    c("n = 1    \u2014", "n = 14    0.00 (fixed)", "n = 15    +0.83  [-0.10, 1.76]"))
+})

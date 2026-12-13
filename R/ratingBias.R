@@ -65,7 +65,7 @@
 
 .ratingBiasMapPlot <- function(cells, raters, criteria, limit) {
   grid <- expand.grid(LevelA = raters, LevelB = criteria, stringsAsFactors = FALSE)
-  data <- merge(grid, cells[c("LevelA", "LevelB", "BiasSize")], by = c("LevelA", "LevelB"), all.x = TRUE)
+  data <- merge(grid, cells[c("LevelA", "LevelB", "BiasSize", "pAdj")], by = c("LevelA", "LevelB"), all.x = TRUE)
   data$LevelA <- factor(data$LevelA, levels = rev(raters))
   data$LevelB <- factor(data$LevelB, levels = criteria)
   ok <- is.finite(data$BiasSize)
@@ -73,6 +73,8 @@
   data$label <- "\u2014"
   data$label[ok] <- sprintf("%+.2f", data$BiasSize[ok])
   data$label[ok & abs(data$BiasSize) < .005] <- "0.00"
+  mark <- ifelse(!is.finite(data$pAdj), "\u2020", ifelse(data$pAdj < .05, "*", ""))
+  data$label[ok] <- paste0(data$label[ok], mark[ok])
   data$ink <- ifelse(ok & abs(data$BiasSize) > .64 * limit, "white", "#172F40")
   angle <- if (max(nchar(criteria, type = "width")) > 13L || length(criteria) > 5L) 40 else 0
   ggplot2::ggplot(data, ggplot2::aes(x = .data$LevelB, y = .data$LevelA)) +
@@ -83,17 +85,18 @@
       low = "#440154", mid = "#F8F9F5", high = "#006961", limits = c(-limit, limit), na.value = "#DBE0E4") +
     ggplot2::scale_x_discrete(position = "top", expand = c(0, 0)) +
     ggplot2::scale_y_discrete(expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::labs(x = NULL, y = NULL,
+      caption = gettext("* Holm-adjusted p < .05     \u2020 Test unavailable     \u2014 No estimate")) +
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text = ggplot2::element_text(colour = "#172F40"),
       axis.text.x = ggplot2::element_text(angle = angle, hjust = if (angle) 0 else .5),
-      legend.position = "bottom", legend.title = ggplot2::element_text(size = 10),
+      legend.position = "bottom", legend.title = ggplot2::element_text(size = 10, margin = ggplot2::margin(r = 38)),
       plot.margin = ggplot2::margin(12, 14, 6, 10))
 }
 
 .ratingBiasHeatmap <- function(cells, deps) {
   out <- createJaspContainer(title = gettext("Heatmap of extra severity"), dependencies = deps, position = 25)
-  out[["guide"]] <- createJaspHtml(position = 1, text = gettext("Teal (+) means stricter than expected. Purple (-) means more lenient. A dash marks a missing estimate. Check the cell table for uncertainty and adjusted totals."))
+  out[["guide"]] <- createJaspHtml(position = 1, text = gettext("Teal (+) means stricter than expected. Purple (-) means more lenient. Colour shows the size of the effect. The asterisk refers to the cell test, not a difference between raters."))
   # Keep one zero-centred colour scale across all pages, including sparse designs.
   limit <- max(c(.01, abs(cells$BiasSize[is.finite(cells$BiasSize)])))
   raters <- unique(cells$LevelA)

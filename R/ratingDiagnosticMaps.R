@@ -31,7 +31,8 @@
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(.12, .23), add = .03)) +
     ggplot2::labs(x = x, y = y) +
     ggplot2::theme_minimal(base_size = 12) +
-    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank())
+    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank(),
+                   legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 36)))
   if (length(unique(rows$Ratings)) > 1L) {
     ticks <- sort(unique(rows$Ratings))
     if (length(ticks) > 5L) ticks <- ticks[round(seq(1, length(ticks), length.out = 5L))]
@@ -126,6 +127,7 @@
     ggplot2::labs(x = if (rater) gettext("Rater") else gettext("Criterion"), y = gettext("Person")) +
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(legend.position = "bottom", panel.grid = ggplot2::element_blank(),
+      legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 20)),
       axis.text.x = ggplot2::element_text(angle = if (max(nchar(as.character(grid$Level))) > 10L) 45 else 0,
         hjust = if (max(nchar(as.character(grid$Level))) > 10L) 1 else .5))
 }

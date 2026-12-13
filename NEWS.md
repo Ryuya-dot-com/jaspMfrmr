@@ -2,6 +2,10 @@
 
 ## Submission candidate
 
+* The severity plot lists rating counts, estimates and individual intervals beside each rater. The heatmap distinguishes Holm-adjusted cell tests, unavailable tests and missing estimates.
+* The Wright map states the direction of the scale. Category curves highlight the most probable score. D-study plots identify different allocations with the same number of readings per person.
+* The Japanese interface and help use consistent terms for estimation, interpretation and scoring design. All 15 plots in the Japanese gallery link to examples that recalculate in the current JASP language.
+
 * The module uses mfrmr 0.4.3. Reopen a copy of a 0.1.0 analysis to review the updated results and software citations before saving it.
 * Both R functions retain the positional arguments and defaults of the catalog release 0.1.0. In ratingScale(), the fourth argument is commonPlan. Users of interim builds should name options such as categoryUse explicitly. Regenerating them checks the public signatures and preserves the complete R help for both analyses.
 

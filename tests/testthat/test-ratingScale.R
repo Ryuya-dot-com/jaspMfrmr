@@ -56,6 +56,7 @@ test_that("Wright map translations keep the original facet names, ratings and po
   expect_identical(axis$breaks, en$scales$get_scales("x")$breaks)
   expect_true(all(c("Step offsets", "Fair average", "ステップの\n相対位置", "調整後\n平均評点") %in% axis$labels))
   expect_identical(ja$labels$y, "ロジット")
+  expect_match(ja$labels$subtitle, "上方")
   expect_match(ja$labels$x, "受験者数（N = 6、階級幅")
   a <- ggplot2::ggplot_build(en)$data
   b <- ggplot2::ggplot_build(ja)$data
@@ -68,6 +69,10 @@ test_that("Wright map translations keep the original facet names, ratings and po
   expect_true("Criterion" %in% axis$labels)
   curves <- .ratingScalePlot(f, "category_curves")
   expect_identical(curves$labels$y, "カテゴリーの選択確率")
+  expect_match(curves$labels$subtitle, "太線")
+  key <- curves$guides$guides$colour$params$override.aes
+  expect_length(key$shape, nlevels(curves$data$Category))
+  expect_length(key$linetype, nlevels(curves$data$Category))
   expect_true(all(vapply(c("colour", "linetype", "shape"), function(aes)
     identical(curves$scales$get_scales(aes)$name, "カテゴリー"), logical(1))))
 })

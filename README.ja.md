@@ -25,6 +25,6 @@
 
 | [ライトマップ](gallery/README.ja.md#ライトマップ) | [カテゴリー確率曲線](gallery/README.ja.md#カテゴリー確率曲線) | [採点計画の比較](gallery/README.ja.md#採点計画の比較) |
 | :---: | :---: | :---: |
-| [![受験者6人と評価者3人を同じ尺度に配置。Rater 列では R01 が最も高い。](gallery/wright-map.png)](gallery/README.ja.md#ライトマップ) | [![1～4点の確率曲線。中央付近で2点と3点の確率が高くなる。](gallery/category-curves.png)](gallery/README.ja.md#カテゴリー確率曲線) | [![A案とB案で G 係数は同じ。Φ 係数はA案のほうが高い。](gallery/d-study.png)](gallery/README.ja.md#採点計画の比較) |
+| [![受験者6人と評価者3人を同じ尺度に配置。Rater 列では R01 が最も高い。](gallery/wright-map-ja.png)](gallery/README.ja.md#ライトマップ) | [![1～4点の確率曲線。中央付近で2点と3点の確率が高くなる。](gallery/category-curves-ja.png)](gallery/README.ja.md#カテゴリー確率曲線) | [![A案とB案で G 係数は同じ。Φ 係数はA案のほうが高い。](gallery/d-study-ja.png)](gallery/README.ja.md#採点計画の比較) |
 
 [自分の採点票を使う](guide/analysis.ja.md) · [採点計画を比較する](guide/analysis.ja.md#採点計画を比較する) · [開発者向けの手順](guide/setup.ja.md#ソースから導入する)

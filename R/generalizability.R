@@ -167,6 +167,11 @@
   }
   unavailable <- c(if (!any(is.finite(projection$G))) paste(metrics[1], paste(gettext(unique(projection$GStatus)), collapse = ", ")),
                    if (!any(is.finite(projection$Phi))) paste(metrics[2], paste(gettext(unique(projection$PhiStatus)), collapse = ", ")))
+  readings <- plans$Task * plans$Rater
+  subtitle <- if (varyRaters) gettextf("Tasks per person: %d", tasks)
+  if (nrow(plans) == 2L && readings[1] == readings[2] && plans$Task[1] != plans$Task[2])
+    subtitle <- gettextf("Readings per person: %1$d     Tasks x raters per task    A: %2$d x %3$d    B: %4$d x %5$d",
+      readings[1], plans$Task[1], plans$Rater[1], plans$Task[2], plans$Rater[2])
   plot +
     ggplot2::geom_point(data = selected, shape = 21, fill = "white", size = 2.6) +
     ggplot2::geom_text(data = selected, ggplot2::aes(label = .data$Plan, vjust = .data$labelVjust), size = 3.6) +
@@ -174,7 +179,7 @@
     ggplot2::scale_x_continuous(breaks = ticks) +
     ggplot2::scale_y_continuous(limits = c(0, 1), expand = ggplot2::expansion(mult = 0.08)) +
     ggplot2::labs(x = if (varyRaters) legend else gettext("Tasks per person"), y = gettext("Projected coefficient"),
-                  subtitle = if (varyRaters) gettextf("Tasks per person: %d", tasks),
+                  subtitle = subtitle,
                   caption = if (length(unavailable)) paste(unavailable, collapse = "\n")) +
     ggplot2::theme_bw() + ggplot2::theme(legend.position = "bottom",
       legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 30)))

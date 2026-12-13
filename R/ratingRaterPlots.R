@@ -23,7 +23,8 @@
     ggplot2::scale_y_continuous(limits = limits) +
     ggplot2::labs(x = columns[[1L]], y = columns[[2L]]) +
     ggplot2::theme_minimal(base_size = 12) +
-    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank())
+    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank(),
+                   legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 36)))
   if (length(unique(rows$Ratings)) > 1L) {
     ticks <- sort(unique(rows$Ratings))
     if (length(ticks) > 5L) ticks <- ticks[round(seq(1, length(ticks), length.out = 5L))]
@@ -89,7 +90,9 @@
     ggplot2::scale_y_discrete(expand = c(0, 0)) +
     ggplot2::labs(x = gettext("Rating category"), y = gettext("Rater")) +
     ggplot2::theme_minimal(base_size = 12) +
-    ggplot2::theme(legend.position = "bottom", panel.grid = ggplot2::element_blank())
+    ggplot2::theme(legend.position = "bottom", panel.grid = ggplot2::element_blank(),
+      legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 42)),
+      plot.margin = ggplot2::margin(6, 6, 6, 19))
 }
 
 .ratingRaterCategories <- function(input, observed, options, deps) {

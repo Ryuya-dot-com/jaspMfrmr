@@ -84,6 +84,7 @@ test_that("D-study lines vary the task count at fixed rater counts and mark both
   plans <- mfrmr::mfrm_d_study(g, grid)
   plans$Plan <- c("A", "B")
   plot <- .gStudyPlanPlot(.gStudyProjections(g, plans, list()), plans, FALSE)
+  expect_match(plot$labels$subtitle, "Readings per person: 2.*A: 1 x 2.*B: 2 x 1")
   expect_s3_class(plot$layers[[1L]]$geom, "GeomLine")
   expect_equal(plot$scales$get_scales("linetype")$guide, "none")
   expect_equal(plot$guides$guides$colour$params$override.aes$linetype, c("solid", "dashed"))
@@ -101,6 +102,7 @@ test_that("D-study lines vary the task count at fixed rater counts and mark both
 
   same <- plans[c(1L, 1L), ]
   same$Plan <- c("A", "B")
+  expect_null(.gStudyPlanPlot(.gStudyProjections(g, same, list()), same, FALSE)$labels$subtitle)
   expect_equal(.gStudyPlanPlot(.gStudyProjections(g, same, list()), same, FALSE)$layers[[2L]]$data$Plan, c("A/B", "A/B"))
 })
 

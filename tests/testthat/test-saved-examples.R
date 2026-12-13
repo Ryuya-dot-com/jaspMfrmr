@@ -196,6 +196,15 @@ test_that("one hundred raters have one severity point each on a common scale", {
     idsOnPage <- rev(unlist(axes$yAxis$settings$labels, use.names = FALSE))
     expect_length(idsOnPage, 25L)
     ids <- c(ids, idsOnPage)
+    index <- match(idsOnPage, names(measures))
+    d <- data.frame(Level = idsOnPage, Estimate = unname(measures[index]), Fixed = FALSE,
+                    ObsCount = vapply(raters[index], "[[", numeric(1), "ObsCount"))
+    d$Lower <- d$Estimate - qnorm(.975) * se[index]
+    d$Upper <- d$Estimate + qnorm(.975) * se[index]
+    panel <- ggplot2::ggplot_build(.ratingForestPlot(d, expected))$layout$panel_params[[1L]]
+    labels <- panel$y.sec$get_labels()[match(idsOnPage, panel$y$get_labels())]
+    values <- t(vapply(strsplit(labels, "[^0-9.-]+"), function(x) as.numeric(x[nzchar(x)]), numeric(4)))
+    expect_equal(unname(values), unname(round(as.matrix(d[c("ObsCount", "Estimate", "Lower", "Upper")]), 2)))
     expect_equal(unlist(axes$xAxis$settings$limits, use.names = FALSE), unname(expected), tolerance = 1e-8)
   }
   expect_identical(sort(ids), sprintf("R%03d", 1:100))
@@ -307,6 +316,7 @@ test_that("a rater difference determined by two anchors has no estimated interva
   expect_false(is.numeric(row$Lower) && is.finite(row$Lower))
   expect_match(x$raterForest$collection$raterForest_guide$text, "Open diamonds")
   expect_match(x$raterForest$collection$raterForest_guide$text, "R01")
+  expect_null(x$raterForest$collection$raterForest_missing)
 })
 
 test_that("the form displays known abilities and conditional panel refits", {

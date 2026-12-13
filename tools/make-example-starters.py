@@ -24,8 +24,9 @@ def write_starter(example, destination):
 
 
 if __name__ == "__main__":
-    examples = Path(__file__).resolve().parents[1] / "inst" / "examples"
-    starters = examples / "start"
-    starters.mkdir(exist_ok=True)
-    for example in sorted(examples.glob("*.jasp")):
-        write_starter(example, starters / example.name)
+    root = Path(__file__).resolve().parents[1]
+    for examples in (root / "inst" / "examples", root / "gallery"):
+        starters = examples / "start"
+        starters.mkdir(exist_ok=True)
+        for example in sorted(examples.glob("*.jasp")):
+            write_starter(example, starters / example.name)

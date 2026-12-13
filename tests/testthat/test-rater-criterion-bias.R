@@ -188,3 +188,12 @@ test_that("Table 13 distinguishes people and ratings across tasks and excludes e
   expect_true(all(vapply(cells$data, function(z) z$PersonCount == 23, TRUE)))
   expect_true(any(grepl("more than one rating", vapply(cells$footnotes, "[[", "", "text"))))
 })
+
+test_that("heatmap symbols use unrounded cell tests and distinguish unavailable results", {
+  cells <- data.frame(LevelA = "R1", LevelB = letters[1:4], BiasSize = c(1, -1, -.001, NA),
+                      pAdj = c(.049999, .05, NA, NA))
+  p <- .ratingBiasMapPlot(cells, "R1", letters[1:5], 1)
+  expect_identical(p$data$label[match(letters[1:5], p$data$LevelB)],
+                   c("+1.00*", "-1.00", "0.00\u2020", "\u2014", "\u2014"))
+  expect_match(p$labels$caption, "Holm")
+})

@@ -34,6 +34,11 @@ test_that("the criterion models calibrate the same ratings from long and wide sh
       expect_equal(as.character(panels$ScaleGroup), "Content")
       # With other facet locations set to zero, adjacent log odds are a * (theta - step).
       probabilities <- curves$data
+      bold <- tail(curves$layers, 1L)[[1L]]$data
+      maxima <- tapply(probabilities$Probability, probabilities$ThetaIdx, max)
+      expect_identical(bold$ScaleGroup, probabilities$ScaleGroup)
+      expect_equal(is.finite(bold$Probability),
+                   probabilities$Probability == unname(as.numeric(maxima[as.character(probabilities$ThetaIdx)])))
       atZero <- probabilities[probabilities$LinearMeasure == 0, ]
       thresholds <- a$steps$Estimate[a$steps$ScaleLevel == "Content"]
       slope <- if (model == "GMFRM") a$slopes$Estimate[a$slopes$Level == "Content"] else 1

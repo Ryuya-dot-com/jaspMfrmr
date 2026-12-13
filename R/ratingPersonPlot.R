@@ -42,7 +42,8 @@
     ggplot2::labs(x = gettext("Rating scale"), y = NULL) +
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(legend.position = "none", panel.grid.minor = ggplot2::element_blank(),
-      axis.text.y = ggplot2::element_text(colour = "#273244"))
+      axis.text.y = ggplot2::element_text(colour = "#273244"),
+      plot.margin = ggplot2::margin(6, 6, 6, 28))
 }
 
 .ratingPersonComparison <- function(fit, scores, options, deps) {

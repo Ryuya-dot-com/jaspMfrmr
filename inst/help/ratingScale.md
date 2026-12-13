@@ -38,6 +38,8 @@ RSM shares category thresholds across criteria. Choose PCM when, for example, th
 
 For a wide sheet, each score column identifies a criterion. For long data, assign the criterion column to **Other facets** and select it under **Criterion for model parameters**. Specify the full rubric range if an endpoint was unobserved. Select a criterion to display its thresholds and curves, or leave the selection blank to show all criteria. The calibration uses the same ratings in either case. Read threshold reversals within a criterion and compare its category curves on the horizontal logit scale relative to its location. If inference is withheld, check the listed reasons and the unused categories for each criterion.
 
+On the category probability curves, bold segments identify the most probable score at each plotted location. Vertical dotted lines mark thresholds where adjacent scores are equally probable. With disordered thresholds, a score may never be the most probable.
+
 ## Which ratings entered the analysis?
 
 Compare **Rating cells** and **Used ratings** in *Scoring sheet*. A zero within the rubric range is a valid rating. A blank is a missing rating and is omitted. Trace omissions to their input rows in *Ratings to review*. An allowed category can have zero observations. If a rubric endpoint was never observed, enter the endpoints under *Specify possible rating range*.
@@ -100,7 +102,9 @@ In JASP 0.99, open a supported figure's menu and choose **Interactive plot** if 
 
 ## Interpreting the Wright map
 
-Select **Wright map** under **Plots**. The bars on the left count persons in each ability interval. Read person, rater, task and criterion locations against the same vertical logit axis. In the step column, each label identifies two adjacent categories. Its point marks the threshold relative to the element location; PCM and GMFRM label each step with its criterion. The fair-average scale on the right gives the expected rating at each ability with the facets at their calibration means.
+Select **Wright map** under **Plots**. Higher positions correspond to greater ability, difficulty or severity.
+
+The bars on the left count persons in each ability interval. Read person, rater, task and criterion locations against the same vertical logit axis. In the step column, each label identifies two adjacent categories. Its point marks the threshold relative to the element location; PCM and GMFRM label each step with its criterion. The fair-average scale on the right gives the expected rating at each ability with the facets at their calibration means.
 
 Open diamonds at the edge of the histogram show distinct fixed abilities. Each person with a finite ability, including each fixed person, contributes once to the bars. The caption counts fixed persons and reports any persons omitted because they have no finite measure. For PCM and GMFRM the fair-average axis uses the criterion mix pooled across ratings. A person scored on a different mix can have a different Fair(M).
 
@@ -110,7 +114,7 @@ Use **Essay or recording ID** for the column that identifies one response within
 
 ## How severe is each rater?
 
-Assign **Rater ID** to display **Plots → Rater severity (forest plot)**. Each point is the rater’s estimate from the facet measures table. Points farther right indicate greater severity. The dashed line marks zero on the calibration scale. Horizontal lines are individual 95% Wald intervals, calculated as the estimate ± 1.96 model SEs. Raters are ordered from most to least severe. Each plot contains up to 25 raters and uses the same horizontal scale. An open diamond identifies a rater fixed at a reference value. Its position is known under the calibration and has no estimated interval.
+Assign **Rater ID** to display **Plots → Rater severity (forest plot)**. Each point is the rater’s estimate from the facet measures table. The right margin gives the rating count (n), estimate and interval limits. Points farther right indicate greater severity. The dashed line marks zero on the calibration scale. Horizontal lines are individual 95% Wald intervals, calculated as the estimate ± 1.96 model SEs. Raters are ordered from most to least severe. Each plot contains up to 25 raters and uses the same horizontal scale. An open diamond identifies a rater fixed at a reference value. Its position is known under the calibration and has no estimated interval.
 
 To estimate a particular difference, use **Advanced panel comparison**. Its interval uses the covariance of the rater estimates. Overlap between two individual intervals does not test their difference.
 
@@ -167,7 +171,7 @@ This comparison needs usable ratings from at least two raters and two criteria. 
 
 Under **Rater-by-criterion bias**, try the JML writing example.
 
-1. Select **Heatmap of extra severity**. On Language, R01 scored more strictly than expected (+1.71 logits) and R02 more leniently (−2.38). Colour shows the size and direction of the estimate. A dash means no estimate is available.
+1. Select **Heatmap of extra severity**. On Language, R01 scored more strictly than expected (+1.71 logits) and R02 more leniently (−2.38). Colour shows the size and direction of the estimate. An asterisk marks a Holm-adjusted cell p value below .05 before rounding. A dagger (†) marks an estimate without a test. A dash means no estimate is available. Use Table 14 for pairwise differences.
 2. Select **Compare extra severity (FACETS Table 14) → Raters within each criterion**. For Language, R01 minus R02 is **+4.10 logits**. The unadjusted p is .037. After Holm adjustment across the nine comparisons, p is .329. The difference merits a closer look, but the evidence for a systematic difference is limited.
 3. Select **Inspect ratings for one combination** and choose **R01** and **Language**. Use the input row and essay ID to find the five ratings. Compare each score with its expected value before the local adjustment.
 

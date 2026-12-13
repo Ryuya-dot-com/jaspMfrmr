@@ -113,12 +113,26 @@
       scale <- p$scales$get_scales(key)
       scale$name <- gettext("Category")
     }
-    return(p + ggplot2::labs(x = gettext("Latent Measure Relative to Element Location (Logits)"),
-                             y = gettext("Category Response Probability")))
+    # Desktop separates linetype from colour unless all symbols share one key.
+    categories <- levels(droplevels(p$data$Category))
+    symbols <- lapply(c("shape", "linetype"), function(aes)
+      unname(p$scales$get_scales(aes)$palette(length(categories))[categories]))
+    names(symbols) <- c("shape", "linetype")
+    peak <- stats::ave(p$data$Probability, p$data$ScaleGroup, p$data$ThetaIdx, FUN = max)
+    modal <- p$data
+    modal$Probability[modal$Probability < peak] <- NA_real_
+    return(p + ggplot2::geom_line(data = modal, linewidth = 1.6, show.legend = FALSE, na.rm = TRUE) +
+      ggplot2::guides(colour = ggplot2::guide_legend(override.aes = symbols),
+                      shape = "none", linetype = "none") +
+      ggplot2::theme(legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 24))) +
+      ggplot2::labs(x = gettext("Latent Measure Relative to Element Location (Logits)"),
+                    y = gettext("Category Response Probability"),
+                    subtitle = gettext("Bold lines show the most probable category. Dotted lines show thresholds.")))
   }
 
   p$labels$x <- .ratingFormatMessage(p$labels$x, c("Person count (N = %s; bin width %s logits)", "Person ability (N = %s)"))
   p$labels$y <- gettext("Logits")
+  p$labels$subtitle <- gettext("Higher positions indicate higher ability, difficulty or severity.")
   axis <- p$scales$get_scales("x")
   facets <- unique(fit$facets$Facet[is.finite(fit$facets$Estimate)])
   stepColumn <- length(facets) + 2L
@@ -161,9 +175,41 @@
   p
 }
 
+.ratingForestLabels <- function(rows) {
+  number <- function(x) sprintf("%.2f", round(x, 2) + 0)
+  value <- number(rows$Estimate)
+  positive <- is.finite(rows$Estimate) & round(rows$Estimate, 2) > 0
+  value[positive] <- paste0("+", value[positive])
+  interval <- is.finite(rows$Lower) & is.finite(rows$Upper)
+  value[interval] <- paste0(value[interval], "  [", number(rows$Lower[interval]), ", ", number(rows$Upper[interval]), "]")
+  value[rows$Fixed] <- paste(value[rows$Fixed], gettext("(fixed)"))
+  value[!is.finite(rows$Estimate)] <- "\u2014"
+  # Discrete secondary axes take labels in factor order, from bottom to top.
+  paste0("n = ", rows$ObsCount, "    ", value)[match(levels(rows$Level), rows$Level)]
+}
+
+.ratingForestPlot <- function(rows, limits) {
+  rows$Level <- factor(rows$Level, levels = rev(rows$Level))
+  ggplot2::ggplot(rows, ggplot2::aes(y = .data$Level)) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55") +
+    ggplot2::geom_segment(ggplot2::aes(x = .data$Lower, xend = .data$Upper, yend = .data$Level), colour = "#21918C", linewidth = .7, na.rm = TRUE) +
+    ggplot2::geom_point(ggplot2::aes(x = .data$Estimate, shape = .data$Fixed), colour = "#443983", fill = "white", size = 2.5, na.rm = TRUE) +
+    ggplot2::scale_shape_manual(values = c("FALSE" = 16, "TRUE" = 23), guide = "none") +
+    ggplot2::scale_x_continuous(limits = limits) +
+    ggplot2::scale_y_discrete(drop = FALSE, sec.axis = ggplot2::dup_axis(
+      name = NULL, labels = .ratingForestLabels(rows))) +
+    ggplot2::labs(x = gettext("Lenient  \u2190  Rater severity (logits)  \u2192  Strict"), y = NULL) +
+    ggplot2::theme_bw() +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(colour = "#172F40", size = 10),
+                   axis.text.y.right = ggplot2::element_text(hjust = 0),
+                   axis.ticks.y.right = ggplot2::element_blank(),
+                   panel.grid.major.y = ggplot2::element_line(colour = "grey94"),
+                   panel.grid.minor = ggplot2::element_blank())
+}
+
 .ratingForest <- function(fit, rater, deps) {
   out <- createJaspContainer(title = gettext("Rater severity (forest plot)"), dependencies = deps, position = 5)
-  data <- fit$facets[fit$facets$Facet == rater, c("Level", "Estimate", "ModelSE"), drop = FALSE]
+  data <- fit$facets[fit$facets$Facet == rater, c("Level", "Estimate", "ModelSE", "ObsCount"), drop = FALSE]
   reason <- if (fit$connectivity$n_subsets > 1L)
     gettext("The rating design contains disconnected groups. A common severity plot is unavailable.")
   else if (nrow(data) < 2L)
@@ -186,34 +232,23 @@
   data$Upper <- data$Estimate + margin
   limits <- range(c(0, data$Estimate, data$Lower, data$Upper), finite = TRUE)
   if (diff(limits) == 0) limits <- limits + c(-.5, .5)
-  guide <- gettextf("Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95%% Wald interval using the model SE.")
+  guide <- gettextf("Points show severity, lines show individual 95%% Wald intervals and n counts ratings. The dashed line marks the scale origin. Use a contrast to compare raters.")
   if (length(fixed))
     guide <- paste(guide, gettextf("Open diamonds mark raters fixed at a reference value. Their locations have no estimated interval: %s.",
       htmltools::htmlEscape(paste(fixed, collapse = ", "))))
   out[["guide"]] <- createJaspHtml(position = 1, text = guide)
-  if (any(!is.finite(data$Estimate) | !is.finite(margin)))
+  if (any(!is.finite(data$Estimate) | (!data$Fixed & !is.finite(margin))))
     out[["missing"]] <- createJaspHtml(position = 2, text = gettext("A label without a point has no finite estimate. A point without a line has no positive finite model SE."))
 
   pageSize <- 25L
   for (first in seq.int(1L, nrow(data), by = pageSize)) {
     last <- min(first + pageSize - 1L, nrow(data))
     rows <- data[first:last, , drop = FALSE]
-    rows$Level <- factor(rows$Level, levels = rev(rows$Level))
     title <- if (nrow(data) > pageSize) gettextf("Raters %1$d\u2013%2$d of %3$d", first, last, nrow(data))
              else gettext("Severity estimates")
-    figure <- createJaspPlot(title = title, width = 610, height = max(200, 95 + 22 * nrow(rows)),
+    figure <- createJaspPlot(title = title, width = 680, height = max(200, 95 + 22 * nrow(rows)),
                              position = 3L + first)
-    figure$plotObject <- ggplot2::ggplot(rows, ggplot2::aes(y = .data$Level)) +
-      ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55") +
-      ggplot2::geom_segment(ggplot2::aes(x = .data$Lower, xend = .data$Upper, yend = .data$Level), colour = "#21918C", linewidth = .7, na.rm = TRUE) +
-      ggplot2::geom_point(ggplot2::aes(x = .data$Estimate, shape = .data$Fixed), colour = "#443983", fill = "white", size = 2.5, na.rm = TRUE) +
-      ggplot2::scale_shape_manual(values = c("FALSE" = 16, "TRUE" = 23), guide = "none") +
-      ggplot2::scale_x_continuous(limits = limits) +
-      ggplot2::scale_y_discrete(drop = FALSE) +
-      ggplot2::labs(x = gettext("Rater severity (logits)"), y = NULL) +
-      ggplot2::theme_bw() +
-      ggplot2::theme(panel.grid.major.y = ggplot2::element_blank(),
-                     panel.grid.minor = ggplot2::element_blank())
+    figure$plotObject <- .ratingForestPlot(rows, limits)
     out[[paste0("plot", first)]] <- figure
   }
   out

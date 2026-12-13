@@ -60,16 +60,20 @@
   data$value <- data[[key]]
   data$value[!is.finite(data$value)] <- NA_real_
   at <- data[data$reference, ]
+  patterns <- c("solid", "dashed")[seq_len(nrow(at))]
   ggplot2::ggplot(data, ggplot2::aes(x = .data$Theta, y = .data$value, colour = .data$plan)) +
     ggplot2::geom_vline(xintercept = at$Theta[1L], colour = "grey45", linetype = "dotted") +
     ggplot2::geom_line(ggplot2::aes(linetype = .data$plan), linewidth = .9, na.rm = TRUE) +
     ggplot2::geom_point(data = at, size = 3, na.rm = TRUE) +
     ggplot2::scale_colour_viridis_d(begin = .1, end = .64) +
+    ggplot2::scale_linetype_manual(values = patterns, guide = "none") +
+    ggplot2::guides(colour = ggplot2::guide_legend(override.aes = list(linetype = patterns))) +
     ggplot2::scale_y_continuous(limits = c(0, NA)) +
     ggplot2::labs(x = gettext("Ability (logits)"), y = label,
-      colour = gettext("Plan"), linetype = gettext("Plan")) +
+      colour = gettext("Plan")) +
     ggplot2::theme_minimal(base_size = 12) +
-    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank())
+    ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank(),
+                   legend.title = ggplot2::element_text(margin = ggplot2::margin(r = 16)))
 }
 
 .ratingPrecision <- function(fit, options, deps) {

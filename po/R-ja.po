@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: jaspMfrmr 0.1.0\n"
-"PO-Revision-Date: 2026-12-10 00:00+0900\n"
+"Project-Id-Version: jaspMfrmr 0.2.0\n"
+"PO-Revision-Date: 2026-12-14 06:16+0900\n"
 "Language-Team: Japanese\n"
 "Last-Translator: jaspMfrmr contributors\n"
 "Language: ja\n"
@@ -206,13 +206,13 @@ msgid "Fair(M) is the model-expected rating at the mean facet locations on the o
 msgstr "Fair(M) は各ファセットを平均位置に置いた場合のモデル上の期待評点で、元の評点単位で示します。"
 
 msgid "Assign the rater column to Rater ID to compare raters or panels."
-msgstr "評価者やパネルを比較するには、評価者の列を評価者 ID に割り当ててください。"
+msgstr "評価者や採点班を比較するには、評価者の列を評価者 ID に割り当ててください。"
 
 msgid "Select at least one rater on each side."
 msgstr "左右に少なくとも1人ずつ評価者を選んでください。"
 
 msgid "Each rater can appear only once and on only one side."
-msgstr "各評価者は片側のパネルに1回だけ指定できます。"
+msgstr "同じ評価者は、いずれか一方の採点班に1回だけ指定できます。"
 
 #, c-format
 msgid "No calibrated rating for: %s."
@@ -225,10 +225,10 @@ msgid "Comparison status"
 msgstr "比較の状態"
 
 msgid "Panel A"
-msgstr "パネル A"
+msgstr "採点班 A"
 
 msgid "Panel B"
-msgstr "パネル B"
+msgstr "採点班 B"
 
 msgid "A minus B (logits)"
 msgstr "A − B（ロジット）"
@@ -919,7 +919,7 @@ msgid "Cell note"
 msgstr "注記"
 
 msgid "Each row compares one rater on one criterion with the additive model. A negative observed minus expected difference means a lower rating than expected, in rubric points. Positive extra severity means stricter scoring, in logits."
-msgstr "各行は評価者1人・観点1つの組合せです。「観測平均 − 期待平均」が負なら、評点は主効果モデルの予想を下回っています（点）。「追加的な厳しさ」は正が厳しい方向、負が甘い方向です（ロジット）。"
+msgstr "各行は評価者1人・観点1つの組合せです。「観測平均 − 期待平均」が負なら、評点は主効果モデルの予想を下回っています（点）。「追加的な厳しさ」は正が厳しい方向、負が緩い方向です（ロジット）。"
 
 msgid "Distinct person IDs"
 msgstr "受験者 ID 数"
@@ -961,8 +961,8 @@ msgid "No finite rater severity estimates are available."
 msgstr "有限の評価者測度を推定できません。"
 
 #, c-format
-msgid "Higher logits indicate greater severity. The dashed line marks zero on the calibration scale. Each interval is an individual 95%% Wald interval using the model SE."
-msgstr "ロジットが大きいほど厳しい評価者です。破線は較正尺度の原点です。横線はモデル標準誤差から求めた評価者ごとの95%% Wald区間です。"
+msgid "Points show severity, lines show individual 95%% Wald intervals and n counts ratings. The dashed line marks the scale origin. Use a contrast to compare raters."
+msgstr "点は厳しさの推定値、横線は個別の95%% Wald区間、n は評定数、破線は尺度の原点を示します。評価者間の差は対比で検討します。"
 
 msgid "A label without a point has no finite estimate. A point without a line has no positive finite model SE."
 msgstr "点がない評価者は有限の測度が得られていません。横線がない評価者は正の有限なモデル標準誤差が得られていません。"
@@ -1302,8 +1302,8 @@ msgstr "期待評点は、この組の追加的な厳しさを反映する前の
 msgid "Heatmap of extra severity"
 msgstr "追加的な厳しさのヒートマップ"
 
-msgid "Teal (+) means stricter than expected. Purple (-) means more lenient. A dash marks a missing estimate. Check the cell table for uncertainty and adjusted totals."
-msgstr "青緑（＋）は予想より厳しく、紫（−）は予想より甘く採点した組です。ダッシュは推定値がない組を示します。推定の不確かさや合計点の補正は表13で確認してください。"
+msgid "Teal (+) means stricter than expected. Purple (-) means more lenient. Colour shows the size of the effect. The asterisk refers to the cell test, not a difference between raters."
+msgstr "青緑（＋）は予測より厳しく、紫（−）は予測より緩い採点を示します。濃淡は効果の大きさを、＊は各組の追加的な厳しさに対する検定結果を表します。評価者間の差を検討する場合は「観点ごとに評価者を比較」を選択します。"
 
 msgid "Raters %1$d–%2$d, criteria %3$d–%4$d"
 msgstr "評価者 %1$d～%2$d、観点 %3$d～%4$d"
@@ -1648,3 +1648,22 @@ msgstr "全観点とIDがそろった採点機会は%1$d件、欠測による除
 #, c-format
 msgid "Distinct raters per person in plan A: %1$d. In plan B: %2$d. Phi is not a probability of passing."
 msgstr "受験者あたりの実人数は計画Aで%1$d人、計画Bで%2$d人です。Φは合格確率を表しません。"
+
+msgid "Lenient  ←  Rater severity (logits)  →  Strict"
+msgstr "緩い  ←  評価者の厳しさ（ロジット）  →  厳しい"
+
+msgid "(fixed)"
+msgstr "（固定）"
+
+msgid "Higher positions indicate higher ability, difficulty or severity."
+msgstr "上方ほど能力・難度が高く、採点が厳しいことを示します。"
+
+msgid "Bold lines show the most probable category. Dotted lines show thresholds."
+msgstr "太線は最も確率の高いカテゴリー、縦の点線は閾値を示します。"
+
+msgid "* Holm-adjusted p < .05     † Test unavailable     — No estimate"
+msgstr "* Holm補正後の p < .05　　† 検定不能　　— 推定値なし"
+
+#, c-format
+msgid "Readings per person: %1$d     Tasks x raters per task    A: %2$d x %3$d    B: %4$d x %5$d"
+msgstr "受験者1人あたりの採点回数はともに%1$d回　　A：%2$d課題 × %3$d人　　B：%4$d課題 × %5$d人"

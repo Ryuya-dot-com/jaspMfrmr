@@ -245,9 +245,8 @@ test_that("the variance legend describes interactions and residuals in replicate
 test_that("requested plots explain zero variance in both form languages", {
   d <- read.csv(rubricExample("rubric-planning.csv"))
   d[c("Content", "Organization", "Language")] <- 0
-  withr::defer(jaspTools::setPkgOption("language", "en"))
   for (lang in c("en", "ja")) {
-    jaspTools::setPkgOption("language", lang)
+    localAnalysisLanguage(lang)
     r <- jaspTools::runAnalysisSyntax(jaspMfrmr::generalizability(data = d, person = ~Person,
       rater = ~Rater, task = ~Task, criteria = ~Content + Organization + Language,
       planPlot = TRUE, variancePlot = TRUE), quiet = TRUE, view = FALSE)$results

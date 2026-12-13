@@ -340,8 +340,7 @@ test_that("the form displays known abilities and conditional panel refits", {
 })
 
 test_that("the benchmark table identifies the reference calibration in Japanese", {
-  jaspTools::setPkgOption("language", "ja")
-  withr::defer(jaspTools::setPkgOption("language", "en"))
+  localAnalysisLanguage("ja")
   x <- replayExample("benchmark-abilities.jasp")
   expect_equal(x$benchmarkSensitivity$title, "固定した能力値を1件ずつ解除したときの班間差")
   expect_equal(x$sharedPerformances$title, "複数の評価者が採点した答案・録音")
@@ -352,8 +351,7 @@ test_that("the benchmark table identifies the reference calibration in Japanese"
 })
 
 test_that("Japanese result tables and the variance plot translate generated labels", {
-  jaspTools::setPkgOption("language", "ja")
-  withr::defer(jaspTools::setPkgOption("language", "en"))
+  localAnalysisLanguage("ja")
   g <- replayExample("start/rubric-planning.jasp")
   expect_identical(g$components$title, "G研究の分散成分")
   expect_identical(g$plans$title, "D研究の採点計画")
@@ -394,8 +392,7 @@ test_that("starters preserve each example's data and settings and calculate on o
 })
 
 test_that("Japanese residual PCA plots translate axis titles and the generated criterion", {
-  jaspTools::setPkgOption("language", "ja")
-  withr::defer(jaspTools::setPkgOption("language", "en"))
+  localAnalysisLanguage("ja")
   r <- replayExample("start/rubric-residual-pca.jasp")
   expect_setequal(vapply(r$pcaSummary$data, "[[", "", "group"),
     c("Rater", "Task", "観点", "採点条件の組合せ別"))

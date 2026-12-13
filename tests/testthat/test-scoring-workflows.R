@@ -106,10 +106,8 @@ test_that("all-missing and invalid scores lead to actionable results in each lan
   expect_null(audit$wrightMap)
   expect_false(audit$inputDetails$initCollapsed)
 
-  on.exit(jaspTools::setPkgOption("language", "en"))
   for (language in c("en", "ja")) {
-    localMessageLanguage(language)
-    jaspTools::setPkgOption("language", language)
+    localAnalysisLanguage(language)
     fit <- writingResult(w, wrightMap = TRUE)
     expect_true(fit$error)
     expect_match(fit$errorMessage, if (language == "en") "No complete finite rating rows" else "使用できる評定がありません")

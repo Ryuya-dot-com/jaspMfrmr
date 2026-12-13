@@ -622,15 +622,15 @@
     },
     "later": {
       "Package": "later",
-      "Version": "1.4.6",
+      "Version": "1.4.8",
       "Source": "Repository",
-      "Repository": "RSPM",
+      "Repository": "CRAN",
       "Requirements": [
         "R",
         "Rcpp",
         "rlang"
       ],
-      "Hash": "a651844fe479e1cc9c2355f74a722ae6"
+      "Hash": "824c180e69b9be79ab96a985e233c470"
     },
     "lattice": {
       "Package": "lattice",
@@ -706,6 +706,9 @@
       "RemoteType": "url",
       "RemoteUrl": "https://ryuya-dot-com.r-universe.dev/src/contrib/sha256-2dc3b49d7c0ad117e0a933e6d0e2a27253059378d344bd89011a5bcb71d88e04",
       "JASP_LOCK": true,
+      "Depends": "R (>= 4.1)",
+      "Imports": "digest, dplyr, generics, ggplot2 (>= 3.5.0), grDevices, graphics, grid, lpSolve, Matrix, methods, rlang, stats, tibble, tidyr, tools, utils",
+      "LinkingTo": "cpp11 (>= 0.5.4)",
       "Requirements": [
         "Matrix",
         "R",

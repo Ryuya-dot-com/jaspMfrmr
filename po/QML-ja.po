@@ -727,3 +727,15 @@ msgstr "評点比較のページ"
 msgctxt "Generalizability|"
 msgid "Check the roster. If each task uses a separate pool, select nested even when rater numbers repeat."
 msgstr "名簿を確認してください。同じ番号でも課題ごとに別の人が担当する場合は、入れ子を選びます。"
+
+msgctxt "RatingScale|"
+msgid "Open the rating rows and rater overlap below the summary. Rows requiring review appear first."
+msgstr "概要の下に「評定の明細と評価者間の重なり」を展開します。確認が必要な評定があれば先頭に表示します。"
+
+msgctxt "RatingScale|"
+msgid "Expand Facet measures, separation and thresholds for facet fit, or Person score details for person fit."
+msgstr "評価者・課題の適合度は「ファセットの測度・分離指標・閾値」、受験者の適合度は「受験者別得点の詳細」に表示します。"
+
+msgctxt "Generalizability|"
+msgid "Include the variance plot in the G-study section below the plan comparison."
+msgstr "採点計画の比較に続く「G研究の詳細」に分散成分の図を追加します。"

@@ -2,6 +2,9 @@
 
 ## Submission candidate
 
+* The scoring sheet, model status and requested comparisons precede the default maps. D-study plans precede the weights and G-study estimates. Expand the relevant heading to inspect individual scores, rating rows, model diagnostics or variance components.
+* For code that inspects the JASP results tree, rating rows and overlap now belong to `inputDetails`, facet tables to `modelDetails` and observed G-study results to `gDetails`. The R function arguments and scoring calculations are unchanged.
+
 * The severity plot lists rating counts, estimates and individual intervals beside each rater. The heatmap distinguishes Holm-adjusted cell tests, unavailable tests and missing estimates.
 * The Wright map states the direction of the scale. Category curves highlight the most probable score. D-study plots identify different allocations with the same number of readings per person.
 * The Japanese interface and help use consistent terms for estimation, interpretation and scoring design. All 15 plots in the Japanese gallery link to examples that recalculate in the current JASP language.

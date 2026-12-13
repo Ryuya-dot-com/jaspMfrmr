@@ -148,7 +148,7 @@ Content and Language lie on opposite sides of zero. Revisit essays where the two
 
 Differences between people account for **45.9%** of the composite score variance in this study. Raters account for **20.4%** and tasks for **7.8%**. The remaining rows show interactions and residual variation. The D-study uses these estimates to compare scoring plans.
 
-**Plots → G-study variance components** · [Scoring plan example (.jasp)](../inst/examples/rubric-planning.jasp)
+Select **Plots → G-study variance components** and expand **G-study: observed assignment and variance components**. · [Scoring plan example (.jasp)](../inst/examples/rubric-planning.jasp)
 
 ## D-study plan comparison
 

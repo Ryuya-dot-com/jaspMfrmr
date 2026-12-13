@@ -51,8 +51,8 @@
   points <- .ratingPersonPoints(scores, options$scorePerson)
   if (is.null(points))
     return(createJaspHtml(title = title, text = gettext("Select a person listed in Person fair averages."),
-      dependencies = deps, position = 13))
-  out <- createJaspContainer(title = title, dependencies = deps, position = 13)
+      dependencies = deps, position = 11))
+  out <- createJaspContainer(title = title, dependencies = deps, position = 11)
   note <- if (!isTRUE(options$commonPlan)) {
     gettext("Select a common rating plan to add the expected rating under the same conditions for everyone.")
   } else if (!"Estimate" %in% names(scores)) {

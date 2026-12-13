@@ -214,7 +214,7 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
   g <- b$fit
   if (is.null(jaspResults[["weights"]])) {
     table <- .ratingScaleTable(gettext("Fixed criterion composite"), b$weights,
-      c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 1)
+      c(criterion = gettext("Criterion"), weight = gettext("Score weight")), deps, 3)
     total <- sum(b$weights$weight)
     table$addFootnote(gettextf("Sum of criterion weights: %s. Weights are applied as entered. SEM uses the same units as the composite score.", format(total, digits = 12, trim = TRUE)))
     if (!isTRUE(all.equal(total, 1, tolerance = 1e-12)))
@@ -240,17 +240,32 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
   }
   if (isTRUE(options$showRScript) && is.null(jaspResults[["modelScript"]]))
     .showModelScript(jaspResults, .gStudyScript(b$weights, options, decodeColNames), plans)
-  if (is.null(jaspResults[["components"]])) {
+  if (is.null(jaspResults[["gDetails"]])) {
+    details <- createJaspContainer(title = gettext("G-study: observed assignment and variance components"),
+      dependencies = c(deps, "variancePlot"), position = 12,
+      initCollapsed = any(is.finite(g$variance_components$PercentVariance)))
     components <- g$variance_components
     components$Component <- .gStudyComponentLabels(components$Component)
     table <- .ratingScaleTable(gettext("G-study variance components"), components,
       c(Component = gettext("Component"), RawEstimate = gettext("Raw variance"), Estimate = gettext("Variance used"),
         PercentVariance = gettextf("Variance (%%)")), deps, 2)
     table$addFootnote(gettext("Henderson Method 1. Composite components include cross-criterion covariance; negative variance estimates are set to zero for projection."))
-    jaspResults[["components"]] <- table
-    jaspResults[["observed"]] <- .ratingScaleTable(gettext("Observed assignment"), g$g_study_summary,
+    details[["components"]] <- table
+    details[["observed"]] <- .ratingScaleTable(gettext("Observed assignment"), g$g_study_summary,
       c(G = gettext("G (relative)"), Phi = gettext("Phi (absolute)"), RelSEM = gettext("Relative SEM"),
-        AbsSEM = gettext("Absolute SEM"), GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), deps, 3)
+        AbsSEM = gettext("Absolute SEM"), GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), deps, 1)
+    if (isTRUE(options$variancePlot)) {
+      if (!any(is.finite(components$PercentVariance))) {
+        details[["varianceFigure"]] <- createJaspHtml(title = gettext("Composite variance components"),
+          text = gettext("Variance percentages are unavailable because the total variance is zero or nonfinite."),
+          position = 3)
+      } else {
+        fig <- createJaspPlot(title = gettext("Composite variance components"), width = 610, height = 420, position = 3)
+        details[["varianceFigure"]] <- fig
+        fig$plotObject <- .gStudyVariancePlot(g)
+      }
+    }
+    jaspResults[["gDetails"]] <- details
   }
   custom <- isTRUE(options$customProjection)
   rangeOptions <- c("customProjection", if (custom) c("taskFrom", "taskTo", "taskBy", "raterFrom", "raterTo", "raterBy"))
@@ -269,12 +284,14 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
         G = gettext("G (relative)"), Phi = gettext("Phi (absolute)"),
         TotalRatingsPerPerson = gettext("Readings/person"), Ratings = gettext("Criterion ratings/person"),
         RelSEM = gettext("Relative SEM"), AbsSEM = gettext("Absolute SEM"),
-        GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), plans, 4)
+        GStatus = gettext("G status"), PhiStatus = gettext("Phi status")), plans, 2)
       people <- if (nested) d$Rater * d$Task else d$Rater
       table$addFootnote(gettextf("Distinct raters per person in plan A: %1$d. In plan B: %2$d. Phi is not a probability of passing.", people[1L], people[2L]))
       table$addFootnote(if (nested) gettext("Each task has its own rater pool. Rater counts are per task.")
                         else gettext("The same rater pool is crossed with tasks."))
       table$addFootnote(gettext("One reading rates all fixed criteria. G concerns relative standing and Phi concerns absolute scores. Changing the number of tasks changes the amount of task sampling."))
+      if (any(g$variance_components$RawEstimate < 0, na.rm = TRUE))
+        table$addFootnote(gettext("Negative variance estimates were set to zero for projection. The G-study section lists the original estimates."))
       jaspResults[["plans"]] <- table
     }
     if ((needTable || needPlot) && is.null(jaspResults[["projectionWarning"]])) {
@@ -305,17 +322,5 @@ generalizabilityInternal <- function(jaspResults, dataset, options) {
         }
       }
     }
-  }
-  if (isTRUE(options$variancePlot) && is.null(jaspResults[["varianceFigure"]])) {
-    if (!any(is.finite(g$variance_components$PercentVariance))) {
-      jaspResults[["varianceFigure"]] <- createJaspHtml(title = gettext("Composite variance components"),
-        text = gettext("Variance percentages are unavailable because the total variance is zero or nonfinite."),
-        dependencies = c(deps, "variancePlot"), position = 5)
-      return()
-    }
-    fig <- createJaspPlot(title = gettext("Composite variance components"), width = 610, height = 420,
-                          dependencies = c(deps, "variancePlot"), position = 5)
-    jaspResults[["varianceFigure"]] <- fig
-    fig$plotObject <- .gStudyVariancePlot(g)
   }
 }

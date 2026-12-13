@@ -187,33 +187,36 @@
     summary$addFootnote(gettextf("Input rows with repeated ratings: %d. The ratings were retained. Check the original rows in Ratings to review.", audit$repeatRows))
   if (isTRUE(audit$missingWorkRows > 0L))
     summary$addFootnote(gettextf("Input rows with usable ratings but no work ID: %d. Check Ratings to review before comparing the same work.", audit$missingWorkRows))
+  inspect <- isTRUE(options$inspectOnly) || isTRUE(options$showAssignment)
+  if (!inspect && NROW(audit$issues))
+    summary$addFootnote(gettext("Expand Rating rows and rater overlap to locate the original rows requiring review."))
   jaspResults[["scoringSheet"]] <- summary
   if (is.null(audit$preview)) return(invisible(NULL))
-  rows <- createJaspContainer(title = gettext("Input row details"), dependencies = deps,
-                              position = 25, initCollapsed = !isTRUE(options$inspectOnly))
+  rows <- createJaspContainer(title = gettext("Rating rows and rater overlap"), dependencies = deps,
+                              position = if (inspect) 4 else 53, initCollapsed = !inspect)
   rows[["inputPreview"]] <- .ratingScaleTable(gettext("Rating rows (first 12)"), audit$preview,
-                                              audit$columns, deps, 1)
-  jaspResults[["inputDetails"]] <- rows
+                                              audit$columns, deps, 4)
   if (isTRUE(options$overlapMap))
     jaspResults[["overlapMap"]] <- .ratingOverlapMap(audit$overlap, options, deps)
   if (!is.null(audit$overlap)) {
     audit$overlap$performances <- .ratingPerformanceCount(audit$overlap$performances, input$response)
     table <- .ratingScaleTable(gettext("Rater overlap"), audit$overlap, c(first = gettext("Rater A"),
       second = gettext("Rater B"), persons = gettext("Shared persons"),
-      performances = gettext("Shared essays or recordings")), deps, 9)
+      performances = gettext("Shared essays or recordings")), deps, 2)
     table$addFootnote(gettext("A shared essay or recording has the same person ID and essay or recording ID for both raters. Zero means the raters scored different work. A missing ID on either side makes the count unknown."))
-    jaspResults[["raterOverlap"]] <- table
+    rows[["raterOverlap"]] <- table
   }
   if (!is.null(audit$coRated))
-    jaspResults[["sharedPerformances"]] <- .ratingScaleTable(gettext("Essays or recordings scored by multiple raters"),
+    rows[["sharedPerformances"]] <- .ratingScaleTable(gettext("Essays or recordings scored by multiple raters"),
       audit$coRated, c(person = gettext("Person"), performance = gettext("Essay or recording ID"),
-      count = gettext("Number of raters"), raters = gettext("Raters")), deps, 10)
+      count = gettext("Number of raters"), raters = gettext("Raters")), deps, 3)
   if (nrow(audit$issues)) {
     table <- .ratingScaleTable(gettext("Ratings to review"),
-                               audit$issues, audit$columns, deps, 11)
+                               audit$issues, audit$columns, deps, 1)
     table$addFootnote(gettext("Repeated entries for the same essay or recording and the same facet levels are retained. Input row numbers follow the active data order."))
-    jaspResults[["ratingIssues"]] <- table
+    rows[["ratingIssues"]] <- table
   }
+  jaspResults[["inputDetails"]] <- rows
   if (isTRUE(options$inspectOnly) && audit$summary$used > 0) {
     connectivity <- tryCatch(mfrmr::check_mfrm_connectivity(input$data, person = input$person,
       facets = input$facets, score = input$score,

@@ -44,7 +44,13 @@ On the category probability curves, bold segments identify the most probable sco
 
 Compare **Rating cells** and **Used ratings** in *Scoring sheet*. A zero within the rubric range is a valid rating. A blank is a missing rating and is omitted. Trace omissions to their input rows in *Ratings to review*. An allowed category can have zero observations. If a rubric endpoint was never observed, enter the endpoints under *Specify possible rating range*.
 
-The scoring sheet appears first in both layouts. For long data, choose **Show rating rows and rater overlap** to inspect the assignments. Expand **Input row details** to see the first 12 rating rows. **Person score details** shows EAP and posterior SD under MML, or the person measure and model SE under JML, along with person fit. When **Person fair averages** is selected, its table gives rating counts, observed means and Fair(M) for each person.
+Check **Scoring sheet** for included and omitted ratings and **Model summary** for estimation status. Requested panel comparisons and person fair averages appear before the severity plot.
+
+Expand **Rating rows and rater overlap** to find flagged input rows, work scored by more than one rater and the first 12 ratings. For long data, select **Show rating rows and rater overlap**. The section opens automatically when inspecting assignments alone.
+
+Expand **Facet measures, separation and thresholds** for rater and task estimates, standard errors, fit and category thresholds. This section opens automatically for disordered common thresholds and for models with criterion-specific thresholds.
+
+**Person score details** shows EAP and posterior SD under MML, or the person measure and model SE under JML, along with person fit. When **Person fair averages** is selected, its table gives rating counts, observed means and Fair(M) for each person.
 
 The model summary and count tables identify how the endpoints were set. Suppose the rubric is 1–5, all retained ratings are between 1 and 4, and one person received only 4s. With the automatic range, ordinary JML uses 1–4 and marks a freely estimated person with all 4s as an extreme scorer. Their measure is blank. If you specify 1–5, the same person has an interior score. In an unanchored RSM, the unused 5 prevents estimation of the full set of common thresholds. JASP shows the transitions through 4 to 5, with blank estimates and standard errors, and withholds person measures for this calibration.
 

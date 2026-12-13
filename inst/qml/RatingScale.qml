@@ -94,7 +94,13 @@ Form
             ]
         }
     }
-    CheckBox { name: "showAssignment"; label: qsTr("Show rating rows and rater overlap"); visible: ratingFormat.currentValue === "long" }
+    CheckBox
+    {
+        name: "showAssignment"
+        label: qsTr("Show rating rows and rater overlap")
+        visible: !inspectMode.checked
+        info: qsTr("Open the rating rows and rater overlap below the summary. Rows requiring review appear first.")
+    }
     CheckBox
     {
         id: fixedLocations
@@ -228,6 +234,7 @@ Form
             name: "fitStatistic"
             visible: calibrationMethod.currentValue === "MML"
             label: qsTr("Fit statistics in measure tables")
+            info: qsTr("Expand Facet measures, separation and thresholds for facet fit, or Person score details for person fit.")
             values: [
                 { label: qsTr("Posterior-integrated mean squares"), value: "posterior" },
                 { label: qsTr("Plug-in mean squares (Table 7 style)"), value: "plugin" }

@@ -813,8 +813,17 @@ msgstr "不明（答案・録音 ID の指定なし）"
 msgid "Person score details"
 msgstr "受験者別得点の詳細"
 
-msgid "Input row details"
-msgstr "元データの行を確認"
+msgid "Rating rows and rater overlap"
+msgstr "評定の明細と評価者間の重なり"
+
+msgid "Facet measures, separation and thresholds"
+msgstr "ファセットの測度・分離指標・閾値"
+
+msgid "G-study: observed assignment and variance components"
+msgstr "G研究の詳細（実際の採点割当・分散成分）"
+
+msgid "Negative variance estimates were set to zero for projection. The G-study section lists the original estimates."
+msgstr "予測では負の分散推定値を 0 としました。補正前の値は「G研究の詳細」に示します。"
 
 msgid "For raters, higher reliability means their severity differences are easier to distinguish."
 msgstr "評価者の信頼性が高いほど、評価者間の厳しさの差を識別しやすいことを示します。"
@@ -1667,3 +1676,6 @@ msgstr "* Holm補正後の p < .05　　† 検定不能　　— 推定値な�
 #, c-format
 msgid "Readings per person: %1$d     Tasks x raters per task    A: %2$d x %3$d    B: %4$d x %5$d"
 msgstr "受験者1人あたりの採点回数はともに%1$d回　　A：%2$d課題 × %3$d人　　B：%4$d課題 × %5$d人"
+
+msgid "Expand Rating rows and rater overlap to locate the original rows requiring review."
+msgstr "「評定の明細と評価者間の重なり」を展開すると、確認が必要な評定の元の行番号が分かります。"

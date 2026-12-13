@@ -61,11 +61,11 @@
   links <- tryCatch(.ratingPanelLinks(input, options), error = identity)
   if (inherits(links, "error")) {
     jaspResults[["panelLinks"]] <- createJaspHtml(title = title, text = htmltools::htmlEscape(conditionMessage(links)),
-      dependencies = deps, position = 15)
+      dependencies = deps, position = 8)
     return()
   }
   table <- .ratingScaleTable(title, links$rows,
-    c(person = gettext("Person"), work = gettext("Essay or recording ID"), A = gettext("Panel A"), B = gettext("Panel B")), deps, 15)
+    c(person = gettext("Person"), work = gettext("Essay or recording ID"), A = gettext("Panel A"), B = gettext("Panel B")), deps, 8)
   table$addFootnote(gettextf("The number of essays or recordings scored by both panels is %d. Each row identifies one response from one person, scored by at least one rater in each panel. To fix its ability, supply a reference value.", nrow(links$rows)))
   if (links$missingID)
     table$addFootnote(gettext("Some selected ratings are missing an essay or recording ID. The list includes only confirmed matches. The total is unknown."))

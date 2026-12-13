@@ -208,7 +208,7 @@
 }
 
 .ratingForest <- function(fit, rater, deps) {
-  out <- createJaspContainer(title = gettext("Rater severity (forest plot)"), dependencies = deps, position = 5)
+  out <- createJaspContainer(title = gettext("Rater severity (forest plot)"), dependencies = deps, position = 40)
   data <- fit$facets[fit$facets$Facet == rater, c("Level", "Estimate", "ModelSE", "ObsCount"), drop = FALSE]
   reason <- if (fit$connectivity$n_subsets > 1L)
     gettext("The rating design contains disconnected groups. A common severity plot is unavailable.")

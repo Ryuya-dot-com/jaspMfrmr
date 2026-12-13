@@ -109,7 +109,7 @@
   }, error = identity)
   if (inherits(result, "error"))
     return(.ratingScaleTable(title, data.frame(message = conditionMessage(result)),
-      c(message = gettext("Comparison status")), deps, 16))
+      c(message = gettext("Comparison status")), deps, 9))
   result$ReleasedID[is.na(result$ReleasedID)] <- gettext("None (original calibration)")
   cols <- c(ReleasedID = gettext("Released ID"), AnchorTheta = gettext("Reference ability (logits)"),
     RemainingAnchors = gettext("Abilities still fixed"), Estimate = gettext("A minus B (logits)"),
@@ -122,7 +122,7 @@
       paste(vapply(x, .ratingEngineWarning, character(1)), collapse = "\n"), character(1))
     cols <- c(cols, Detail = gettext("Refit details"))
   }
-  table <- .ratingScaleTable(title, result, cols, deps, 16,
+  table <- .ratingScaleTable(title, result, cols, deps, 9,
     intervalTitle = gettextf("95%% Wald interval for A minus B (logits)"))
   table$addFootnote(gettext("Each row releases one ability from the original calibration. Its interval conditions on the remaining reference values."))
   table
@@ -148,7 +148,7 @@
                                           options$panelA, options$panelB), error = identity)
   if (inherits(result, "error")) {
     table <- .ratingScaleTable(title, data.frame(message = conditionMessage(result)),
-                              c(message = gettext("Comparison status")), deps, 14)
+                              c(message = gettext("Comparison status")), deps, 7)
   } else {
     result$SharedResponses <- .ratingPerformanceCount(result$SharedResponses, response)
     result$A <- paste(unlist(options$panelA), collapse = ", ")
@@ -158,7 +158,7 @@
       Upper = gettext("Upper bound"), SharedPersons = gettext("Shared persons"),
       SharedResponses = gettext("Shared essays or recordings"),
       if (identical(fit$method, "JML")) c(JMLInformativeSharedPersons = gettext("Informative shared persons")),
-      Status = gettext("Inference status")), deps, 14,
+      Status = gettext("Inference status")), deps, 7,
       intervalTitle = gettextf("95%% Wald interval for A minus B (logits)"))
     interpretation <- .ratingPanelInterpretation(result)
     if (length(interpretation)) table$addFootnote(interpretation)

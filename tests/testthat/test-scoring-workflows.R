@@ -15,6 +15,8 @@ test_that("changing layout, row order and score origin preserves the fitted quan
   shifted <- jaspTools::runAnalysisSyntax(jaspMfrmr::ratingScale(data = long,
     person = ~Person, rater = ~Rater, responseId = ~EssayID, facets = ~Task + Criterion,
     score = ~Score, raterAgreement = TRUE, showAssignment = TRUE), quiet = TRUE, view = FALSE)$results
+  expect_false(shifted$inputDetails$initCollapsed)
+  expect_true(wide$inputDetails$initCollapsed)
   expect_equal(shifted$scoringSheet$data[[1]]$used, 44)
   expect_equal(shifted$overview$data[[1]]$minimum, 3)
   expect_equal(shifted$overview$data[[1]]$maximum, 6)
@@ -25,8 +27,8 @@ test_that("changing layout, row order and score origin preserves the fitted quan
   expect_equal(changed$PosteriorSD, baseline$PosteriorSD, tolerance = 1e-6)
   expect_equal(changed$FairM, baseline$FairM + 3, tolerance = 1e-6)
   expect_equal(changed$ObsAvg, baseline$ObsAvg + 3)
-  f <- resultRows(wide$facetMeasures)
-  g <- resultRows(shifted$facetMeasures)
+  f <- resultRows(wide$modelDetails$collection$modelDetails_facetMeasures)
+  g <- resultRows(shifted$modelDetails$collection$modelDetails_facetMeasures)
   same <- merge(f, g, by = c("Facet", "Level"))
   expect_equal(nrow(same), nrow(f))
   expect_equal(same$Estimate.x, same$Estimate.y, tolerance = 1e-6)
@@ -52,7 +54,7 @@ test_that("changing direct work links changes agreement and overlap independentl
   k <- known$panelContrast$data[[1]]
   expect_equal(k$SharedResponses, "Unknown (missing essay or recording ID)")
   expect_true(any(grepl("no work ID: 1", vapply(known$scoringSheet$footnotes, "[[", "", "text"))))
-  counts <- lapply(known$raterOverlap$data, "[[", "performances")
+  counts <- lapply(known$inputDetails$collection$inputDetails_raterOverlap$data, "[[", "performances")
   expect_equal(sum(vapply(counts, function(x) identical(x$value, k$SharedResponses), logical(1))), 2L)
   expect_equal(Filter(function(x) identical(x$type, "integer"), counts)[[1]]$value, 1)
   expect_equal(known$agreement$data[[1]]$Pairs, 6)
@@ -90,7 +92,7 @@ test_that("disconnected and repeated assignments withhold unsupported estimates"
   x <- writingResult(rbind(w, w[3, ]), compareRaters = TRUE, panelA = list("R01"),
                      panelB = list("R02"), wrightMap = TRUE)
   expect_true(any(grepl("repeated ratings: 2", vapply(x$scoringSheet$footnotes, "[[", "", "text"))))
-  issues <- resultRows(x$ratingIssues)
+  issues <- resultRows(x$inputDetails$collection$inputDetails_ratingIssues)
   expect_equal(sort(issues$source[issues$status == "Used (repeated cell)"]), rep(c(3, 16), each = 3))
   expect_match(x$panelContrast$data[[1]]$Status, "repeated ratings")
   expect_null(x$wrightMap)
@@ -100,6 +102,8 @@ test_that("all-missing and invalid scores lead to actionable results in each lan
   w <- read.csv(rubricExample("rubric-wide.csv"))
   w[5:7] <- NA_real_
   audit <- writingResult(w, inspectOnly = TRUE, wrightMap = TRUE)
+  expect_false(audit$inputDetails$initCollapsed)
+  expect_null(audit$modelDetails)
   expect_equal(audit$scoringSheet$data[[1]]$omitted, 45)
   expect_equal(audit$scoringSheet$data[[1]]$used, 0)
   expect_null(audit[["error", exact = TRUE]])
@@ -174,7 +178,7 @@ test_that("reused essay IDs across 600 people do not inflate same-work agreement
   expect_equal(c(s$inputRows, s$cells, s$used, s$omitted), c(1500, 4500, 4400, 100))
   expect_equal(c(s$persons, s$performances, s$raters), c(600, 1200, 3))
   expect_equal(nrow(resultRows(x$personDetails$collection$personDetails_personMeasures)), 600)
-  expect_equal(resultRows(x$raterOverlap)$performances, rep(100, 3))
+  expect_equal(resultRows(x$inputDetails$collection$inputDetails_raterOverlap)$performances, rep(100, 3))
   expect_equal(x$agreement$data[[1]]$Pairs, 900)
   expect_equal(x$agreement$data[[1]]$ObservedExact, 1/9)
   expect_equal(sum(resultRows(x$categoryUse)$count), 4400)

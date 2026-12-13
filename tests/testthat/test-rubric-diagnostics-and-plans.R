@@ -37,7 +37,7 @@ test_that("Desktop crossed scoring plans retain weights, uncertainty and rating 
   a <- savedRubricAnalysis("rubric-planning.jasp")
   rows <- function(key) do.call(rbind, lapply(a$results[[key]]$data, as.data.frame))
   expect_equal(rows("weights")$weight, unname(weights))
-  vc <- rows("components")
+  vc <- do.call(rbind, lapply(a$results$gDetails$collection$gDetails_components$data, as.data.frame))
   for (col in names(vc)) expect_equal(vc[[col]], g$variance_components[[col]], tolerance = 1e-6)
   fields <- a$results$plans$schema$fields
   rater <- Filter(function(x) identical(x$name, "Rater"), fields)
@@ -46,7 +46,8 @@ test_that("Desktop crossed scoring plans retain weights, uncertainty and rating 
   ref <- mfrmr::mfrm_d_study(g, grid)
   for (col in intersect(names(ds),names(ref))) expect_equal(ds[[col]], ref[[col]], tolerance = 1e-6)
   expect_equal(ds$Ratings, rep(6,2))
-  for (key in c("varianceFigure","planFigure")) expect_equal(a$results[[key]]$status,"complete")
+  expect_equal(a$results$gDetails$collection$gDetails_varianceFigure$status, "complete")
+  expect_equal(a$results$planFigure$status, "complete")
 })
 
 test_that("nested and incomplete fixed composites retain their scoring occasions", {
@@ -187,7 +188,11 @@ test_that("the speaking trial opens with the same ratings and overlap as its CSV
   opts <- list(layout = "wide", person = "Speaker", rater = "Rater", responseId = "Recording",
                facets = "Task", criteria = names(d)[5:7])
   audit <- .ratingScaleAudit(.ratingScaleInput(d, opts))
-  savedRows <- function(key) do.call(rbind, lapply(a$results[[key]]$data, as.data.frame))
+  savedRows <- function(key) {
+    table <- if (key == "scoringSheet") a$results$scoringSheet else
+      a$results$inputDetails$collection[[paste0("inputDetails_", key)]]
+    do.call(rbind, lapply(table$data, as.data.frame))
+  }
   expect_equal(savedRows("scoringSheet")[names(audit$summary)], audit$summary)
   expect_equal(savedRows("raterOverlap")[names(audit$overlap)], audit$overlap)
   expect_setequal(savedRows("sharedPerformances")$performance, audit$coRated$performance)
@@ -254,6 +259,7 @@ test_that("requested plots explain zero variance in both form languages", {
       planPlot = TRUE, variancePlot = TRUE), quiet = TRUE, view = FALSE)$results
     expect_null(r$error)
     expect_match(r$planFigure$text, if (lang == "en") "Zero total variance" else "全分散が 0")
-    expect_match(r$varianceFigure$text, if (lang == "en") "total variance is zero" else "全分散がゼロ")
+    expect_false(r$gDetails$initCollapsed)
+    expect_match(r$gDetails$collection$gDetails_varianceFigure$text, if (lang == "en") "total variance is zero" else "全分散がゼロ")
   }
 })

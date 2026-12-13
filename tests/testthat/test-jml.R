@@ -16,7 +16,7 @@ test_that("ordinary JML reproduces the FACETS Table 7 measures on the same ratin
   byLevel <- function(row) paste(row$Facet, row$Level)
   personKeys <- vapply(people, function(row) paste("Person", row$Person), "")
   names(people) <- personKeys
-  facets <- x$facetMeasures$data
+  facets <- x$modelDetails$collection$modelDetails_facetMeasures$data
   names(facets) <- vapply(facets, byLevel, "")
   rows <- c(people, facets)
   keys <- paste(ref$Facet, ref$Level)
@@ -46,7 +46,7 @@ test_that("extreme persons count in the scoring sheet and have no finite JML mea
   expect_length(extreme, 2L)
   expect_equal(vapply(extreme, "[[", numeric(1), "ObsCount"), c(16, 16))
   expect_equal(sort(vapply(extreme, "[[", numeric(1), "ObsAvg")), c(1, 5))
-  expect_equal(sum(vapply(Filter(function(row) row$Facet == "Rater", x$facetMeasures$data),
+  expect_equal(sum(vapply(Filter(function(row) row$Facet == "Rater", x$modelDetails$collection$modelDetails_facetMeasures$data),
                           "[[", numeric(1), "ObsCount")), 736)
   expect_true(all(vapply(extreme, function(row) identical(row$Estimate, "") &&
     identical(row$ModelSE, ""), logical(1))))

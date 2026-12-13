@@ -21,7 +21,8 @@ test_that("counts preserve interior gaps and extremes even if model inference is
   held <- run(ratings, "PCM")
   expect_null(held$error)
   expect_equal(held$overview$data[[1]]$readiness, "Review required")
-  expect_null(held$facetMeasures)
+  expect_false(held$modelDetails$initCollapsed)
+  expect_null(held$modelDetails$collection$modelDetails_facetMeasures)
   expect_equal(sum(vapply(held$ratingCounts$collection$ratingCounts_person$data, "[[", numeric(1), "total")), 768)
 })
 
@@ -35,7 +36,7 @@ test_that("JML distinguishes calibration and fit counts for a ceiling criterion"
       ratingMin = 1L, ratingMax = 5L), quiet = TRUE, view = FALSE)$results
     expect_null(gui$error)
     expect_equal(gui$overview$data[[1L]]$ratings, 768)
-    expect_null(gui$facetMeasures)
+    expect_null(gui$modelDetails$collection$modelDetails_facetMeasures)
     vapply(gui$overview$footnotes, "[[", "", "text")
   }
   en <- run()
@@ -106,7 +107,7 @@ test_that("the same ratings use mfrmr's inferred or declared bounds and JML infe
     expect_equal(summary$maximum, fit$rating_max)
     expect_equal(summary$perfect, sum(fit$person$ExtremeFlag == 1L))
     expect_equal(summary$readiness == "Ready", fit$readiness$ready)
-    thresholds <- gui$thresholds$data
+    thresholds <- gui$modelDetails$collection$modelDetails_thresholds$data
     expect_equal(vapply(thresholds, "[[", numeric(1), "ToCategory"), fit$steps$ToCategory)
     rangeNote <- if (specified) "Specified rubric range: 1 to 5. Observed minimum: 1. Observed maximum: 4."
                  else "Range inferred from retained ratings: 1 to 4."
@@ -114,9 +115,10 @@ test_that("the same ratings use mfrmr's inferred or declared bounds and JML infe
       expect_true(any(startsWith(notes(table), rangeNote)))
     if (specified) {
       expect_false(fit$readiness$ready)
+      expect_false(gui$modelDetails$initCollapsed)
       expect_true(all(vapply(thresholds, function(row) identical(row$Estimate, "") &&
                              identical(row$ModelSE, ""), logical(1L))))
-      expect_true(any(grepl("No retained ratings in categories 5.", notes(gui$thresholds), fixed = TRUE)))
+      expect_true(any(grepl("No retained ratings in categories 5.", notes(gui$modelDetails$collection$modelDetails_thresholds), fixed = TRUE)))
       expect_null(gui$personDetails)
     } else {
       expect_true(fit$readiness$ready)

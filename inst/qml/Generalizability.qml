@@ -109,7 +109,13 @@ Form
     Group
     {
         title: qsTr("Plots")
-        CheckBox { name: "variancePlot"; label: qsTr("G-study variance components"); checked: true }
+        CheckBox
+        {
+            name: "variancePlot"
+            label: qsTr("G-study variance components")
+            checked: true
+            info: qsTr("Include the variance plot in the G-study section below the plan comparison.")
+        }
         CheckBox
         {
             name: "planPlot"

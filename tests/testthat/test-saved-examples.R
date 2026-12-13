@@ -21,11 +21,12 @@ test_that("saved scoring layouts, plans and PCA groupings restore through the JA
   wide <- replayExample("rubric-wide.jasp")
   expect_equal(wide$scoringSheet$data[[1]]$used, 44)
   expect_equal(vapply(wide$.meta[1:4], "[[", "", "name"),
-               c("scoringSheet", "overview", "facetMeasures", "separation"))
+               c("scoringSheet", "overview", "raterForest", "wrightMap"))
+  expect_true(wide$modelDetails$initCollapsed)
   expect_true(wide$inputDetails$initCollapsed)
   expect_true(wide$personDetails$initCollapsed)
   expect_equal(long$scoringSheet$data[[1]]$used, 768)
-  expect_equal(length(wide$raterOverlap$data), 3)
+  expect_equal(length(wide$inputDetails$collection$inputDetails_raterOverlap$data), 3)
   speaking <- replayExample("speaking-wide.jasp")
   expect_equal(speaking$overview$data[[1]]$ratings, 59)
   expect_equal(length(speaking$fairScores$data), 8)
@@ -34,6 +35,8 @@ test_that("saved scoring layouts, plans and PCA groupings restore through the JA
   expect_true(all(scoreColumns %in% names(speaking$fairScores$data[[1]])))
   expect_true(all(scoreColumns %in% names(wide$personDetails$collection$personDetails_personMeasures$data[[1]])))
   compare <- replayExample("rubric-comparisons.jasp")
+  expect_equal(vapply(compare$.meta[1:5], "[[", "", "name"),
+               c("scoringSheet", "overview", "panelContrast", "fairScores", "referencePlan"))
   jaspTools::expect_equal_tables(compare$panelContrast$data,
     list("R01", "R02, R03", 1.24783615794736, -0.149802611441027, 0.713094108061569,
          5, 2, "Estimate available", 2.64547492733575))
@@ -49,13 +52,13 @@ test_that("saved scoring layouts, plans and PCA groupings restore through the JA
 
 test_that("the beta diagnostics use the fitted rating rows and declared rubric", {
   x <- replayExample("rating-diagnostics.jasp")
-  expect_true(all(c("InfitMnSq", "OutfitMnSq", "ObsAvg", "FairM") %in% names(x$facetMeasures$data[[1]])))
+  expect_true(all(c("InfitMnSq", "OutfitMnSq", "ObsAvg", "FairM") %in% names(x$modelDetails$collection$modelDetails_facetMeasures$data[[1]])))
   agreement <- x$agreement$data[[1]]
   expect_equal(agreement$Pairs, 9)
   expect_equal(agreement$ObservedExact, 1/9)
   expect_equal(agreement$ExpectedExact, 0.4826533, tolerance = 1e-6)
   expect_equal(sum(vapply(x$categoryUse$data, "[[", numeric(1), "count")), 44)
-  expect_equal(length(x$separation$data), 4)
+  expect_equal(length(x$modelDetails$collection$modelDetails_separation$data), 4)
   expect_true("unexpected" %in% names(x))
 })
 
@@ -73,9 +76,9 @@ test_that("legacy panel options and beta diagnostic columns survive reopening", 
   fair <- do.call(rbind, lapply(x$fairScores$data, as.data.frame))
   expect_equal(data$PersonFairM, fair$FairM[match(as.character(data$Person), fair$Person)])
 
-  raters <- do.call(rbind, lapply(x$facetMeasures$data, as.data.frame))
+  raters <- do.call(rbind, lapply(x$modelDetails$collection$modelDetails_facetMeasures$data, as.data.frame))
   raters <- subset(raters, Facet == "Rater")
-  r <- Filter(function(row) row$Facet == "Rater", x$separation$data)[[1L]]
+  r <- Filter(function(row) row$Facet == "Rater", x$modelDetails$collection$modelDetails_separation$data)[[1L]]
   mse <- mean(raters$ModelSE^2)
   variance <- var(raters$Estimate)
   expect_equal(r$ModelSeparation, sqrt((variance - mse) / mse))
@@ -185,7 +188,7 @@ test_that("one hundred raters have one severity point each on a common scale", {
   expect_length(pages, 4L)
   expect_null(x$panelContrast)
   expect_equal(x$overview$data[[1L]]$ratings, 2400)
-  raters <- Filter(function(row) row$Facet == "Rater", x$facetMeasures$data)
+  raters <- Filter(function(row) row$Facet == "Rater", x$modelDetails$collection$modelDetails_facetMeasures$data)
   measures <- vapply(raters, "[[", numeric(1), "Estimate")
   names(measures) <- vapply(raters, "[[", "", "Level")
   se <- vapply(raters, "[[", numeric(1), "ModelSE")
@@ -214,6 +217,7 @@ test_that("one hundred raters have one severity point each on a common scale", {
 test_that("severity plots follow the rater role and remain independent of planned contrasts", {
   off <- replayExample("rubric-comparisons.jasp", list(raterForest = FALSE))
   expect_null(off$raterForest)
+  expect_false(off$modelDetails$initCollapsed)
   expect_equal(off$panelContrast$data[[1L]]$Estimate, 1.2478362, tolerance = 1e-6)
   legacy <- replayExample(test_path("fixtures", "panel-comparison-0.1.0.jasp"))
   expect_true(any(vapply(legacy$raterForest$collection, function(p) !is.null(p$editOptions), logical(1))))
@@ -234,25 +238,25 @@ test_that("saved criterion models restore their estimator, thresholds and discri
     direct <- mfrmr::fit_mfrm(ratings, "Person", c("Rater", "Criterion"), "Score", model = model,
       method = method, step_facet = "Criterion", slope_facet = if (model == "GMFRM") "Criterion",
       rating_min = 1L, rating_max = 4L)
-    expect_equal(vapply(x$thresholds$data, "[[", "", "ScaleLevel"), direct$steps$ScaleLevel)
+    expect_equal(vapply(x$modelDetails$collection$modelDetails_thresholds$data, "[[", "", "ScaleLevel"), direct$steps$ScaleLevel)
     for (key in c("Estimate", "ModelSE"))
-      expect_equal(vapply(x$thresholds$data, "[[", numeric(1), key), direct$steps[[key]], tolerance = 1e-7)
+      expect_equal(vapply(x$modelDetails$collection$modelDetails_thresholds$data, "[[", numeric(1), key), direct$steps[[key]], tolerance = 1e-7)
     if (model == "GMFRM") {
       for (key in c("Estimate", "ModelSE"))
-        expect_equal(vapply(x$criterionSlopes$data, "[[", numeric(1), key), direct$slopes[[key]], tolerance = 1e-7)
-    } else expect_null(x$criterionSlopes)
+        expect_equal(vapply(x$modelDetails$collection$modelDetails_criterionSlopes$data, "[[", numeric(1), key), direct$slopes[[key]], tolerance = 1e-7)
+    } else expect_null(x$modelDetails$collection$modelDetails_criterionSlopes)
   }
   focus <- replayExample("criterion-gmfrm.jasp", list(shownCriterion = "Content"))
-  expect_equal(vapply(focus$thresholds$data, "[[", "", "ScaleLevel"), rep("Content", 3))
-  expect_length(focus$criterionSlopes$data, 4L)
+  expect_equal(vapply(focus$modelDetails$collection$modelDetails_thresholds$data, "[[", "", "ScaleLevel"), rep("Content", 3))
+  expect_length(focus$modelDetails$collection$modelDetails_criterionSlopes$data, 4L)
 })
 
 test_that("a wide PCM keeps the declared categories and identifies the affected criterion", {
   x <- replayExample("rubric-wide.jasp", list(measurementModel = "PCM", categoryUse = TRUE,
     shownWideCriterion = "Language", categoryCurves = TRUE))
   expect_equal(x$overview$data[[1]]$readiness, "Review required")
-  expect_equal(vapply(x$thresholds$data, "[[", "", "ScaleLevel"), rep("Language", 3))
-  notes <- vapply(x$thresholds$footnotes, "[[", "", "text")
+  expect_equal(vapply(x$modelDetails$collection$modelDetails_thresholds$data, "[[", "", "ScaleLevel"), rep("Language", 3))
+  notes <- vapply(x$modelDetails$collection$modelDetails_thresholds$footnotes, "[[", "", "text")
   expect_true(any(grepl("Language: no ratings in declared categories 0.", notes, fixed = TRUE)))
   expect_null(x$categoryCurves)
   expect_null(x$personDetails)
@@ -269,11 +273,11 @@ test_that("wide column selection changes the displayed criterion and preserves t
     categoryUse = TRUE, unexpectedRatings = TRUE, raterCriterionBias = TRUE),
     quiet = TRUE, view = FALSE)$results
   expect_null(x$error)
-  expect_equal(vapply(x$thresholds$data, "[[", "", "ScaleLevel"), rep("Accuracy", 3))
-  expect_equal(x$criterionSlopes$data[[1]]$Estimate, .9137136, tolerance = 1e-6)
-  expect_length(x$criterionSlopes$data, 4L)
+  expect_equal(vapply(x$modelDetails$collection$modelDetails_thresholds$data, "[[", "", "ScaleLevel"), rep("Accuracy", 3))
+  expect_equal(x$modelDetails$collection$modelDetails_criterionSlopes$data[[1]]$Estimate, .9137136, tolerance = 1e-6)
+  expect_length(x$modelDetails$collection$modelDetails_criterionSlopes$data, 4L)
   expect_true(all(c("fairScores", "raterForest", "unexpected", "categoryCurves", "wrightMap") %in% names(x)))
-  expect_true(all(vapply(x$thresholds$footnotes, function(note)
+  expect_true(all(vapply(x$modelDetails$collection$modelDetails_thresholds$footnotes, function(note)
     !grepl("below the preceding", note$text, fixed = TRUE), logical(1))))
 })
 
@@ -297,7 +301,7 @@ test_that("fixed locations and shared work are exposed separately by the JASP fo
   x <- replayExample("rubric-comparisons.jasp", opts)
   expect_equal(vapply(x$anchorLocations$data, "[[", numeric(1), "Anchor"), c(.25, -.4))
   expect_setequal(vapply(x$panelLinks$data, "[[", "", "work"), c("E03", "E07"))
-  fixed <- Filter(function(row) row$LocationSource == "Fixed", x$facetMeasures$data)
+  fixed <- Filter(function(row) row$LocationSource == "Fixed", x$modelDetails$collection$modelDetails_facetMeasures$data)
   expect_setequal(vapply(fixed, "[[", "", "Level"), c("R01", "Content"))
   expect_equal(x$panelContrast$data[[1]]$SharedPersons, 5)
   expect_match(x$modelScript$text, "anchors = anchors", fixed = TRUE)
@@ -353,27 +357,29 @@ test_that("the benchmark table identifies the reference calibration in Japanese"
   localAnalysisLanguage("ja")
   x <- replayExample("benchmark-abilities.jasp")
   expect_equal(x$benchmarkSensitivity$title, "固定した能力値を1件ずつ解除したときの班間差")
-  expect_equal(x$sharedPerformances$title, "複数の評価者が採点した答案・録音")
+  expect_equal(x$inputDetails$collection$inputDetails_sharedPerformances$title, "複数の評価者が採点した答案・録音")
   expect_equal(x$benchmarkSensitivity$data[[1]]$ReleasedID, "解除なし（元の較正）")
   expect_equal(x$benchmarkSensitivity$data[[2]]$ReleasedID, "P02")
-  facets <- vapply(x$separation$data, "[[", "", "Facet")
+  facets <- vapply(x$modelDetails$collection$modelDetails_separation$data, "[[", "", "Facet")
   expect_setequal(facets, c("Person", "Task", "Rater", "観点"))
 })
 
 test_that("Japanese result tables and the variance plot translate generated labels", {
   localAnalysisLanguage("ja")
   g <- replayExample("start/rubric-planning.jasp")
-  expect_identical(g$components$title, "G研究の分散成分")
+  expect_equal(vapply(g$.meta, "[[", "", "name"), c("plans", "weights", "planFigure", "gDetails"))
+  expect_true(g$gDetails$initCollapsed)
+  expect_identical(g$gDetails$collection$gDetails_components$title, "G研究の分散成分")
   expect_identical(g$plans$title, "D研究の採点計画")
-  components <- vapply(g$components$data, "[[", "", "Component")
+  components <- vapply(g$gDetails$collection$gDetails_components$data, "[[", "", "Component")
   expect_true(all(c("受験者", "課題", "評価者") %in% components))
-  axes <- g$varianceFigure$editOptions
+  axes <- g$gDetails$collection$gDetails_varianceFigure$editOptions
   expect_identical(axes$xAxis$settings$title, "全分散に占める割合（%）")
   expect_setequal(unlist(axes$yAxis$settings$labels), components)
   r <- replayExample("benchmark-abilities.jasp", list(measurementModel = "PCM"))
   details <- vapply(r$benchmarkSensitivity$data[-1L], "[[", "", "Detail")
   expect_true(all(grepl("有限の推定値", details)))
-  expect_null(r$separation)
+  expect_null(r$modelDetails$collection$modelDetails_separation)
 })
 
 test_that("starters preserve each example's data and settings and calculate on opening", {
@@ -397,7 +403,7 @@ test_that("starters preserve each example's data and settings and calculate on o
   }
   x <- replayExample("start/rubric-wide.jasp")
   expect_equal(x$overview$title, "Model summary")
-  expect_equal(x$sharedPerformances$title, "Essays or recordings scored by multiple raters")
+  expect_equal(x$inputDetails$collection$inputDetails_sharedPerformances$title, "Essays or recordings scored by multiple raters")
   expect_equal(x$overview$data[[1L]]$ratings, 44)
 })
 

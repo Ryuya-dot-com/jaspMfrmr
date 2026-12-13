@@ -1,5 +1,9 @@
 # G-study and D-study
 
+Compare readings per person, G, Phi and the standard errors of measurement for plans A and B in **D-study scoring plans**. Check the weights and the number of complete scoring occasions in **Fixed criterion composite**.
+
+Expand **G-study: observed assignment and variance components** for the data behind the projections. Select **Plots → G-study variance components** to add the plot to that section. A note under the plans identifies when negative variance estimates were set to zero for projection.
+
 ## Which scores enter the comparison?
 
 The G-study estimates how much observed composite scores vary across persons, raters, tasks and their interactions. Criteria and their weights are fixed. Each scoring occasion must have all required IDs and criterion scores. Check the complete and omitted counts in *Fixed criterion composite*. A valid zero contributes to the composite. A blank criterion score makes that occasion incomplete. In long format, rows without a person, rater or task ID are counted separately because their scoring occasions cannot be identified. A criterion seen only on those rows still belongs to the composite.

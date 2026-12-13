@@ -214,16 +214,29 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
   if (isTRUE(options$raterCriterionBias))
     .ratingBiasResults(jaspResults, fit, options, wide, c(inputs, "raterCriterionBias", "biasCriterion"),
                        calibration$sourceRows, response, labels)
+  # Keep requested results above the default plots and the expandable tables.
+  forest <- !identical(options$raterForest, FALSE) && length(options$rater) && nzchar(options$rater)
   focus <- NULL
   focusOption <- if (wide) "shownWideCriterion" else "shownCriterion"
   if (fit$model != "RSM") {
     selected <- options[[focusOption]]
     if (length(selected) && nzchar(selected))
       focus <- if (wide) decodeColNames(selected) else selected
-    if (is.null(jaspResults[["thresholds"]]))
-      jaspResults[["thresholds"]] <- .ratingCriterionThresholds(fit, c(inputs, focusOption), focus)
-  } else if (is.null(jaspResults[["thresholds"]]) &&
-             (fit$readiness$ready || "unobserved_step_category" %in% fit$readiness$reason_codes)) {
+  }
+  details <- jaspResults[["modelDetails"]]
+  if (is.null(details) && (fit$readiness$ready || fit$model != "RSM" ||
+                           "unobserved_step_category" %in% fit$readiness$reason_codes)) {
+    collapsed <- forest && fit$readiness$ready && fit$model == "RSM" &&
+      !any(diff(fit$steps$Estimate) < 0, na.rm = TRUE)
+    details <- createJaspContainer(title = gettext("Facet measures, separation and thresholds"),
+      dependencies = c(inputs, "fitStatistic", "raterForest", if (fit$model != "RSM") focusOption),
+      position = 51, initCollapsed = collapsed)
+    jaspResults[["modelDetails"]] <- details
+  }
+  if (fit$model != "RSM") {
+    if (is.null(details[["thresholds"]]))
+      details[["thresholds"]] <- .ratingCriterionThresholds(fit, c(inputs, focusOption), focus)
+  } else if (!is.null(details) && is.null(details[["thresholds"]])) {
     steps <- as.data.frame(fit, component = "steps")
     if (!fit$readiness$ready) {
       steps$Estimate[] <- NA_real_
@@ -241,14 +254,13 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
       table$addFootnote(gettextf("No retained ratings in categories %s. Common threshold estimates and standard errors are withheld.",
                                  paste(missing, collapse = ", ")))
     }
-    jaspResults[["thresholds"]] <- table
+    details[["thresholds"]] <- table
   }
   if (!fit$readiness$ready) {
     .ratingSaveScores(jaspResults, dataset, options, inputs)
     return()
   }
-  if (!identical(options$raterForest, FALSE) && length(options$rater) && nzchar(options$rater) &&
-      is.null(jaspResults[["raterForest"]]))
+  if (forest && is.null(jaspResults[["raterForest"]]))
     jaspResults[["raterForest"]] <- .ratingForest(fit, decodeColNames(options$rater), c(inputs, "raterForest"))
   if (isTRUE(options$fairAverage)) {
     compare <- isTRUE(options$scoreComparison) && is.null(jaspResults[["scoreComparison"]])
@@ -262,8 +274,8 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
 
   if (is.null(jaspResults[["personDetails"]])) {
     deps <- c(inputs, "fitStatistic", "fairAverage")
-    details <- createJaspContainer(title = gettext("Person score details"), dependencies = deps,
-                                   position = 24, initCollapsed = TRUE)
+    personDetails <- createJaspContainer(title = gettext("Person score details"), dependencies = deps,
+                                         position = 52, initCollapsed = TRUE)
     ratingCols <- if (!isTRUE(options$fairAverage))
       c(ObsCount = gettext("Ratings"), ObsAvg = gettext("Observed mean"), FairM = gettext("Fair(M)"))
     scoreCols <- if (jml) c(Estimate = gettext("JML measure (logits)"), ModelSE = gettext("Model SE"))
@@ -279,12 +291,12 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
         ifelse(extreme, gettext("Unavailable"), gettext("Estimated")))
       persons$ModelSE[fixedAbility] <- NA_real_
     }
-    details[["personMeasures"]] <- .ratingScaleTable(gettext("Person measures"), persons,
+    personDetails[["personMeasures"]] <- .ratingScaleTable(gettext("Person measures"), persons,
       c(Person = gettext("Person"), scoreCols, if (showExtremes) c(ExtremeScore = gettext("Extreme score")),
         if (any(fixedAbility)) c(LocationSource = gettext("Location source")), ratingCols, fitCols), deps, 1)
-    jaspResults[["personDetails"]] <- details
+    jaspResults[["personDetails"]] <- personDetails
   }
-  if (is.null(jaspResults[["facetMeasures"]])) {
+  if (is.null(details[["facetMeasures"]])) {
     facets <- as.data.frame(fit, component = "facets")
     if (NROW(anchors)) {
       fixed <- rep(FALSE, nrow(facets))
@@ -303,19 +315,19 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
         FairM = gettext("Fair(M)"), fitCols), c(inputs, "fitStatistic"), 3)
     if (length(options$rater) && nzchar(options$rater))
       table$addFootnote(gettext("With higher scores indicating better performance, a rater at -1 logit is more lenient than a rater at zero under the same scoring conditions."))
-    jaspResults[["facetMeasures"]] <- table
+    details[["facetMeasures"]] <- table
   }
-  if (fit$model == "GPCM" && is.null(jaspResults[["criterionSlopes"]])) {
+  if (fit$model == "GPCM" && is.null(details[["criterionSlopes"]])) {
     table <- .ratingScaleTable(gettext("Discrimination by criterion"), fit$slopes,
       c(Level = gettext("Criterion"), Estimate = gettext("Discrimination"), ModelSE = gettext("Model SE")), inputs, 5)
     table$addFootnote(gettext("The geometric mean of the criterion discriminations is one. Larger values indicate a steeper change in adjacent-category log odds per logit of ability."))
-    jaspResults[["criterionSlopes"]] <- table
+    details[["criterionSlopes"]] <- table
   }
   showUnexpected <- isTRUE(options$unexpectedRatings) && is.null(jaspResults[["unexpected"]])
-  if (is.null(jaspResults[["separation"]]) || showUnexpected) {
+  if (is.null(details[["separation"]]) || showUnexpected) {
     diagnostics <- mfrmr::diagnose_mfrm(fit)
-    if (is.null(jaspResults[["separation"]]))
-      jaspResults[["separation"]] <- .ratingSeparationTable(fit, diagnostics, inputs,
+    if (is.null(details[["separation"]]))
+      details[["separation"]] <- .ratingSeparationTable(fit, diagnostics, inputs,
         if (length(options$rater) && nzchar(options$rater)) decodeColNames(options$rater), labels)
     if (showUnexpected) {
       sourceRows <- calibration$sourceRows
@@ -339,7 +351,7 @@ ratingScaleInternal <- function(jaspResults, dataset, options) {
     if (isTRUE(options[[key]]) && is.null(jaspResults[[key]])) {
       byCriterion <- key == "categoryCurves" && fit$model != "RSM"
       figure <- createJaspPlot(title = titles[[key]], width = 610, height = 420,
-                               dependencies = c(inputs, key, if (byCriterion) focusOption), position = 5 + match(key, names(types)))
+                               dependencies = c(inputs, key, if (byCriterion) focusOption), position = 40 + match(key, names(types)))
       jaspResults[[key]] <- figure
       figure$plotObject <- .ratingScalePlot(fit, types[[key]], wide, if (byCriterion) focus)
     }

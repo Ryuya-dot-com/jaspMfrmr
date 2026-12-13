@@ -18,7 +18,7 @@ Six writers submitted two essays each. Three raters shared the scoring. The exam
 | Question | Where to look | What the example shows |
 | --- | --- | --- |
 | Do zeros and blanks count? | Scoring sheet | JASP included zero scores and skipped one blank cell, leaving 44 ratings for analysis. |
-| Did the raters score the same essays? | Rater overlap | R01 and R02 scored four of the same writers. Only one essay, E03, was scored by both. |
+| Did the raters score the same essays? | Expand **Rating rows and rater overlap** | R01 and R02 scored four of the same writers. Only one essay, E03, was scored by both. |
 | Which rater was most severe? | Wright map | R01 appears at the top of the Rater column, indicating the highest estimated severity. |
 
 ## Explore the plots

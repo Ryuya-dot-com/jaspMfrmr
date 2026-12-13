@@ -3,18 +3,21 @@
 \alias{ratingScaleInternal}
 \title{Many-Facet Rating Scale Model}
 \usage{
-ratingScale(data = NULL, version = "1", categoryCurves = FALSE, categoryUse = FALSE,
+ratingScale(data = NULL, version = "1", categoryCurves = FALSE,
   commonPlan = FALSE, compareRaters = FALSE,
   criteria = list(types = list(), value = list()),
-  eapColumn = "", facets = list(types = list(), value = list()), fairAverage = FALSE, fairColumn = "",
-  fitStatistic = "posterior", inspectOnly = FALSE, layout = "long",
+  facets = list(types = list(), value = list()), fairAverage = FALSE,
+  inspectOnly = FALSE, layout = "long",
   panelA = list(types = list(), value = list()), panelB = list(types = list(), value = list()),
   pcaGrouping = "facet", person = list(types = list(), value = ""), planCells = "", planMode = "observed",
   plotHeight = 320, plotWidth = 480,
-  rater = list(types = list(), value = ""), raterAgreement = FALSE, ratingMax = 4, ratingMin = 0,
-  residualPca = FALSE, responseId = list(types = list(), value = ""), saveScores = FALSE, score = list(types = list(), value = ""),
-  showAssignment = FALSE, specifyRange = FALSE,
-  unexpectedRatings = FALSE, wrightMap = FALSE, estimationMethod = "MML", jmlColumn = "",
+  rater = list(types = list(), value = ""), ratingMax = 4, ratingMin = 0,
+  residualPca = FALSE, responseId = list(types = list(), value = ""),
+  score = list(types = list(), value = ""), showAssignment = FALSE,
+  specifyRange = FALSE, wrightMap = FALSE, categoryUse = FALSE,
+  eapColumn = "", fairColumn = "", fitStatistic = "posterior",
+  raterAgreement = FALSE, saveScores = FALSE, unexpectedRatings = FALSE,
+  estimationMethod = "MML", jmlColumn = "",
   raterCriterionBias = FALSE, biasCriterion = "", raterForest = TRUE,
   measurementModel = "RSM", modelCriterion = "", shownCriterion = "", shownWideCriterion = "", useAnchors = FALSE, anchorCells = "", showPanelLinks = FALSE,
   showRScript = FALSE, benchmarkSensitivity = FALSE, personIsPerformance = FALSE, ratingCounts = FALSE,
@@ -79,6 +82,11 @@ ratingScale(data = NULL, version = "1", categoryCurves = FALSE, categoryUse = FA
 Fits RSM and criterion-specific PCM by marginal or ordinary joint maximum likelihood, and criterion-specific GMFRM by marginal maximum likelihood with
 mfrmr. Higher person measures indicate higher performance. Higher facet
 measures indicate lower expected ratings at the same person measure.
+}
+\details{
+The first 27 arguments follow the public 0.1.0 release. In particular, the
+fourth argument is \code{commonPlan}. Use named arguments for options added
+in development builds, for example \code{categoryUse = TRUE}.
 }
 \value{
 The model summary records the engine version and estimation settings. When

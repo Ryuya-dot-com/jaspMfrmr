@@ -6,7 +6,7 @@ Description
     name: "jaspMfrmr"
     title: qsTr("MFRM & G-theory")
     description: qsTr("Beta module for scoring sheets, many-facet measures and rating plans.")
-    version: "0.1.0"
+    version: "0.2.0"
     author: "Ryuya Komuro"
     maintainer: "Ryuya Komuro"
     website: "https://github.com/Ryuya-dot-com/jaspMfrmr"

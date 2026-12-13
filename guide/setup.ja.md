@@ -10,7 +10,7 @@ JASP 0.99 用の `.JASPModule` ファイルを用意します。ファイルが�
 2. **＋ → ローカルモジュールをインストール** で、お使いの環境用の `.JASPModule` を選びます。
 3. 分析リボンに **MFRM & G-theory** が表示されたら、[開発版の作文例（.jasp）](../inst/examples/start/rubric-wide.jasp)を開きます。答案を表す列は `EssayID` です。
 
-公開版と開発版の版番号はどちらも 0.1.0 です。開発版では「評定の診断」と「受験者の得点をデータに保存」を使えます。
+**初回投稿候補 0.2.0** は mfrmr **0.4.3** を使用します。旧版の分析はコピーを開いて「すべて更新」を選び、引用情報、得点列と設定を確認してから保存します。旧版の結果を再現するために、元のファイルも保管してください。
 
 ## 公開版を使う
 
@@ -46,7 +46,7 @@ macOS arm64 でJASP 0.99用ライブラリを新しく作るときは、同じR�
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-beta")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.2.0")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
 
@@ -55,6 +55,12 @@ stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLib
 1. JASP 0.99 の **設定 → 詳細** で **開発者モード** と renv モード を有効にします。
 2. **プロジェクトライブラリ** にJASP用ライブラリのディレクトリを、**モジュール名** に `jaspMfrmr` を入力します。
 3. モジュールメニューの **開発者モジュールのインストール** で登録します。[同梱の分析例](../inst/examples/start/many-facet-rating-scale.jasp) を開くと、合成データ48人・768評定の列割り当て、測度・分離・閾値の表、2図を確認できます。
+
+### R 関数を再生成する
+
+QML の変更後は jaspSyntax 1.4.8 が使える R 環境で、プロジェクト直下から `Rscript tools/update-wrappers.R` を実行します。確認だけなら `Rscript tools/update-wrappers.R --check` を使います。一時ディレクトリで関数を生成し、[評定尺度の R ヘルプ](../man/ratingScale.Rd)と[採点計画の R ヘルプ](../man/generalizability.Rd)の使用法に合わせて、引数の順序と既定値を維持します。新しい引数は `...` の直前に追加し、説明を記入します。想定外の既定値、画面との項目の違い、説明の欠落があれば停止します。公開関数と内部関数の両方をヘルプから参照できるようにします。
+
+省略した引数には JASP の画面設定に応じた既定値が使われます。公開版 0.1.0 と同じく、`ratingScale()` の第4引数は `commonPlan` です。一部の開発版では第4引数が `categoryUse` でした。開発版で引数の位置だけを指定したスクリプトは、`categoryUse = TRUE` のように各項目の名前を明記してから実行してください。`version` は JASP の構文の版を指定する引数です。
 
 ### 翻訳ファイルを更新する
 

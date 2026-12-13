@@ -10,7 +10,7 @@ Use a `.JASPModule` file for JASP 0.99. If you do not have one, try the [catalog
 2. Choose **+ → Install Local Module** and select the `.JASPModule` file for your platform.
 3. Look for **MFRM & G-theory** in the ribbon and open the [development writing example (.jasp)](../inst/examples/start/rubric-wide.jasp). The essay ID column is `EssayID`.
 
-Both builds use version 0.1.0. The development module includes **Rating diagnostics** and **Save person scores to the data**.
+The submission candidate is **0.2.0**, with mfrmr **0.4.3**. Open a copy of an older analysis, refresh it and review the software citations, scoring columns and settings before saving. Keep the original if you need to reproduce the earlier results.
 
 ## Install the catalog release
 
@@ -46,13 +46,19 @@ To prepare a development library for JASP 0.99 on Apple Silicon, use R 4.5.2, Py
 ```r
 projectLibrary <- renv::paths$library()
 install.packages(".", repos = NULL, type = "source", lib = projectLibrary)
-destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.1.0-beta")
+destination <- path.expand("~/Library/Application Support/jaspMfrmr/JASP-0.99-0.2.0")
 stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLibrary, destination))) == 0)
 ```
 
 ### Load the developer module
 
 In **Preferences → Advanced**, enable **Developer mode** and **Enable renv mode**. Set **Project library** to the prepared library and **Module name** to `jaspMfrmr`, then choose **Install Developer Module**. The [48-person example](../inst/examples/start/many-facet-rating-scale.jasp) includes 768 ratings.
+
+### Regenerate the R functions
+
+From the project root, use R with jaspSyntax 1.4.8. Run `Rscript tools/update-wrappers.R` after editing the QML forms. Run `Rscript tools/update-wrappers.R --check` to check without writing files. The script generates each JASP wrapper in a temporary directory and uses the public calls in the [rating model help](../man/ratingScale.Rd) and [planning help](../man/generalizability.Rd) to preserve positional arguments and defaults. Add any new argument before `...` and document it. The check stops for an unexpected default, an option mismatch or missing argument documentation. Keep both public and internal aliases.
+
+The JASP form supplies dynamic defaults for omitted arguments. The public 0.1.0 argument order is preserved. In some development builds the fourth argument of `ratingScale()` was `categoryUse`. In 0.2.0 it is `commonPlan`. If your script used positional options from a development build, supply names such as `categoryUse = TRUE` before running it. The R argument `version` refers to the JASP syntax, independently of the package version.
 
 ### Update translations
 

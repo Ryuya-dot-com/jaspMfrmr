@@ -4,6 +4,8 @@
 
 **jaspMfrmr** is a JASP module for analyzing writing and speaking scores. Compare rater severity and explore whether adding a rater or a task would make scores more consistent.
 
+This **0.2.0 submission candidate** uses mfrmr 0.4.3. The [catalog release](guide/setup.md#install-the-catalog-release) is 0.1.0.
+
 ## Try the writing example
 
 Six writers submitted two essays each. Three raters shared the scoring. The example includes the data and analysis settings.

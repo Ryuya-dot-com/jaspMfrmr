@@ -14,3 +14,4 @@
 ^tools/make-example-starters\.py$
 ^gallery$
 ^guide$
+^tools/update-wrappers\.R$

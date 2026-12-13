@@ -1,6 +1,9 @@
-# jaspMfrmr 0.1.0
+# jaspMfrmr 0.2.0
 
-## Local development
+## Submission candidate
+
+* The module uses mfrmr 0.4.3. Reopen a copy of a 0.1.0 analysis to review the updated results and software citations before saving it.
+* Both R functions retain the positional arguments and defaults of the catalog release 0.1.0. In ratingScale(), the fourth argument is commonPlan. Users of interim builds should name options such as categoryUse explicitly. Regenerating them checks the public signatures and preserves the complete R help for both analyses.
 
 * Trace repeated ratings and missing work IDs to the input rows. Check missing submissions against the roster and review same-work scores by criterion.
 * Check whether a panel interval includes zero, how many contrasts enter the Holm adjustment and why a residual PCA was withheld.
@@ -37,7 +40,7 @@
 
 * Ordinary JML for RSM and PCM accepts known person or script abilities. Fixed abilities appear in the person table and can be released one at a time to examine their influence on a panel contrast.
 
-## Registration beta
+## Earlier changes in the registration beta
 
 * Assign a rater ID to display all rater severity estimates with individual 95% intervals, up to 25 raters per plot on a common axis. Prespecified A minus B contrasts are available under Advanced panel comparison. The planning analysis uses the name D-study in both languages.
 
@@ -62,6 +65,8 @@
 
 * Restore mfrmr 0.4.1 from the same SHA-256-addressed R-universe source archive in both locked and latest-dependency builds.
 * The public source contains synthetic scoring examples. Facilitator and observer materials are kept separately.
+
+# jaspMfrmr 0.1.0
 
 ## Original catalog release
 

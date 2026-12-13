@@ -1,16 +1,31 @@
-name: Update R Wrappers
+name: Check R wrappers and help
 
 on:
   push:
-    branches:
-      - master
-    paths: ['inst/qml/**', 'inst/Description.qml', '.github/workflows/update-wrappers.yml']
+    paths: ['inst/qml/**', 'inst/Description.qml', 'DESCRIPTION', 'R/*Wrapper.R', 'man/*.Rd', 'tools/update-wrappers.R', '.github/workflows/update-wrappers.yml']
+  pull_request:
+    paths: ['inst/qml/**', 'inst/Description.qml', 'DESCRIPTION', 'R/*Wrapper.R', 'man/*.Rd', 'tools/update-wrappers.R', '.github/workflows/update-wrappers.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  update-wrappers:
-    uses: jasp-stats/jasp-actions/.github/workflows/update-wrappers.yml@master
-    secrets:
-      PUSH_TOKEN: ${{ secrets.REPOS_KEY }}
-    permissions:
-      contents: write
+  check-wrappers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: source
+          persist-credentials: false
+      - name: Stage the forms outside the checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/jaspMfrmr/R"
+          cp -R source/DESCRIPTION source/inst "$RUNNER_TEMP/jaspMfrmr/"
+      - uses: jasp-stats/jasp-actions/update-wrappers@master
+        with:
+          module-path: ${{ runner.temp }}/jaspMfrmr
+          jaspsyntax-ref: 3b5bfc8c76ea72edc12cd5b12d5f743043c394d9 # 1.4.8
+      - name: Check generated code against the public R signatures and help
+        working-directory: source
+        run: Rscript --vanilla tools/update-wrappers.R --check "$RUNNER_TEMP/jaspMfrmr"

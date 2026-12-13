@@ -139,7 +139,7 @@ test_that("saved examples open with single-language results and retain their sof
     html <- readLines(unz(path, "index.html"), warn = FALSE, encoding = "UTF-8")
     expect_false(any(grepl("[ぁ-ん]", html)))
     refs <- unlist(a$results$citation)
-    expect_true(any(grepl("JASP module version 0.1.0", refs, fixed = TRUE)))
+    expect_true(any(grepl(paste("JASP module version", utils::packageVersion("jaspMfrmr")), refs, fixed = TRUE)))
     expect_true(any(grepl(paste("R package version", utils::packageVersion("mfrmr")), refs, fixed = TRUE)))
   }
 })

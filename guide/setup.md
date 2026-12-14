@@ -4,13 +4,29 @@
 
 ## Install jaspMfrmr 0.2.0
 
-For JASP Desktop 0.99.0 on Apple Silicon, download the [Mac module](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule). The [0.2.0 release](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0) also contains the source and SHA-256 checksums. For other platforms, see [Build from a checkout](#build-from-a-checkout).
+For **JASP Desktop 0.99.0 on an Apple Silicon Mac**, download the [Mac module (.JASPModule)](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule). On the [release page](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0), choose the file ending in `.JASPModule` under **Assets**. The source ZIP and SHA-256 checksums are also available there.
 
-1. In **Preferences → Advanced**, enable **Developer mode**.
-2. Choose **+ → Install Local Module** and select the `.JASPModule` file for your platform.
-3. Look for **MFRM & G-theory** in the ribbon and open the [writing example (.jasp)](../inst/examples/start/rubric-wide.jasp). The essay ID column is `EssayID`.
+There is no 0.2.0 installer for Windows, Linux or Intel Macs. Developers can [build from a checkout](#build-from-a-checkout). On Windows x64, the [earlier catalog release](#install-the-earlier-catalog-release-010) is also available.
 
-Version **0.2.0** uses mfrmr **0.4.3**. Open a copy of an older analysis, refresh it and review the software citations, scoring columns and settings before saving. Keep the original if you need to reproduce the earlier results.
+### Install on a Mac
+
+1. Open **☰ → Preferences → Advanced** in the upper left of JASP and check **Developer mode**. On a Mac, you can also press **Command + comma** to open Preferences.
+
+   <img src="../man/figures/developer-mode.png" width="176" alt="Developer mode checked">
+
+2. Close Preferences and click the blue **+** in the upper right. Choose **Install Local Module** at the top of the right panel and open `jaspMfrmr_0.2.0_MacOS_arm64.JASPModule`.
+
+   <img src="../man/figures/install-local-module.png" width="360" alt="Blue plus sign above the Install Local Module button">
+
+3. Open the [writing example (.jasp)](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.2.0/inst/examples/start/rubric-wide.jasp) in JASP. Look for **MFRM & G-theory** in the ribbon. The first table, **Scoring sheet**, should show **44** under **Used ratings**. The essay ID column is `EssayID`.
+
+   <img src="../man/figures/mfrmr-ribbon.png" width="143" alt="MFRM &amp; G-theory in the ribbon after opening the example">
+
+### Troubleshooting and upgrades
+
+- **Install Local Module is missing.** Check **Developer mode** in **Preferences → Advanced**. You can leave **Module library URL** unchanged and skip the catalog search.
+- **The ribbon button is dimmed.** Open a data file or the writing example to activate the analysis menu.
+- **Upgrading from 0.1.0** follows the same installation steps. Keep the original file and refresh a copy of each older analysis. Before saving, check that the software citation lists mfrmr **0.4.3** and review the scoring columns and settings.
 
 ## Install the earlier catalog release (0.1.0)
 

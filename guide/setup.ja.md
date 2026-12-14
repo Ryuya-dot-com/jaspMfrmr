@@ -4,20 +4,36 @@
 
 ## jaspMfrmr 0.2.0 を導入する
 
-Apple Silicon Mac で JASP Desktop 0.99.0 を使う場合は、[Mac 用モジュール](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule)をダウンロードします。[0.2.0 の配布ページ](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0)にソースと SHA-256 の照合値があります。ほかの環境では[ソースからの導入手順](#ソースから導入する)を参照してください。
+**Apple Silicon Mac・JASP Desktop 0.99.0** では、[Mac 用モジュール（.JASPModule）](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule)をダウンロードします。[配布ページ](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0)から取得する場合は、**Assets** で末尾が `.JASPModule` のファイルを選びます。ソースの ZIP と SHA-256 の照合値も同じページにあります。
 
-1. **設定 → 詳細** で **開発者モード** を有効にします。
-2. **＋ → ローカルモジュールをインストール** で、お使いの環境用の `.JASPModule` を選びます。
-3. 分析リボンに **MFRM & 一般化可能性理論**（英語表示では **MFRM & G-theory**）が表示されたら、[作文の採点例（.jasp）](../inst/examples/start/rubric-wide.jasp)を開きます。答案を表す列は `EssayID` です。
+Windows・Linux・Intel Mac 用の 0.2.0 インストーラーはありません。[ソースからの導入手順](#ソースから導入する)は開発者向けです。Windows x64 では[旧版 0.1.0](#カタログから旧版-010-を導入する)も選べます。
 
-**jaspMfrmr 0.2.0** は mfrmr **0.4.3** を使用します。旧版の分析はコピーを開いて「すべて更新」を選び、引用情報、得点列と設定を確認してから保存します。旧版の結果を再現するために、元のファイルも保管してください。
+### Mac での操作
+
+1. JASP 左上の **☰ → 設定 → 詳細** を開き、**Developer mode**（開発者モード）にチェックを入れます。Mac では **⌘ キーとコンマ** を同時に押しても設定を開けます。
+
+   <img src="../man/figures/developer-mode.png" width="176" alt="Developer mode がオンの状態">
+
+2. 設定を閉じ、右上の青い **＋** を押します。右側の一番上にある **Install Local Module** を選び、`jaspMfrmr_0.2.0_MacOS_arm64.JASPModule` を開きます。日本語表示でも、このボタンは英語です。
+
+   <img src="../man/figures/install-local-module.png" width="360" alt="右上の＋と、その下にある Install Local Module ボタン">
+
+3. [作文の採点例（.jasp）](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.2.0/inst/examples/start/rubric-wide.jasp)を JASP で開きます。分析リボンに **MFRM & 一般化可能性理論** が表示され、最初の表「採点票」の **採用評定数** が **44** になれば、導入と計算を確認できます。答案を識別する列は `EssayID` です。
+
+   <img src="../man/figures/mfrmr-ribbon-ja.png" width="187" alt="作文例を開いた後の MFRM &amp; 一般化可能性理論">
+
+### 困ったとき
+
+- **Install Local Module が見つからない**　「設定 → 詳細」で **Developer mode** を確認します。モジュールの検索や **Module library URL** の変更は不要です。
+- **リボンの文字が薄い**　データを開くと分析を選べます。英語表示でのモジュール名は **MFRM & G-theory** です。
+- **旧版から更新する**　同じ手順で 0.2.0 を導入できます。旧版の分析は元のファイルを保管し、コピーを開いて「すべて更新」を選びます。使用した mfrmr が **0.4.3** であること、得点列と設定を確認してから保存します。
 
 ## カタログから旧版 0.1.0 を導入する
 
 JASP Desktop 0.99.0 の Windows x64 版と Apple Silicon Mac 版では、[モジュールカタログ](https://ryuya-dot-com.github.io/jaspMfrmr/)から旧版 0.1.0 を導入できます。
 
-1. JASP の **設定 → 詳細** で **開発者モード** を有効にします。
-2. **モジュールライブラリの URL** に `https://ryuya-dot-com.github.io/jaspMfrmr/` を入力します。
+1. JASP の **設定 → 詳細** で **Developer mode** を有効にします。
+2. **Module library URL** に `https://ryuya-dot-com.github.io/jaspMfrmr/` を入力します。
 3. 分析リボンの **＋** から **多相ラッシュ** をインストールします。
 4. [0.1.0 の作文例（.jasp）](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.1.0/inst/examples/rubric-wide.jasp)を開きます。英語の結果が表示されたら、JASP の言語を日本語にして「すべて更新」を選びます。
 
@@ -52,7 +68,7 @@ stopifnot(system2("python3", shQuote(c("tools/prepare-jasp-macos.py", projectLib
 
 ### JASP に開発用ライブラリを設定する
 
-1. JASP 0.99 の **設定 → 詳細** で **開発者モード** と renv モード を有効にします。
+1. JASP 0.99 の **設定 → 詳細** で **Developer mode** と **Enable renv mode** を有効にします。
 2. **プロジェクトライブラリ** にJASP用ライブラリのディレクトリを、**モジュール名** に `jaspMfrmr` を入力します。
 3. モジュールメニューの **開発者モジュールのインストール** で登録します。[同梱の分析例](../inst/examples/start/many-facet-rating-scale.jasp) を開くと、合成データ48人・768評定の列割り当て、測度・分離・閾値の表、2図を確認できます。
 

@@ -5,7 +5,7 @@ Version: 0.2.0
 Authors@R: c(
     person("Ryuya", "Komuro", role = c("aut", "cre"), email = "ryuya.komuro.c4@tohoku.ac.jp"),
     person("JASP Team", role = "ctb", comment = "Original module template"))
-Description: This beta module inspects long or criterion-wide scoring sheets and fits many-facet rating scale, partial credit, and generalized partial credit models in JASP.
+Description: Inspects long or criterion-wide scoring sheets and fits many-facet rating scale, partial credit, and generalized partial credit models in JASP.
     Reports person and facet measures, category thresholds, fair averages, rater severity contrasts and residual principal component plots.
     Compares G-study results and D-study projections for fixed rubric composites.
 URL: https://github.com/Ryuya-dot-com/jaspMfrmr

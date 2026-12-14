@@ -4,13 +4,13 @@
 
 **jaspMfrmr** is a JASP module for analyzing writing and speaking scores. Compare rater severity and explore whether adding a rater or a task would make scores more consistent.
 
-This **0.2.0 submission candidate** uses mfrmr 0.4.3. The [catalog release](guide/setup.md#install-the-catalog-release) is 0.1.0.
+[**jaspMfrmr 0.2.0**](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0) uses mfrmr 0.4.3. [Installation instructions](guide/setup.md) · [Changes since 0.1.0](NEWS.md)
 
 ## Try the writing example
 
 Six writers submitted two essays each. Three raters shared the scoring. The example includes the data and analysis settings.
 
-1. [Install the development module](guide/setup.md) in JASP. Look for **MFRM & G-theory** in the analysis ribbon.
+1. [Install jaspMfrmr 0.2.0](guide/setup.md) in JASP. Look for **MFRM & G-theory** in the analysis ribbon.
 2. Download the [writing example (.jasp)](inst/examples/start/rubric-wide.jasp) and open it in JASP. JASP calculates the results in your interface language.
 
 ## Interpret the results

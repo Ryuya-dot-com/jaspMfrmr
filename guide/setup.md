@@ -2,17 +2,17 @@
 
 [Quick start](../README.md) · [日本語版](setup.ja.md) · [Visualization gallery](../gallery/README.md)
 
-## Install the development module
+## Install jaspMfrmr 0.2.0
 
-Use a `.JASPModule` file for JASP 0.99. If you do not have one, try the [catalog release and its writing example](#install-the-catalog-release).
+For JASP Desktop 0.99.0 on Apple Silicon, download the [Mac module](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule). The [0.2.0 release](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0) also contains the source and SHA-256 checksums. For other platforms, see [Build from a checkout](#build-from-a-checkout).
 
 1. In **Preferences → Advanced**, enable **Developer mode**.
 2. Choose **+ → Install Local Module** and select the `.JASPModule` file for your platform.
-3. Look for **MFRM & G-theory** in the ribbon and open the [development writing example (.jasp)](../inst/examples/start/rubric-wide.jasp). The essay ID column is `EssayID`.
+3. Look for **MFRM & G-theory** in the ribbon and open the [writing example (.jasp)](../inst/examples/start/rubric-wide.jasp). The essay ID column is `EssayID`.
 
-The submission candidate is **0.2.0**, with mfrmr **0.4.3**. Open a copy of an older analysis, refresh it and review the software citations, scoring columns and settings before saving. Keep the original if you need to reproduce the earlier results.
+Version **0.2.0** uses mfrmr **0.4.3**. Open a copy of an older analysis, refresh it and review the software citations, scoring columns and settings before saving. Keep the original if you need to reproduce the earlier results.
 
-## Install the catalog release
+## Install the earlier catalog release (0.1.0)
 
 The [module catalog](https://ryuya-dot-com.github.io/jaspMfrmr/) provides version 0.1.0 for JASP Desktop 0.99.0 on Windows x64 and Apple Silicon Macs.
 

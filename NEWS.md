@@ -1,13 +1,13 @@
 # jaspMfrmr 0.2.0
 
-## Submission candidate
+## Results, scoring diagnostics and compatibility
 
 * The scoring sheet, model status and requested comparisons precede the default maps. D-study plans precede the weights and G-study estimates. Expand the relevant heading to inspect individual scores, rating rows, model diagnostics or variance components.
 * For code that inspects the JASP results tree, rating rows and overlap now belong to `inputDetails`, facet tables to `modelDetails` and observed G-study results to `gDetails`. The R function arguments and scoring calculations are unchanged.
 
 * The severity plot lists rating counts, estimates and individual intervals beside each rater. The heatmap distinguishes Holm-adjusted cell tests, unavailable tests and missing estimates.
 * The Wright map states the direction of the scale. Category curves highlight the most probable score. D-study plots identify different allocations with the same number of readings per person.
-* The Japanese interface and help use consistent terms for estimation, interpretation and scoring design. All 15 plots in the Japanese gallery link to examples that recalculate in the current JASP language.
+* The Japanese interface and help use 一般化可能性理論 for the theory and G-Study and D-Study for the analyses. All 15 plots in the Japanese gallery link to examples that recalculate in the current JASP language.
 
 * The module uses mfrmr 0.4.3. Reopen a copy of a 0.1.0 analysis to review the updated results and software citations before saving it.
 * Both R functions retain the positional arguments and defaults of the catalog release 0.1.0. In ratingScale(), the fourth argument is commonPlan. Users of interim builds should name options such as categoryUse explicitly. Regenerating them checks the public signatures and preserves the complete R help for both analyses.
@@ -49,13 +49,13 @@
 
 ## Earlier changes in the registration beta
 
-* Assign a rater ID to display all rater severity estimates with individual 95% intervals, up to 25 raters per plot on a common axis. Prespecified A minus B contrasts are available under Advanced panel comparison. The planning analysis uses the name D-study in both languages.
+* Assign a rater ID to display all rater severity estimates with individual 95% intervals, up to 25 raters per plot on a common axis. Prespecified A minus B contrasts are available under Advanced panel comparison. The planning analysis combines G-study estimates and D-study projections.
 
 * Added optional rater-by-criterion local bias for wide and long data, with conditional SEs, cell counts, Holm-adjusted tests and a bilingual saved writing example.
 
 * Choose ordinary JML for the common-threshold rating scale model. The JML writing example includes model SEs, plug-in fit, a Wright map and saved scores. Existing analyses open with MML and EAP.
 
-* The module appears as **MFRM & G-theory** in the English and Japanese ribbon. Saved analyses keep the same module identifier.
+* The module appears as **MFRM & G-theory** in English and **MFRM & 一般化可能性理論** in Japanese. Saved analyses keep the same module identifier.
 
 * The scoring sheet leads the rating-scale results. Individual measures and the input preview open on demand. Missing and unassigned performance IDs now have separate explanations. Four saved examples include bilingual case notes, and both analyses cite the module and engine versions.
 
@@ -70,7 +70,7 @@
 * The D-study plot shows projected G and Phi across task counts at each selected rater count, with plans A and B marked on the curves.
 * When G-study estimation fails, the results start with the reason and instructions for inspecting the assignments.
 
-* Restore mfrmr 0.4.1 from the same SHA-256-addressed R-universe source archive in both locked and latest-dependency builds.
+* The earlier beta used mfrmr 0.4.1 from R-universe. Version 0.2.0 pins mfrmr 0.4.3 by SHA-256.
 * The public source contains synthetic scoring examples. Facilitator and observer materials are kept separately.
 
 # jaspMfrmr 0.1.0

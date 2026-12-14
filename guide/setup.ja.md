@@ -2,24 +2,24 @@
 
 [利用案内](../README.ja.md) · [English](setup.md) · [可視化ギャラリー](../gallery/README.ja.md)
 
-## 開発版を使う
+## jaspMfrmr 0.2.0 を導入する
 
-JASP 0.99 用の `.JASPModule` ファイルを用意します。ファイルがない場合は、[公開版とその作文例](#公開版を使う)を使えます。
+Apple Silicon Mac で JASP Desktop 0.99.0 を使う場合は、[Mac 用モジュール](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/download/v0.2.0/jaspMfrmr_0.2.0_MacOS_arm64.JASPModule)をダウンロードします。[0.2.0 の配布ページ](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0)にソースと SHA-256 の照合値があります。ほかの環境では[ソースからの導入手順](#ソースから導入する)を参照してください。
 
 1. **設定 → 詳細** で **開発者モード** を有効にします。
 2. **＋ → ローカルモジュールをインストール** で、お使いの環境用の `.JASPModule` を選びます。
-3. 分析リボンに **MFRM & 一般化可能性理論**（英語表示では **MFRM & G-theory**）が表示されたら、[開発版の作文例（.jasp）](../inst/examples/start/rubric-wide.jasp)を開きます。答案を表す列は `EssayID` です。
+3. 分析リボンに **MFRM & 一般化可能性理論**（英語表示では **MFRM & G-theory**）が表示されたら、[作文の採点例（.jasp）](../inst/examples/start/rubric-wide.jasp)を開きます。答案を表す列は `EssayID` です。
 
-**初回投稿候補 0.2.0** は mfrmr **0.4.3** を使用します。旧版の分析はコピーを開いて「すべて更新」を選び、引用情報、得点列と設定を確認してから保存します。旧版の結果を再現するために、元のファイルも保管してください。
+**jaspMfrmr 0.2.0** は mfrmr **0.4.3** を使用します。旧版の分析はコピーを開いて「すべて更新」を選び、引用情報、得点列と設定を確認してから保存します。旧版の結果を再現するために、元のファイルも保管してください。
 
-## 公開版を使う
+## カタログから旧版 0.1.0 を導入する
 
-JASP Desktop 0.99.0 の Windows x64 版と Apple Silicon Mac 版では、[モジュールカタログ](https://ryuya-dot-com.github.io/jaspMfrmr/)から公開版 0.1.0 を導入できます。
+JASP Desktop 0.99.0 の Windows x64 版と Apple Silicon Mac 版では、[モジュールカタログ](https://ryuya-dot-com.github.io/jaspMfrmr/)から旧版 0.1.0 を導入できます。
 
 1. JASP の **設定 → 詳細** で **開発者モード** を有効にします。
 2. **モジュールライブラリの URL** に `https://ryuya-dot-com.github.io/jaspMfrmr/` を入力します。
 3. 分析リボンの **＋** から **多相ラッシュ** をインストールします。
-4. [公開版の作文例（.jasp）](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.1.0/inst/examples/rubric-wide.jasp)を開きます。英語の結果が表示されたら、JASP の言語を日本語にして「すべて更新」を選びます。
+4. [0.1.0 の作文例（.jasp）](https://raw.githubusercontent.com/Ryuya-dot-com/jaspMfrmr/v0.1.0/inst/examples/rubric-wide.jasp)を開きます。英語の結果が表示されたら、JASP の言語を日本語にして「すべて更新」を選びます。
 
 この例では、`Person` が受験者、`Performance` が答案を表します。
 

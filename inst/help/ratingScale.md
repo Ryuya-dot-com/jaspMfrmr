@@ -207,7 +207,7 @@ Under **Save person scores to the data**, enter a new column name for the person
 
 ## From FACETS to JASP
 
-Open your ratings as a long or criterion-wide scoring sheet and assign the columns. **Facet measures** brings together measures in logits, model SE, rating counts, observed means, Fair(M), infit and outfit. **Plots → Wright map** places persons and facets on a common scale. The beta reads the scoring data through JASP. It has no importer for a FACETS control file.
+Open your ratings as a long or criterion-wide scoring sheet and assign the columns. **Facet measures** brings together measures in logits, model SE, rating counts, observed means, Fair(M), infit and outfit. **Plots → Wright map** places persons and facets on a common scale. The module reads the scoring data through JASP. It has no importer for a FACETS control file.
 
 For a Table 7 comparison, select **Calibration method → Joint maximum likelihood (JML)**. The verified comparison used common thresholds (RSM), no anchors and plug-in infit and outfit. A person with only minimum or only maximum ratings has no finite unadjusted JML estimate. Their ratings count in the scoring sheet and contribute to calibration only if their ability is fixed. The model summary reports the calibration count. When fewer ratings enter infit and outfit, it also reports that count. Ratings with negligible model variance can still contribute to calibration. Match rating rows, scale origin, directions, category bounds, anchors and extreme-score handling when comparing with FACETS. The default MML estimates person EAPs. Choosing plug-in fit under MML keeps that calibration.
 

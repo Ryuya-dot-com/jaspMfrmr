@@ -4,7 +4,7 @@
 
 Select a plot to view it at full size. Download the linked .jasp file and open it in JASP to inspect the data and settings.
 
-These examples use the development module with mfrmr 0.4.3. In JASP 0.99, choose **Interactive plot** from the figure menu when available to inspect values and zoom in.
+These examples use jaspMfrmr 0.2.0 with mfrmr 0.4.3. In JASP 0.99, choose **Interactive plot** from the figure menu when available to inspect values and zoom in.
 
 [Wright map](#wright-map) · [Rater severity](#rater-severity) · [Rater overlap](#rater-overlap) · [Rater fit](#rater-fit) · [Category use by rater](#category-use-by-rater) · [Pathway map](#pathway-map) · [Residual heatmap by person](#residual-heatmap-by-person) · [Scores for one person](#scores-for-one-person) · [Ratings of the same work](#ratings-of-the-same-work) · [Measurement precision](#measurement-precision) · [Extra severity](#extra-severity) · [Category probability curves](#category-probability-curves) · [Residual PCA](#residual-pca) · [G-study variance components](#g-study-variance-components) · [D-study plan comparison](#d-study-plan-comparison)
 

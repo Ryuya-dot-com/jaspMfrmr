@@ -4,13 +4,13 @@
 
 **jaspMfrmr** は、作文やスピーキングの採点結果を分析する JASP の追加モジュールです。評価者によって採点の厳しさがどう違うか、評価者や課題を増やすと得点がどれくらい安定するかを調べられます。
 
-このページは mfrmr 0.4.3 を使う **初回投稿候補 0.2.0** の案内です。[カタログの公開版](guide/setup.ja.md#公開版を使う)は 0.1.0 です。
+[**jaspMfrmr 0.2.0**](https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0) は mfrmr 0.4.3 を使います。[導入手順](guide/setup.ja.md)・[0.1.0 からの変更点（英語）](NEWS.md)
 
 ## 作文の例を試す
 
 6人が2枚ずつ書いた作文を、3人の評価者が分担して採点した例です。データと分析設定はファイルに入っています。
 
-1. [開発版の導入手順](guide/setup.ja.md)に沿って、JASP に **MFRM & 一般化可能性理論** を追加します。
+1. [0.2.0 の導入手順](guide/setup.ja.md)に沿って、JASP に **MFRM & 一般化可能性理論** を追加します。
 2. [作文の採点例（.jasp）](inst/examples/start/rubric-wide.jasp)をダウンロードして JASP で開きます。JASP の表示言語で結果が計算されます。
 
 ## 結果を解釈する

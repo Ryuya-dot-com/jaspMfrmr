@@ -14,9 +14,9 @@ In the writing examples, `Person` identifies the writer and `EssayID` identifies
 
 ## Interpret the model results
 
-Open the [writing example for this beta](../inst/examples/start/rubric-wide.jasp). Check **Scoring sheet** and **Model summary** before interpreting the requested comparisons and plots. Expand **Facet measures, separation and thresholds** for estimates and fit, **Person score details** for individual measures or **Rating rows and rater overlap** to trace flagged ratings and inspect the first 12 rows. Interpretations for the saved examples are in the [rating-model help](../inst/help/ratingScale.md#reading-the-saved-examples) and [G-study help](../inst/help/generalizability.md#reading-the-saved-examples).
+Open the [writing example](../inst/examples/start/rubric-wide.jasp). Check **Scoring sheet** and **Model summary** before interpreting the requested comparisons and plots. Expand **Facet measures, separation and thresholds** for estimates and fit, **Person score details** for individual measures or **Rating rows and rater overlap** to trace flagged ratings and inspect the first 12 rows. Interpretations for the saved examples are in the [rating-model help](../inst/help/ratingScale.md#reading-the-saved-examples) and [G-study help](../inst/help/generalizability.md#reading-the-saved-examples).
 
-The default rating scale model (RSM) uses common category thresholds. Select PCM for criterion-specific thresholds or GMFRM (MML) to estimate criterion discrimination as well. Long sheets require a criterion from **Other facets**. Wide sheets use the criterion score columns. [PCM example](../inst/examples/start/criterion-pcm.jasp) · [GMFRM example](../inst/examples/start/criterion-gmfrm.jasp). **Calibration method** defaults to marginal maximum likelihood (MML), including when you open an older analysis. The model summary identifies the engine version and scoring method. This checkout supports known person or script abilities under ordinary RSM or PCM JML, with optional leave-one-benchmark-out panel comparisons. [Open the fixed-ability panel example](../inst/examples/start/benchmark-abilities.jasp). The [rating-scale help](../inst/help/ratingScale.md) and [G- and D-study help](../inst/help/generalizability.md) explain the statistics. Recalculate older saved analyses to display beta results.
+The default rating scale model (RSM) uses common category thresholds. Select PCM for criterion-specific thresholds or GMFRM (MML) to estimate criterion discrimination as well. Long sheets require a criterion from **Other facets**. Wide sheets use the criterion score columns. [PCM example](../inst/examples/start/criterion-pcm.jasp) · [GMFRM example](../inst/examples/start/criterion-gmfrm.jasp). **Calibration method** defaults to marginal maximum likelihood (MML), including when you open an older analysis. The model summary identifies the engine version and scoring method. The module supports known person or script abilities under ordinary RSM or PCM JML, with optional leave-one-benchmark-out panel comparisons. [Open the fixed-ability panel example](../inst/examples/start/benchmark-abilities.jasp). The [rating-scale help](../inst/help/ratingScale.md) and [G- and D-study help](../inst/help/generalizability.md) explain the statistics. Refresh a copy of each older analysis to see the results for version 0.2.0.
 
 ### Interpret the Wright map
 
@@ -24,7 +24,7 @@ Choose **Plots → Wright map**. The left histogram shows person counts by abili
 
 ## Rater diagnostics
 
-In the development version, choose **Rating diagnostics → Rating counts by person and rater** to see how often each person received each score and how often each rater used it. [Interpret the results](../inst/help/ratingScale.md) · [Compare scoring plans](../inst/help/generalizability.md)
+Choose **Rating diagnostics → Rating counts by person and rater** to see how often each person received each score and how often each rater used it. [Interpret the results](../inst/help/ratingScale.md) · [Compare scoring plans](../inst/help/generalizability.md)
 
 [Try the saved example with diagnostics and person scores](../inst/examples/start/rating-diagnostics.jasp).
 

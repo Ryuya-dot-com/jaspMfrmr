@@ -5,7 +5,7 @@ Description
 {
     name: "jaspMfrmr"
     title: qsTr("MFRM & G-theory")
-    description: qsTr("Beta module for scoring sheets, many-facet measures and rating plans.")
+    description: qsTr("Inspect scoring sheets, estimate rater severity and compare scoring plans.")
     version: "0.2.0"
     author: "Ryuya Komuro"
     maintainer: "Ryuya Komuro"
